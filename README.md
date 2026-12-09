@@ -42,6 +42,7 @@ bar the connection (see [Live bars](#live-bars-context-machine-load-connection))
 | Composer | The chat edit box over the stone action bar, on the bottom edge of the window as in the game, with the gryphons and the experience bar; the model picker and access mode are the game's drop-downs |
 | Context window | The experience bar: purple up to half the window, the rested blue past half |
 | Machine load | The player frame at the quest log's corner: free CPU as health, free memory as mana, each with its percentage |
+| Subagents | Raid frames in the thread details panel's Lineage list: a tile per subagent in its model's class colour (Claude a druid, Codex a mage), the run time as health text, a gold rim and swing bar while it works ("Raid · in combat"), Dead when it failed, Offline when stopped, the raid's red cross to stop one |
 | Connection | The latency meter on the action bar: green, yellow while reconnecting, red when the connection failed |
 | Questions from the agent | The game's pop-up, with the game's check boxes and radio buttons for the answers |
 | Right panel | A book window with the game's tabs |
@@ -87,7 +88,7 @@ and its treatment.
 
 ## Install
 
-Needs T3 Code 0.1.11 or later (the theme is about 93,700 characters of CSS; older versions stop
+Needs T3 Code 0.1.11 or later (the theme is about 96,100 characters of CSS; older versions stop
 at 50,000). The player frame needs a 0.1.14 nightly (see below).
 
 Copy a version's two files from `theme/` into T3's themes folder and pick it in Settings,

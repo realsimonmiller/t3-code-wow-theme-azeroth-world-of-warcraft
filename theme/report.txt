@@ -3,18 +3,19 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8083  of   8083  (0 left)
-  20-sidebar.css                                              9411  of   9413  (2 left)
-  30-chat.css                                                 6431  of   6431  (0 left)
-  35-worklog.css                                               926  of    926  (0 left)
+  00-base.css                                                 8076  of   8083  (7 left)
+  20-sidebar.css                                              9412  of   9413  (1 left)
+  30-chat.css                                                 6429  of   6431  (2 left)
+  35-worklog.css                                               912  of    926  (14 left)
   36-newthread.css                                             580  of    580  (0 left)
-  40-composer.css                                            11154  of  11154  (0 left)
+  40-composer.css                                            11133  of  11154  (21 left)
   45-cast-spells.css                                          5681  of   5690  (9 left)
   50-panels.css                                               6089  of   6106  (17 left)
-  55-player.css                                               2726  of   2730  (4 left)
-  60-overlays.css                                             8406  of   8409  (3 left)
-  70-fx.css                                                   2537  of   2586  (49 left)
-  75-milestones.css                                           4179  of   4179  (0 left)
+  55-player.css                                               2724  of   2730  (6 left)
+  56-raid.css                                                 2418  of   2500  (82 left)
+  60-overlays.css                                             8411  of   8430  (19 left)
+  70-fx.css                                                   2529  of   2586  (57 left)
+  75-milestones.css                                           4174  of   4179  (5 left)
 
 Data URIs
 ------------------------------------------------------------------------------------------
@@ -56,15 +57,15 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        93715  of 100000  (6285 left)
-  budgets add up to 100000 (files 66287, data 27512, spare 6201)
-  overruns taken from the spare: 0 of 6201
+  css                                                        96080  of 100000  (3920 left)
+  budgets add up to 100000 (files 68808, data 27512, spare 3680)
+  overruns taken from the spare: 0 of 3680
 
 Atlas
 ------------------------------------------------------------------------------------------
-  theme/wow-azeroth.webp   3804x2248 px, 1282 KB (1.25 MB), quality 96
-  decoded in memory: 32.6 MB (RGBA)
-  sprites: 141 (47 on the rim for T7), gutter 16 px
+  theme/wow-azeroth.webp   3804x2272 px, 1284 KB (1.25 MB), quality 96
+  decoded in memory: 33.0 MB (RGBA)
+  sprites: 142 (47 on the rim for T7), gutter 16 px
   wallpaper: 3200x1800 at 105,23 from assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg, mean colour #393f37
 
 Warnings

@@ -1,0 +1,38 @@
+/* 56-raid: the Lineage panel (a thread's subagents, in thread details) as the game's raid frames: a two-column
+   grid of small unit frames, the health bar in the member's class colour, mana under it, the name on the bar and the
+   run time where the game prints health. Class by model (T3's provider mark is the only per-member hint the theme can
+   read): Claude a druid, Codex and OpenAI mages, Antigravity a shaman, any other a warrior. A working member is in
+   combat (gold rim, a swing bar running along its foot), a failed one Dead, a stopped one Offline. */
+[data-thread-relationships-panel]{
+  &::before{content:"Raid"!important}
+  &:has(li .bg-info)::before{content:"Raid \00b7  in combat"!important}
+  &>div:first-child{position:absolute;right:8px;margin-top:-28px;&>h3{display:none}}
+  & ul[aria-label="Related threads"]{display:grid!important;grid-template-columns:1fr 1fr;gap:5px 6px;max-height:270px!important;padding:4px 4px 2px!important}
+  & ul[aria-label="Related threads"]>li{
+    --cc:#c79c6e;
+    display:block!important;height:34px!important;border:2px solid #5a5a5a;outline:1px solid #000;border-radius:0!important;background:#111!important;
+    &:has(>button>span:first-child svg[viewBox="0 0 256 257"]){--cc:#ff7d0a}
+    &:has(>button>span:first-child svg[class~=fill-current]){--cc:#69ccf0}
+    &:has(>button>span:first-child svg[viewBox="0 0 128 128"]){--cc:#0070de}
+    /* health, then mana */
+    &::before{content:"";position:absolute;inset:0 0 6px;background:linear-gradient(#fff2,#0000 55%,#0005),var(--cc);filter:brightness(.62) saturate(1.2)}
+    &::after{content:"";position:absolute;inset:auto 0 0;height:5px;border-top:1px solid #000;background:linear-gradient(#5b8cff,#1640c0)}
+    &>button{position:absolute!important;inset:0;height:auto!important;padding:0 4px 6px!important;gap:4px!important;will-change:auto!important;scale:none!important;
+      &>span:first-child{display:none!important}
+      &>span:nth-child(2)>span{font:11px/1.2 var(--f)!important;color:#fff!important;text-shadow:0 0 2px #000,1px 1px 0 #000}
+      /* the run time, as the game's health text */
+      &>span:last-child{font:10px/1 var(--f)!important;color:#fff!important;text-shadow:0 0 2px #000,1px 1px 0 #000}
+    }
+    /* the stop button over the time on hover: the raid's red cross marker */
+    &>div{right:2px!important;& button{background:%fit(vquest/marker-red-x)!important;image-rendering:auto;& svg{visibility:hidden}}}
+    /* in combat */
+    &:has(.bg-info){border-color:#c79c2e;
+      &>button::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:linear-gradient(90deg,#0000,#ffb000);box-shadow:0 0 4px #ffb000;transform-origin:0;scale:0 1}
+    }
+    &:has(.bg-destructive),&:has([class*="bg-muted-foreground/"]){&::before{display:none}&::after{background:#222}
+      &>button>span:nth-child(2){display:grid!important;align-content:center;&>span{color:#999!important}&::after{content:"Dead";font:9px/1.1 var(--f);color:#d33}}}
+    &:has([class*="bg-muted-foreground/"])>button>span:nth-child(2)::after{content:"Offline";color:#999}
+  }
+}
+@media (prefers-reduced-motion:no-preference){[data-thread-relationships-panel] li:has(.bg-info)>button::after{animation:rsw 2.4s linear infinite}}
+@keyframes rsw{to{scale:1 1}}
