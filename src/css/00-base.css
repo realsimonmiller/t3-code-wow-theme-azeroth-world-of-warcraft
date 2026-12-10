@@ -24,7 +24,8 @@
   --btnp:%h3(vcontrols/red-button-down);
   --btnd:%h3(vcontrols/red-button-disabled);
   --btnh:%h3(vcontrols/red-button-highlight-alpha);
-  --drop:%img(base/dropb) 100% 50%/27px 26px no-repeat,%h3(base/drop);
+  --stone:%h3(base/drop);
+  --drop:%img(base/dropb) 100% 50%/27px 26px no-repeat,var(--stone);
   --edit:%x3(vcontrols/input);
   --chk:%mid(vcontrols/checkbox-up);
   --chkd:%mid(vcontrols/checkbox-check);

@@ -111,6 +111,15 @@ form [data-chat-composer-footer] button{
   &[aria-label="More composer controls"]{--i:%fit(vicons/gear)}
 }
 
+/* T3's Compact toggle beside send (when the context window runs full) on the model drop-down's stone, without its arrow;
+   T3's own fill (pressed: compact the next send) goes */
+form [data-chat-composer-footer] button[aria-label^="Compact "]{
+  height:28px!important;align-self:center;background:var(--stone)!important;border:solid #0000!important;border-width:0 6px!important;border-radius:0!important;padding:0 4px!important;
+  color:#fff!important;font:12px var(--f)!important;text-shadow:var(--sh);
+  &:hover{filter:brightness(1.25)}
+  & svg{color:var(--g)!important}
+}
+
 /* a worded send button (Submit, Next question, Submitting...) is a real panel button on the bar's stone */
 form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg)){
   --pb:var(--btn);width:auto!important;display:block!important;padding:0 12px!important;border:solid #0000!important;border-width:10px 4px 11px!important;
