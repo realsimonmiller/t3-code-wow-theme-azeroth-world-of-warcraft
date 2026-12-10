@@ -111,8 +111,16 @@ form [data-chat-composer-footer] button{
   &[aria-label="More composer controls"]{--i:%fit(vicons/gear)}
 }
 
-/* T3's Compact toggle beside send (when the context window runs full) on the model drop-down's stone, without its arrow;
-   T3's own fill (pressed: compact the next send) goes */
+/* T3's Compact toggle (by send, when the context window runs full) on the model drop-down's stone, without its arrow;
+   T3's own fill (pressed: compact the next send) goes. In the recess's free room: the recess keeps its width free before
+   the latency meter, the model drop-down steps left (as on T3's own bar), and the button is laid over it, at a fixed
+   width as the recess can't measure it. A tight bar leaves it by send */
+@container cs (width>=560px){
+  [data-chat-composer-actions=right]{position:relative}
+  [data-chat-composer-controls=footer]{anchor-name:--rc}
+  [data-chat-composer-actions=right]:has(button[aria-label^="Compact "]) [data-chat-composer-controls=footer]{padding-right:178px}
+  form [data-chat-composer-footer] button[aria-label^="Compact "]{position:absolute;inset:0 calc(anchor(--rc right) + 50px) 0 auto;margin:auto 0;width:124px;justify-content:center}
+}
 form [data-chat-composer-footer] button[aria-label^="Compact "]{
   height:28px!important;align-self:center;background:var(--stone)!important;border:solid #0000!important;border-width:0 6px!important;border-radius:0!important;padding:0 4px!important;
   color:#fff!important;font:12px var(--f)!important;text-shadow:var(--sh);
