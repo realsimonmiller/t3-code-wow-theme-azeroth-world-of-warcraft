@@ -1052,7 +1052,10 @@ async function main() {
   const prelude = `:root{--A:var(--theme-background-image,none);--R:var(--A) no-repeat${[...uris.values()].map((u) => `;${u.name}:${u.url}`).join("")}}`;
   const css = prelude + chunks.join("");
 
-  // checks on the final text
+  // checks on the final text. T3 drops any rule with a backslash in it, quoted or not (an escape such as "\00b7" in
+  // content too): write the character itself
+  const bs = css.indexOf("\\");
+  if (bs >= 0) fail(`built css: a backslash near ${JSON.stringify(css.slice(Math.max(0, bs - 40), bs + 20))}. T3 drops any rule holding one, quoted or not; write the character itself.`);
   for (const tk of tokenize(css, "built css")) {
     if (tk.t === "code") {
       if (tk.v.includes("\\")) fail(`built css: a backslash outside a quoted string near ${JSON.stringify(tk.v.slice(Math.max(0, tk.v.indexOf("\\") - 40), tk.v.indexOf("\\") + 20))}. T3 drops that declaration.`);

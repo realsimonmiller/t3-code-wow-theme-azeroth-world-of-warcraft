@@ -12,7 +12,7 @@ CSS characters after minifying (data URIs counted apart)
   45-cast-spells.css                                          5681  of   5690  (9 left)
   50-panels.css                                               6087  of   6106  (19 left)
   55-player.css                                               2724  of   2730  (6 left)
-  56-raid.css                                                 2418  of   2500  (82 left)
+  56-raid.css                                                 2413  of   2500  (87 left)
   60-overlays.css                                             8406  of   8430  (24 left)
   70-fx.css                                                   2529  of   2586  (57 left)
   75-milestones.css                                           4174  of   4179  (5 left)
@@ -57,7 +57,7 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        96683  of 100000  (3317 left)
+  css                                                        96678  of 100000  (3322 left)
   budgets add up to 100000 (files 69401, data 27512, spare 3087)
   overruns taken from the spare: 0 of 3087
 

@@ -5,7 +5,7 @@
    combat (gold rim, a swing bar running along its foot), a failed one Dead, a stopped one Offline. */
 [data-thread-relationships-panel]{
   &::before{content:"Raid"!important}
-  &:has(li .bg-info)::before{content:"Raid \00b7  in combat"!important}
+  &:has(li .bg-info)::before{content:"Raid · in combat"!important}
   &>div:first-child{position:absolute;right:8px;margin-top:-28px;&>h3{display:none}}
   & ul[aria-label="Related threads"]{display:grid!important;grid-template-columns:1fr 1fr;gap:5px 6px;max-height:270px!important;padding:4px 4px 2px!important}
   & ul[aria-label="Related threads"]>li{
