@@ -68,8 +68,8 @@ aside [aria-label^="Context: "]{&::before,&::after{content:"";position:fixed;top
 @container cs (width<340px){[data-composer-control-label],[data-chat-provider-model-picker-icon]{display:none}}
 [data-chat-composer-actions=right]{flex:1;min-width:0;height:43px;gap:0!important;align-items:flex-start!important;padding-right:8px;background:%rgt(vhud/actionbar-right-end),%tile(cmp/rec-m)!important;
   &>div:not([data-chat-composer-controls]){display:flex;gap:0;align-items:center}}
-/* the slots after the recess start with the bar's own 8 px end piece, as the first slot does */
-[data-chat-composer-controls=footer]+*{margin-left:8px;position:relative;&::before{content:""!important;position:absolute!important;inset:0 auto auto -8px!important;%spr(vhud/actionbar-left-end)}}
+/* the slots after the recess follow the latency pocket straight on, as the game's bag pockets do (bar x 766-812, then 812):
+   the bar's outer end piece would put a second, unmatched edge between them */
 /* the recess: the game's micro-button section, its two halves and a tile from its middle; the controls in it are 1.12 drop-downs */
 [data-chat-composer-controls=footer]{
   flex:1;min-width:0;height:43px!important;justify-content:flex-end;align-items:center!important;gap:4px;padding:0 4px;

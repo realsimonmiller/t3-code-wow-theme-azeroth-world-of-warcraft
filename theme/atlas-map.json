@@ -2,7 +2,7 @@
  "atlas": {
   "width": 3804,
   "height": 2272,
-  "bytes": 1314890,
+  "bytes": 1315456,
   "gutter": 16
  },
  "wallpaper": {
@@ -14,7 +14,7 @@
  },
  "sprites": {
   "base/drop#c": {
-   "x": 587,
+   "x": 539,
    "y": 2191,
    "w": 78,
    "h": 28,
@@ -142,7 +142,7 @@
    "density": 1
   },
   "panels/foot#c": {
-   "x": 2737,
+   "x": 2689,
    "y": 2191,
    "w": 316,
    "h": 14,
@@ -254,7 +254,7 @@
    "density": 1
   },
   "sb/plate#c": {
-   "x": 441,
+   "x": 393,
    "y": 2191,
    "w": 130,
    "h": 28,
@@ -278,7 +278,7 @@
    "density": 1
   },
   "sb/sel": {
-   "x": 1473,
+   "x": 1425,
    "y": 2191,
    "w": 128,
    "h": 16,
@@ -286,7 +286,7 @@
    "density": 1
   },
   "sb/selg": {
-   "x": 1617,
+   "x": 1569,
    "y": 2191,
    "w": 128,
    "h": 16,
@@ -294,7 +294,7 @@
    "density": 1
   },
   "sb/x": {
-   "x": 2797,
+   "x": 2773,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -302,7 +302,7 @@
    "density": 1
   },
   "sb/xd": {
-   "x": 2845,
+   "x": 2821,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -310,7 +310,7 @@
    "density": 1
   },
   "sb/xh": {
-   "x": 2893,
+   "x": 2869,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -318,7 +318,7 @@
    "density": 1
   },
   "vcontrols/chat-tab#c": {
-   "x": 2941,
+   "x": 2917,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -342,7 +342,7 @@
    "density": 1
   },
   "vcontrols/checkbox-check": {
-   "x": 2989,
+   "x": 2965,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -350,7 +350,7 @@
    "density": 1
   },
   "vcontrols/checkbox-highlight-alpha": {
-   "x": 3037,
+   "x": 3013,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -358,7 +358,7 @@
    "density": 1
   },
   "vcontrols/checkbox-up": {
-   "x": 3085,
+   "x": 3061,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -366,7 +366,7 @@
    "density": 1
   },
   "vcontrols/close-down": {
-   "x": 3133,
+   "x": 3109,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -374,7 +374,7 @@
    "density": 1
   },
   "vcontrols/close-highlight-alpha": {
-   "x": 3181,
+   "x": 3157,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -382,7 +382,7 @@
    "density": 1
   },
   "vcontrols/close-up": {
-   "x": 3229,
+   "x": 3205,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -390,7 +390,7 @@
    "density": 1
   },
   "vcontrols/dialog-button-disabled#c": {
-   "x": 825,
+   "x": 777,
    "y": 2191,
    "w": 104,
    "h": 23,
@@ -414,7 +414,7 @@
    "density": 1
   },
   "vcontrols/dialog-button-down#c": {
-   "x": 945,
+   "x": 897,
    "y": 2191,
    "w": 104,
    "h": 23,
@@ -438,7 +438,7 @@
    "density": 1
   },
   "vcontrols/dialog-button-highlight-alpha": {
-   "x": 681,
+   "x": 633,
    "y": 2191,
    "w": 128,
    "h": 23,
@@ -446,7 +446,7 @@
    "density": 1
   },
   "vcontrols/dialog-button-up#c": {
-   "x": 1065,
+   "x": 1017,
    "y": 2191,
    "w": 104,
    "h": 23,
@@ -470,7 +470,7 @@
    "density": 1
   },
   "vcontrols/expand-arrow": {
-   "x": 2193,
+   "x": 2145,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -478,7 +478,7 @@
    "density": 1
   },
   "vcontrols/listbox-highlight-alpha": {
-   "x": 1761,
+   "x": 1713,
    "y": 2191,
    "w": 128,
    "h": 16,
@@ -486,7 +486,7 @@
    "density": 1
   },
   "vcontrols/minus-down": {
-   "x": 2225,
+   "x": 2177,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -494,7 +494,7 @@
    "density": 1
   },
   "vcontrols/minus-up": {
-   "x": 2257,
+   "x": 2209,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -502,15 +502,15 @@
    "density": 1
   },
   "vcontrols/mouse-highlight-alpha": {
-   "x": 105,
-   "y": 2191,
+   "x": 3253,
+   "y": 2111,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vcontrols/plus-down": {
-   "x": 2289,
+   "x": 2241,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -518,7 +518,7 @@
    "density": 1
   },
   "vcontrols/plus-highlight-alpha": {
-   "x": 2321,
+   "x": 2273,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -526,7 +526,7 @@
    "density": 1
   },
   "vcontrols/plus-up": {
-   "x": 2353,
+   "x": 2305,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -534,7 +534,7 @@
    "density": 1
   },
   "vcontrols/quest-title-highlight-alpha": {
-   "x": 1905,
+   "x": 1857,
    "y": 2191,
    "w": 128,
    "h": 16,
@@ -542,7 +542,7 @@
    "density": 1
   },
   "vcontrols/questlog-title-highlight-alpha": {
-   "x": 2049,
+   "x": 2001,
    "y": 2191,
    "w": 128,
    "h": 16,
@@ -550,7 +550,7 @@
    "density": 1
   },
   "vcontrols/radio-checked": {
-   "x": 2385,
+   "x": 2337,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -558,7 +558,7 @@
    "density": 1
   },
   "vcontrols/radio-normal": {
-   "x": 2417,
+   "x": 2369,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -566,7 +566,7 @@
    "density": 1
   },
   "vcontrols/red-button-disabled#c": {
-   "x": 1185,
+   "x": 1137,
    "y": 2191,
    "w": 56,
    "h": 22,
@@ -590,7 +590,7 @@
    "density": 1
   },
   "vcontrols/red-button-down#c": {
-   "x": 1257,
+   "x": 1209,
    "y": 2191,
    "w": 56,
    "h": 22,
@@ -614,7 +614,7 @@
    "density": 1
   },
   "vcontrols/red-button-highlight-alpha#c": {
-   "x": 1329,
+   "x": 1281,
    "y": 2191,
    "w": 56,
    "h": 22,
@@ -638,7 +638,7 @@
    "density": 1
   },
   "vcontrols/red-button-up#c": {
-   "x": 1401,
+   "x": 1353,
    "y": 2191,
    "w": 56,
    "h": 22,
@@ -662,7 +662,7 @@
    "density": 1
   },
   "vcontrols/scroll-down-disabled": {
-   "x": 2449,
+   "x": 2401,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -670,7 +670,7 @@
    "density": 1
   },
   "vcontrols/scroll-down-down": {
-   "x": 2481,
+   "x": 2433,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -678,7 +678,7 @@
    "density": 1
   },
   "vcontrols/scroll-down-up": {
-   "x": 2513,
+   "x": 2465,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -686,7 +686,7 @@
    "density": 1
   },
   "vcontrols/scroll-up-disabled": {
-   "x": 2545,
+   "x": 2497,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -694,7 +694,7 @@
    "density": 1
   },
   "vcontrols/scroll-up-down": {
-   "x": 2577,
+   "x": 2529,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -702,7 +702,7 @@
    "density": 1
   },
   "vcontrols/scroll-up-up": {
-   "x": 2609,
+   "x": 2561,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -710,7 +710,7 @@
    "density": 1
   },
   "vcontrols/slider-thumb": {
-   "x": 153,
+   "x": 105,
    "y": 2191,
    "w": 32,
    "h": 32,
@@ -718,7 +718,7 @@
    "density": 1
   },
   "vcontrols/tab-active#c": {
-   "x": 201,
+   "x": 153,
    "y": 2191,
    "w": 32,
    "h": 32,
@@ -742,7 +742,7 @@
    "density": 1
   },
   "vcontrols/tab-inactive#c": {
-   "x": 249,
+   "x": 201,
    "y": 2191,
    "w": 32,
    "h": 32,
@@ -766,7 +766,7 @@
    "density": 1
   },
   "vframes/chat-bubble-tail": {
-   "x": 297,
+   "x": 249,
    "y": 2191,
    "w": 32,
    "h": 32,
@@ -774,7 +774,7 @@
    "density": 1
   },
   "vframes/dialog-corner": {
-   "x": 345,
+   "x": 297,
    "y": 2191,
    "w": 32,
    "h": 32,
@@ -790,7 +790,7 @@
    "density": 1
   },
   "vframes/dialog-header-3#c": {
-   "x": 2690,
+   "x": 2666,
    "y": 2111,
    "w": 91,
    "h": 40,
@@ -834,14 +834,6 @@
    "y": 1839,
    "w": 128,
    "h": 128,
-   "edge": null,
-   "density": 1
-  },
-  "vhud/actionbar-left-end": {
-   "x": 2666,
-   "y": 2111,
-   "w": 8,
-   "h": 43,
    "edge": null,
    "density": 1
   },
@@ -934,7 +926,7 @@
    "density": 1
   },
   "vhud/skull": {
-   "x": 393,
+   "x": 345,
    "y": 2191,
    "w": 32,
    "h": 32,
@@ -942,7 +934,7 @@
    "density": 1
   },
   "vhud/statusbar-health": {
-   "x": 3069,
+   "x": 3021,
    "y": 2191,
    "w": 64,
    "h": 8,
@@ -950,7 +942,7 @@
    "density": 1
   },
   "vhud/statusbar-mana": {
-   "x": 3149,
+   "x": 3101,
    "y": 2191,
    "w": 64,
    "h": 8,
@@ -958,7 +950,7 @@
    "density": 1
   },
   "vhud/xpbar-fill": {
-   "x": 3229,
+   "x": 3181,
    "y": 2191,
    "w": 64,
    "h": 8,
@@ -1110,7 +1102,7 @@
    "density": 1
   },
   "vquest/gossip-chat": {
-   "x": 2641,
+   "x": 2593,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -1126,7 +1118,7 @@
    "density": 1
   },
   "vquest/quest-active": {
-   "x": 2673,
+   "x": 2625,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -1134,7 +1126,7 @@
    "density": 1
   },
   "vquest/quest-available": {
-   "x": 2705,
+   "x": 2657,
    "y": 2191,
    "w": 16,
    "h": 16,
