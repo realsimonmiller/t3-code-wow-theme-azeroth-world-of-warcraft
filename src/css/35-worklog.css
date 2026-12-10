@@ -7,6 +7,8 @@
     &>svg{opacity:0!important}
     &::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:var(--ic);image-rendering:auto;outline:1px solid #000}
   }
+  /* an icon that shares its span with words ("Compacting for 4s") takes the left end, in its own spot grown to the icon */
+  & span:has(>svg.lucide:not([class*=chevron])+*){&>svg{width:18px!important;height:18px!important}&::before{right:auto}}
   & span:has(>.lucide-brain){--ic:%fit(vicons/arcane-intellect)}
   & span:has(>.lucide-eye){--ic:%fit(vicons/eye)}
   & span:has(>.lucide-square-pen){--ic:%fit(vicons/quill)}
