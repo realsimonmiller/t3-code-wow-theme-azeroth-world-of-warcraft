@@ -3,7 +3,7 @@
   "00-base": 8100,
   "20-sidebar": 9413,
   "30-chat": 6431,
-  "35-worklog": 1035,
+  "35-worklog": 1045,
   "40-composer": 11730,
   "45-cast-spells": 5690,
   "50-panels": 6106,
@@ -12,6 +12,6 @@
   "60-overlays": 8430,
   "70-fx": 2586,
   "75-milestones": 4179,
-  "spare": 2978,
+  "spare": 2968,
   "36-newthread": 580
 }
