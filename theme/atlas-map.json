@@ -2,7 +2,7 @@
  "atlas": {
   "width": 3804,
   "height": 2272,
-  "bytes": 1315456,
+  "bytes": 1320368,
   "gutter": 16
  },
  "wallpaper": {
@@ -14,7 +14,7 @@
  },
  "sprites": {
   "base/drop#c": {
-   "x": 539,
+   "x": 731,
    "y": 2191,
    "w": 78,
    "h": 28,
@@ -142,7 +142,7 @@
    "density": 1
   },
   "panels/foot#c": {
-   "x": 2689,
+   "x": 2881,
    "y": 2191,
    "w": 316,
    "h": 14,
@@ -254,7 +254,7 @@
    "density": 1
   },
   "sb/plate#c": {
-   "x": 393,
+   "x": 585,
    "y": 2191,
    "w": 130,
    "h": 28,
@@ -278,7 +278,7 @@
    "density": 1
   },
   "sb/sel": {
-   "x": 1425,
+   "x": 1617,
    "y": 2191,
    "w": 128,
    "h": 16,
@@ -286,7 +286,7 @@
    "density": 1
   },
   "sb/selg": {
-   "x": 1569,
+   "x": 1761,
    "y": 2191,
    "w": 128,
    "h": 16,
@@ -390,7 +390,7 @@
    "density": 1
   },
   "vcontrols/dialog-button-disabled#c": {
-   "x": 777,
+   "x": 969,
    "y": 2191,
    "w": 104,
    "h": 23,
@@ -414,7 +414,7 @@
    "density": 1
   },
   "vcontrols/dialog-button-down#c": {
-   "x": 897,
+   "x": 1089,
    "y": 2191,
    "w": 104,
    "h": 23,
@@ -438,7 +438,7 @@
    "density": 1
   },
   "vcontrols/dialog-button-highlight-alpha": {
-   "x": 633,
+   "x": 825,
    "y": 2191,
    "w": 128,
    "h": 23,
@@ -446,7 +446,7 @@
    "density": 1
   },
   "vcontrols/dialog-button-up#c": {
-   "x": 1017,
+   "x": 1209,
    "y": 2191,
    "w": 104,
    "h": 23,
@@ -470,7 +470,7 @@
    "density": 1
   },
   "vcontrols/expand-arrow": {
-   "x": 2145,
+   "x": 2337,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -478,7 +478,7 @@
    "density": 1
   },
   "vcontrols/listbox-highlight-alpha": {
-   "x": 1713,
+   "x": 1905,
    "y": 2191,
    "w": 128,
    "h": 16,
@@ -486,7 +486,7 @@
    "density": 1
   },
   "vcontrols/minus-down": {
-   "x": 2177,
+   "x": 2369,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -494,7 +494,7 @@
    "density": 1
   },
   "vcontrols/minus-up": {
-   "x": 2209,
+   "x": 2401,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -510,7 +510,7 @@
    "density": 1
   },
   "vcontrols/plus-down": {
-   "x": 2241,
+   "x": 2433,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -518,7 +518,7 @@
    "density": 1
   },
   "vcontrols/plus-highlight-alpha": {
-   "x": 2273,
+   "x": 2465,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -526,7 +526,7 @@
    "density": 1
   },
   "vcontrols/plus-up": {
-   "x": 2305,
+   "x": 2497,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -534,7 +534,7 @@
    "density": 1
   },
   "vcontrols/quest-title-highlight-alpha": {
-   "x": 1857,
+   "x": 2049,
    "y": 2191,
    "w": 128,
    "h": 16,
@@ -542,7 +542,7 @@
    "density": 1
   },
   "vcontrols/questlog-title-highlight-alpha": {
-   "x": 2001,
+   "x": 2193,
    "y": 2191,
    "w": 128,
    "h": 16,
@@ -550,7 +550,7 @@
    "density": 1
   },
   "vcontrols/radio-checked": {
-   "x": 2337,
+   "x": 2529,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -558,7 +558,7 @@
    "density": 1
   },
   "vcontrols/radio-normal": {
-   "x": 2369,
+   "x": 2561,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -566,7 +566,7 @@
    "density": 1
   },
   "vcontrols/red-button-disabled#c": {
-   "x": 1137,
+   "x": 1329,
    "y": 2191,
    "w": 56,
    "h": 22,
@@ -590,7 +590,7 @@
    "density": 1
   },
   "vcontrols/red-button-down#c": {
-   "x": 1209,
+   "x": 1401,
    "y": 2191,
    "w": 56,
    "h": 22,
@@ -614,7 +614,7 @@
    "density": 1
   },
   "vcontrols/red-button-highlight-alpha#c": {
-   "x": 1281,
+   "x": 1473,
    "y": 2191,
    "w": 56,
    "h": 22,
@@ -638,7 +638,7 @@
    "density": 1
   },
   "vcontrols/red-button-up#c": {
-   "x": 1353,
+   "x": 1545,
    "y": 2191,
    "w": 56,
    "h": 22,
@@ -662,7 +662,7 @@
    "density": 1
   },
   "vcontrols/scroll-down-disabled": {
-   "x": 2401,
+   "x": 2593,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -670,7 +670,7 @@
    "density": 1
   },
   "vcontrols/scroll-down-down": {
-   "x": 2433,
+   "x": 2625,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -678,7 +678,7 @@
    "density": 1
   },
   "vcontrols/scroll-down-up": {
-   "x": 2465,
+   "x": 2657,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -686,7 +686,7 @@
    "density": 1
   },
   "vcontrols/scroll-up-disabled": {
-   "x": 2497,
+   "x": 2689,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -694,7 +694,7 @@
    "density": 1
   },
   "vcontrols/scroll-up-down": {
-   "x": 2529,
+   "x": 2721,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -702,7 +702,7 @@
    "density": 1
   },
   "vcontrols/scroll-up-up": {
-   "x": 2561,
+   "x": 2753,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -934,7 +934,7 @@
    "density": 1
   },
   "vhud/statusbar-health": {
-   "x": 3021,
+   "x": 3213,
    "y": 2191,
    "w": 64,
    "h": 8,
@@ -942,23 +942,23 @@
    "density": 1
   },
   "vhud/statusbar-mana": {
-   "x": 3101,
-   "y": 2191,
+   "x": 105,
+   "y": 2239,
    "w": 64,
    "h": 8,
    "edge": null,
    "density": 1
   },
   "vhud/xpbar-fill": {
-   "x": 3181,
-   "y": 2191,
+   "x": 185,
+   "y": 2239,
    "w": 64,
    "h": 8,
    "edge": null,
    "density": 1
   },
   "vhud/xpbar-fill-rested": {
-   "x": 105,
+   "x": 265,
    "y": 2239,
    "w": 64,
    "h": 8,
@@ -1102,7 +1102,7 @@
    "density": 1
   },
   "vquest/gossip-chat": {
-   "x": 2593,
+   "x": 2785,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -1117,8 +1117,40 @@
    "edge": null,
    "density": 1
   },
+  "vquest/object-blue": {
+   "x": 393,
+   "y": 2191,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/object-green": {
+   "x": 441,
+   "y": 2191,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/object-red": {
+   "x": 489,
+   "y": 2191,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/object-yellow": {
+   "x": 537,
+   "y": 2191,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
   "vquest/quest-active": {
-   "x": 2625,
+   "x": 2817,
    "y": 2191,
    "w": 16,
    "h": 16,
@@ -1126,7 +1158,7 @@
    "density": 1
   },
   "vquest/quest-available": {
-   "x": 2657,
+   "x": 2849,
    "y": 2191,
    "w": 16,
    "h": 16,

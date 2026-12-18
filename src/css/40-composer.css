@@ -75,7 +75,7 @@ aside [aria-label^="Context: "]{&::before,&::after{content:"";position:fixed;top
   flex:1;min-width:0;height:43px!important;justify-content:flex-end;align-items:center!important;gap:4px;padding:0 4px;
   background:%lft(cmp/rec-l),%rgt(cmp/rec-r),%tile(cmp/rec-m)!important;
   & button:not([aria-label^=More]){
-    height:28px!important;background:var(--drop)!important;border:solid #0000!important;border-width:0 6px!important;padding:0 28px 0 2px!important;color:#fff!important;font:12px var(--f)!important;
+    height:28px!important;background:var(--drop)!important;border:solid #0000!important;border-width:0 6px!important;padding:0 28px 0 6px!important;color:#fff!important;font:12px var(--f)!important;
     &:hover{filter:brightness(1.25)}
     & [data-composer-control-label]{color:var(--g)}
   }
