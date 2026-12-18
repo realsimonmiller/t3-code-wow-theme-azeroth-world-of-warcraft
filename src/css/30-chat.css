@@ -10,6 +10,10 @@
   & [data-thread-title-chevron]{color:var(--g)}
 }
 
+/* bold: the interface face has one weight, and the browser's own bold of it is heavy; a thin outline in the text's
+   colour draws a calmer one (asked for), in replies, your messages and anywhere else */
+:is(strong,b){font-weight:500!important;-webkit-text-stroke:.3px currentColor}
+
 /* assistant message: quest text on the page (QuestFont ink, QuestTitleFont headings). The pane is the 1.12 parchment
    tile at native size, repeating, recoloured to the quest log's light tan and laid thin over that tan (one soft lossy
    picture), inside the tooltip's border with its fill left out (lossless). Nothing is scaled or stretched, so it holds
@@ -23,7 +27,7 @@
   & h3{font-size:20px}
   & h4{font-size:17px}
   & >:first-child{margin-top:0}
-  & strong{color:#000!important;font-weight:700}
+  & strong{color:#000!important}
   & ul{list-style:disc}
   & li::marker{color:#1f1408}
   & a{color:#8a1500;text-decoration:underline 1px;text-underline-offset:3px;&:hover{color:#c41a00}}

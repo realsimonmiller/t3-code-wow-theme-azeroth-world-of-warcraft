@@ -5,7 +5,7 @@ CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
   00-base.css                                                 8096  of   8100  (4 left)
   20-sidebar.css                                              9413  of   9413  (0 left)
-  30-chat.css                                                 6429  of   6431  (2 left)
+  30-chat.css                                                 6491  of   6431  OVER by 60
   35-worklog.css                                              1031  of   1045  (14 left)
   36-newthread.css                                             580  of    580  (0 left)
   40-composer.css                                            11722  of  11730  (8 left)
@@ -57,9 +57,9 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        96797  of 100000  (3203 left)
+  css                                                        96859  of 100000  (3141 left)
   budgets add up to 100000 (files 69520, data 27512, spare 2968)
-  overruns taken from the spare: 0 of 2968
+  overruns taken from the spare: 60 of 2968
 
 Atlas
 ------------------------------------------------------------------------------------------
@@ -72,3 +72,4 @@ Warnings
 ------------------------------------------------------------------------------------------
   chat/fill: 1.12 pixel art as a lossy data URI smears; leave "uri" out and the build picks the smaller lossless encoding.
   panels/band: 1.12 pixel art as a lossy data URI smears; leave "uri" out and the build picks the smaller lossless encoding.
+  budget: 30-chat.css uses 6491 characters, 60 over its 6431.
