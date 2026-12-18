@@ -27,6 +27,11 @@ bar the connection (see [Live bars](#live-bars-context-machine-load-connection))
 
 ![The player frame, the experience bar as the context window and the latency meter](screenshots/hud.jpg)
 
+## Theming other apps
+
+[design-guide/](design-guide) packages the look for any web app: a plain-CSS kit (`wow.css` with the art and font),
+a demo page, the rules that make it read as the game, and a catalogue of all 748 textures with links.
+
 ## What each part becomes
 
 | T3 Code | In the theme |

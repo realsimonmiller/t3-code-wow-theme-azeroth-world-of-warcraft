@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wow.css demo</title>
+<link rel="stylesheet" href="wow.css">
+<style>
+  body{margin:0;min-height:100vh;--wow-wallpaper:url("../../assets/wallpaper/khazalgar-hallowfall-concept-2560.jpg")}
+  main{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:48px 28px;padding:56px 28px 40px;max-width:1180px;margin:auto}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+  .label{color:var(--wow-grey);font-size:10px;margin:10px 0 2px}
+  .settings-btn{position:relative;display:inline-block}
+  .settings-btn .wow-gem{position:absolute;top:-4px;right:-4px}
+  .hud{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:center}
+</style>
+</head>
+<body class="wow wow-world">
+  <div class="wow-zone-text wow-fade-in" style="padding-top:28px">Azeroth design kit</div>
+  <div class="wow-subzone wow-fade-in">wow.css, from the game's own 1.12 art</div>
+  <main>
+    <section class="wow-window">
+      <header class="wow-window-title">Quest Log</header>
+      <button class="wow-close" aria-label="Close"></button>
+      <ul class="wow-list">
+        <li class="wow-list-header"><button class="wow-minus" aria-label="Collapse"></button>Elwynn Forest</li>
+        <li class="wow-list-item"><span class="wow-mark-complete"></span> Review the Q3 numbers</li>
+        <li class="wow-list-item is-selected"><span class="wow-mark-available"></span> Fix the login page</li>
+        <li class="wow-list-detail">Find the bad redirect: 1/1</li>
+        <li class="wow-list-item"><span class="wow-mark-active"></span> Wolves of the forest</li>
+        <li class="wow-list-item"><span class="wow-mark-failed"></span> Deploy to staging</li>
+        <li class="wow-list-header"><button class="wow-plus" aria-label="Expand"></button>Westfall</li>
+      </ul>
+      <div class="wow-divider"></div>
+      <div class="row"><button class="wow-btn">Accept</button><button class="wow-btn">Decline</button><button class="wow-btn" disabled>Share</button></div>
+    </section>
+
+    <section class="wow-window">
+      <header class="wow-window-title">Interface Options</header>
+      <button class="wow-close" aria-label="Close"></button>
+      <nav class="wow-tabs" role="tablist"><button class="wow-tab" role="tab" aria-selected="true">General</button><button class="wow-tab" role="tab">Chat</button><button class="wow-tab" role="tab">Sound</button></nav>
+      <div class="wow-inset" style="padding:10px">
+        <div class="label">Name</div>
+        <input class="wow-input" placeholder="Thrall" style="width:200px">
+        <div class="label">Realm</div>
+        <span class="wow-select"><select><option>Kazzak</option><option>Stormrage</option></select></span>
+        <div class="row"><label><input type="checkbox" class="wow-check" checked> Show quest marks</label></div>
+        <div class="row"><label><input type="checkbox" class="wow-check"> Sound effects</label></div>
+        <div class="row"><label><input type="radio" name="r" class="wow-radio" checked> Horde</label><label><input type="radio" name="r" class="wow-radio"> Alliance</label></div>
+        <div class="label">Volume</div>
+        <input type="range" class="wow-slider" value="70">
+      </div>
+    </section>
+
+    <section class="wow-parchment">
+      <h2>The Defias Brotherhood</h2>
+      <p>Speak with Gryan Stoutmantle on the Sentinel Hill in Westfall. He has been looking for <b>brave souls</b> to stop the Defias.</p>
+      <div class="wow-break"></div>
+      <h3>Rewards</h3>
+      <p>You will receive: 2 <span class="wow-coin-gold"></span> 40 <span class="wow-coin-silver"></span> and <span class="wow-q-rare">[Blue Linen Robe]</span></p>
+    </section>
+
+    <section>
+      <div class="wow-tooltip" style="display:inline-block">
+        <div class="wow-q-epic">Thunderfury, Blessed Blade</div>
+        <div>Binds when picked up</div>
+        <div>One-hand <span style="float:right;padding-left:40px">Sword</span></div>
+        <div class="wow-success">Chance on hit: lightning</div>
+      </div>
+      <div class="wow-dialog" style="margin-top:20px">
+        <div class="row" style="justify-content:center"><img src="img/dialog-alert.png" width="32" height="32" alt=""> Delete this thread?</div>
+        <div class="row" style="justify-content:center"><button class="wow-btn">Okay</button><button class="wow-btn">Cancel</button></div>
+      </div>
+      <div class="wow-bubble" style="margin-top:20px;display:inline-block">Anyone up for Deadmines?</div>
+    </section>
+
+    <section class="hud">
+      <div class="wow-castbar" style="--value:62%"><span>Hearthstone</span></div>
+      <div style="width:220px">
+        <div class="wow-bar wow-bar-health" style="--value:72%">720 / 1000</div>
+        <div class="wow-bar wow-bar-mana" style="--value:40%;margin-top:2px">400 / 1000</div>
+        <div class="wow-bar" style="--value:55%;margin-top:2px">XP 55%</div>
+      </div>
+      <div class="row">
+        <button class="wow-slot" style="background-image:url(img/icons/fireball.png)"><span class="wow-key">1</span></button>
+        <button class="wow-slot" style="background-image:url(img/icons/frostbolt.png)"><span class="wow-key">2</span></button>
+        <button class="wow-slot" style="background-image:url(img/icons/hearthstone.png)"><span class="wow-key">3</span><span class="wow-count">5</span></button>
+        <button class="wow-slot" style="background-image:url(img/icons/gears.png)"><span class="wow-key">4</span></button>
+        <span class="settings-btn"><button class="wow-btn">Settings</button><span class="wow-gem"></span></span>
+        <span class="wow-gem"></span><span class="wow-gem wow-gem-red"></span><span class="wow-gem wow-gem-green"></span><span class="wow-gem wow-gem-blue"></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

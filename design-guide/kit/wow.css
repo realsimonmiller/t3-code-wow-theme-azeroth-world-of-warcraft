@@ -1,0 +1,216 @@
+/* wow.css: the World of Warcraft 1.12 interface as plain CSS, from the game's own art.
+   Framework-free: add class="wow" to <body> (or any root) and use the wow-* classes. Pictures are in img/, the font in fonts/;
+   keep the three together (or rewrite the url()s). See ../README.md for the rules and ../ASSETS.md for every other texture. */
+
+@font-face{font-family:Friz;src:local("Friz Quadrata Std"),local("Friz Quadrata TT"),local("FrizQuadrataTT"),local("Friz Quadrata")}
+@font-face{font-family:Azeroth;src:url("fonts/azeroth-ui.woff2") format("woff2");font-weight:100 500;size-adjust:94%;ascent-override:91%;descent-override:23%;line-gap-override:0%}
+
+:root{
+  /* text */
+  --wow-gold:#ffd100;          /* names, titles, labels, controls (GameFontNormal) */
+  --wow-white:#fff;            /* content, values; gold text turns white on hover and when selected */
+  --wow-grey:#b3b3b3;          /* quiet text, zone headers */
+  --wow-disabled:#808080;
+  --wow-objective:#ccc;        /* list details, "- " objectives */
+  --wow-dim-gold:#bf9c00;
+  --wow-ink:#2e1f0f;           /* body text on parchment (no shadow there) */
+  --wow-ink-title:#000;        /* titles on parchment, with a 1 px #7d590d shadow */
+  --wow-red:#ff2020;           /* errors */
+  --wow-green:#19ff19;
+  --wow-orange:#ff8040;        /* warnings */
+  --wow-link:#66bbff;
+  /* surfaces */
+  --wow-tooltip:#11141d;       /* tooltip navy, as the game tints it */
+  --wow-panel:rgb(31 30 33 / .8);
+  --wow-button:#620201;        /* the red button's middle, for anything not drawn with the art */
+  --wow-selection:#6d5c0f;
+  /* item quality */
+  --wow-poor:#9d9d9d;--wow-common:#fff;--wow-uncommon:#1eff00;--wow-rare:#0070dd;--wow-epic:#a335ee;--wow-legendary:#ff8000;--wow-artifact:#e6cc80;
+  /* type */
+  --wow-font:Friz,Azeroth,Optima,Palatino,Georgia,serif;                       /* everything */
+  --wow-font-title:Morpheus,Cinzel,"Trajan Pro",var(--wow-font);              /* quest titles, big zone text */
+  --wow-font-chat:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;   /* chat, edit boxes, numbers */
+  --wow-shadow:1px 1px 0 #000;                                                /* every text on a dark surface, no blur */
+}
+
+/* the root: dark, gold and white, hard shadows, no rounded corners or soft shadows anywhere */
+.wow{font:12px/1.35 var(--wow-font);color:var(--wow-white);text-shadow:var(--wow-shadow);background:#12100e;-webkit-font-smoothing:antialiased}
+.wow *{border-radius:0;box-shadow:none}
+.wow ::selection{background:var(--wow-selection);color:#fff}
+.wow :is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:1px solid var(--wow-gold);outline-offset:1px}
+.wow a{color:var(--wow-link);text-decoration:none}.wow a:hover{text-decoration:underline}
+.wow :is(strong,b){font-weight:500;-webkit-text-stroke:.3px currentColor}   /* the face has one weight: a thin outline draws a calm bold */
+.wow h1,.wow h2,.wow h3,.wow-gold{color:var(--wow-gold);font-weight:400}
+.wow h1{font-size:18px}.wow h2{font-size:16px}.wow h3{font-size:14px}
+/* the art is drawn for 1x: on whole-number densities show its pixels exactly; photos stay smooth */
+@media (resolution:2dppx),(resolution:3dppx){.wow{image-rendering:pixelated}.wow :is(img,video,canvas):not(.wow-icon){image-rendering:auto}}
+
+/* the world behind the windows: set --wow-wallpaper:url(...) to a picture from assets/wallpaper; it is darkened so panels read */
+.wow-world{background:radial-gradient(ellipse at 50% 45%,#0000 35%,#000a 100%),linear-gradient(#0009,#0009),var(--wow-wallpaper,none) center/cover no-repeat fixed,#12100e}
+
+/* ---------- frames (nine-slices) ---------- */
+/* grey dialog box: pop-ups, option boxes, small windows. The rim is 16 px; content sits inside it */
+.wow-dialog{border:16px solid #0000;border-image:url("img/frame-dialog.png") 16 fill/16px repeat;padding:4px 8px}
+.wow-dialog-gold{border:16px solid #0000;border-image:url("img/frame-dialog-gold.png") 16 fill/16px repeat;padding:4px 8px}
+/* tooltip: also menus, drop-down lists, cards. First line larger and coloured, lines tight */
+.wow-tooltip{border:8px solid #0000;border-image:url("img/frame-tooltip.png") 8 fill/8px stretch;padding:2px 4px;line-height:1.3}
+.wow-tooltip>:first-child{font-size:14px}
+/* chat bubble: a person's message */
+.wow-bubble{border:16px solid #0000;border-image:url("img/frame-bubble.png") 16 fill/16px repeat;padding:0 4px;font:14px var(--wow-font-chat)}
+
+/* a window: dialog frame + the title plate hanging over the top edge + close button in the corner.
+   <section class="wow-window"><header class="wow-window-title">Quest Log</header><button class="wow-close" aria-label="Close"></button>…</section> */
+.wow-window{position:relative;border:16px solid #0000;border-image:url("img/frame-dialog.png") 16 fill/16px repeat;padding:22px 10px 8px}
+.wow-window-title{position:absolute;top:-28px;left:50%;translate:-50% 0;min-width:139px;height:40px;box-sizing:border-box;
+  border:solid #0000;border-width:0 24px;border-image:url("img/dialog-header-3.png") 0 24 fill/0 24px repeat;
+  padding:0 4px 2px;display:grid;place-items:center;white-space:nowrap;color:var(--wow-gold);font-size:12px}
+.wow-close{position:absolute;top:-12px;right:-12px;width:32px;height:32px;padding:0;border:0;cursor:pointer;background:url("img/close-up.png")}
+.wow-close:hover{background:url("img/close-highlight-alpha.png"),url("img/close-up.png")}
+.wow-close:active{background:url("img/close-down.png")}
+
+/* ---------- surfaces ---------- */
+.wow-stone{background:url("img/stone-tile.png") 0 0/96px 96px;color:#fff}
+.wow-dark{background:url("img/dark-tile.png") 0 0/64px 64px}
+.wow-marble{background:url("img/marble-dark-tile.png") 0 0/96px 96px}
+/* parchment: brown ink, black titles, no black shadow */
+.wow-parchment{background:radial-gradient(ellipse,#0000 55%,#5a3a1466 100%),url("img/parchment-tile.png") 0 0/128px 128px;color:var(--wow-ink);text-shadow:none;font-size:13px;padding:12px 16px}
+.wow-parchment :is(h1,h2,h3){color:var(--wow-ink-title);font-family:var(--wow-font-title);text-shadow:1px 1px 0 #7d590d}
+/* the inset panel: content sunk one step darker than its frame */
+.wow-inset{background:var(--wow-panel);border:3px solid #0000;outline:1px solid #000;outline-offset:-3px}
+
+/* ---------- buttons ---------- */
+/* the red panel button: 22 px high, 12 px end caps, gold text that turns white on hover; width = text + 40 */
+.wow-btn{position:relative;display:inline-grid;place-items:center;height:22px;min-width:80px;box-sizing:border-box;padding:0 8px;cursor:pointer;
+  border:solid #0000;border-width:0 12px;border-image:url("img/red-button-up.png") 0 12 fill/0 12px stretch;background:none;
+  color:var(--wow-gold);font:12px var(--wow-font);text-shadow:var(--wow-shadow);white-space:nowrap}
+.wow-btn:hover::after,.wow-btn:focus-visible::after{content:"";position:absolute;inset:0 -12px;pointer-events:none;border:solid #0000;border-width:0 12px;border-image:url("img/red-button-highlight-alpha.png") 0 12 fill/0 12px stretch}
+.wow-btn:hover{color:#fff}
+.wow-btn:active{border-image-source:url("img/red-button-down.png");padding:2px 6px 0 10px}
+.wow-btn:disabled,.wow-btn[aria-disabled=true]{border-image-source:url("img/red-button-disabled.png");color:var(--wow-disabled);cursor:default}
+.wow-btn:disabled::after{display:none}
+.wow-btn-big{height:36px;font-size:16px}       /* the game menu's big red button: same art, taller */
+
+/* small icon buttons */
+.wow-plus,.wow-minus{width:16px;height:16px;border:0;padding:0;background:url("img/plus-up.png");cursor:pointer}
+.wow-minus{background-image:url("img/minus-up.png")}
+
+/* ---------- form controls ---------- */
+/* edit box: 20 px, 8 px caps, narrow sans as the game's chat font */
+.wow-input{height:20px;box-sizing:border-box;border:solid #0000;border-width:0 8px;border-image:url("img/input.png") 0 8 fill/0 8px repeat;
+  background:none;color:#fff;font:14px var(--wow-font-chat);text-shadow:var(--wow-shadow);padding:0 2px;outline:0}
+.wow-input::placeholder{color:var(--wow-disabled)}
+textarea.wow-input{height:auto;min-height:60px;border:8px solid #0000;border-image:url("img/frame-tooltip.png") 8 fill/8px stretch;padding:2px 4px}
+
+/* drop-down: wrap a <select> in <span class="wow-select"> (the arrow button is drawn by the wrapper) */
+.wow-select{position:relative;display:inline-block;height:28px}
+.wow-select select{appearance:none;height:28px;min-width:120px;box-sizing:border-box;border:solid #0000;border-width:0 13px;
+  border-image:url("img/dropdown-field.png") 0 13 fill/0 13px stretch;background:none;padding:0 18px 0 0;
+  color:#fff;font:12px var(--wow-font);text-shadow:var(--wow-shadow);cursor:pointer;outline-offset:-4px}
+.wow-select::after{content:"";position:absolute;right:2px;top:1px;width:27px;height:26px;pointer-events:none;background:url("img/dropdown-arrow.png")}
+.wow-select:hover select{filter:brightness(1.25)}
+.wow-select select option{background:var(--wow-tooltip);color:#fff}
+
+/* check box and radio button: real inputs, the game's art */
+.wow-check{appearance:none;margin:0;width:24px;height:24px;vertical-align:middle;cursor:pointer;background:url("img/checkbox-up.png") center/32px 32px}
+.wow-check:hover{background:url("img/checkbox-highlight-alpha.png") center/32px 32px,url("img/checkbox-up.png") center/32px 32px}
+.wow-check:checked{background:url("img/checkbox-check.png") center/32px 32px,url("img/checkbox-up.png") center/32px 32px}
+.wow-radio{appearance:none;margin:0;width:16px;height:16px;vertical-align:middle;cursor:pointer;background:url("img/radio-normal.png")}
+.wow-radio:hover{background:url("img/radio-highlight-alpha.png"),url("img/radio-normal.png")}
+.wow-radio:checked{background:url("img/radio-checked.png")}
+.wow label:has(>:is(.wow-check,.wow-radio)){display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+
+/* slider: <input type="range" class="wow-slider"> */
+.wow-slider{appearance:none;width:144px;height:17px;box-sizing:border-box;margin:0;background:none;border:8px solid #0000;border-width:6px 8px;border-image:url("img/slider-border-filled.png") 8 fill/6px 8px stretch;cursor:pointer}
+.wow-slider::-webkit-slider-thumb{appearance:none;width:16px;height:32px;background:url("img/slider-thumb.png") center/32px 32px;border:0}
+.wow-slider::-moz-range-thumb{width:16px;height:32px;background:url("img/slider-thumb.png") center/32px 32px;border:0}
+
+/* ---------- tabs ---------- */
+/* <nav class="wow-tabs"><button class="wow-tab" aria-selected="true">General</button>…</nav>; selected is brighter, text white */
+.wow-tabs{display:flex;align-items:flex-end;gap:0;padding-left:8px}
+.wow-tab{position:relative;height:32px;min-width:64px;box-sizing:border-box;padding:6px 4px 0;margin-right:-6px;cursor:pointer;background:none;
+  border:solid #0000;border-width:0 16px;border-image:url("img/tab-inactive.png") 0 16 fill/0 16px stretch;
+  color:var(--wow-gold);font:10px var(--wow-font);text-shadow:var(--wow-shadow)}
+.wow-tab:hover::after{content:"";position:absolute;inset:0 -16px;pointer-events:none;background:url("img/tab-highlight-alpha.png") center 6px/100% 32px no-repeat}
+.wow-tab[aria-selected=true]{border-image-source:url("img/tab-active.png");color:#fff;z-index:1}
+
+/* ---------- lists ---------- */
+/* three tiers as the quest log: grey header with +/-, gold rows, grey "- " details. Hover lights the row; selected is a gold band that fades at both ends */
+.wow-list{list-style:none;margin:0;padding:0}
+.wow-list-header{display:flex;align-items:center;gap:4px;height:22px;color:var(--wow-grey);font-size:14px}
+.wow-list-item{position:relative;isolation:isolate;display:block;padding:1px 6px 1px 20px;color:var(--wow-gold);cursor:pointer}
+.wow-list-item:is(:hover,[aria-selected=true],.is-selected){color:#fff}
+.wow-list-item:is(:hover,[aria-selected=true],.is-selected)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url("img/questlog-title-highlight-alpha.png") 0 0/100% 100%;opacity:.6;mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}
+.wow-list-item:is([aria-selected=true],.is-selected)::before{background-image:url("img/listbox-highlight-alpha.png");opacity:.75}
+.wow-list-detail{padding-left:30px;color:var(--wow-objective)}
+.wow-list-detail::before{content:"- "}
+
+/* ---------- dividers ---------- */
+.wow-divider{height:16px;border:solid #0000;border-width:0 12px 0 8px;border-image:url("img/divider.png") 0 12 0 8 fill/0 12px 0 8px stretch;margin:6px 0}
+.wow-break{height:32px;background:url("img/horizontal-break.png") center/256px 32px no-repeat;margin:4px 0}   /* the ornament on parchment */
+
+/* ---------- bars ---------- */
+/* <div class="wow-bar wow-bar-health" style="--value:72%"><span>720 / 1000</span></div> */
+.wow-bar{position:relative;height:16px;box-sizing:border-box;border:solid #0000;border-width:5px 8px;border-image:url("img/statusbar-border.png") 5 8 fill/5px 8px stretch;
+  display:grid;place-items:center;font:10px var(--wow-font);color:#fff;isolation:isolate}
+.wow-bar::before{content:"";position:absolute;inset:-2px -5px;width:calc((100% + 10px) * var(--value,50%) / 100%);max-width:calc(100% + 10px);z-index:-1;background:url("img/xpbar-fill.png") 0 0/64px 100%}
+.wow-bar-health::before{background-image:url("img/statusbar-health.png")}
+.wow-bar-mana::before{background-image:url("img/statusbar-mana.png")}
+.wow-bar-rested::before{background-image:url("img/xpbar-fill-rested.png")}
+.wow-bar-cast::before{background-image:url("img/castbar-fill.png")}
+/* the cast bar: fixed 256x64 art over a 195x13 fill that ends in a bright spark; <div class="wow-castbar" style="--value:40%"><span>Hearthstone</span></div> */
+.wow-castbar{position:relative;width:256px;height:64px;display:grid;place-items:center;padding-top:3px;box-sizing:border-box;font-size:12px;isolation:isolate}
+.wow-castbar::before{content:"";position:absolute;left:31px;top:28px;height:13px;width:calc(195px * var(--value,50%) / 100%);z-index:-2;
+  background:linear-gradient(to left,#fff 0 2px,#fff9 2px 4px,#fff0 9px),url("img/castbar-fill.png") 0 0/64px 13px}
+.wow-castbar::after{content:"";position:absolute;inset:0;z-index:-1;background:url("img/castbar-border.png")}
+
+/* ---------- icons, slots, marks ---------- */
+/* an icon: <img class="wow-icon" src="img/icons/gear.png">. 64x64 art, shown at 36 (the classic slot) */
+.wow-icon{width:36px;height:36px;image-rendering:auto;vertical-align:middle}
+/* action slot: a button in the bar's pocket */
+.wow-slot{position:relative;width:36px;height:36px;padding:0;border:1px solid #000;background:#000 center/cover;cursor:pointer}
+.wow-slot:hover::after{content:"";position:absolute;inset:0;background:#fff3;mix-blend-mode:screen}
+.wow-slot>.wow-key{position:absolute;top:1px;right:2px;font:12px var(--wow-font-chat);color:#999;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000}
+.wow-slot>.wow-count{position:absolute;bottom:0;right:2px;font:14px var(--wow-font-chat);color:#fff;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000}
+/* quest marks: ! a task waiting, ? done (gold) or in progress (grey), a skull when it failed */
+.wow-mark-available,.wow-mark-complete,.wow-mark-active{display:inline-block;width:16px;height:16px;vertical-align:-3px;background:url("img/quest-available.png")}
+.wow-mark-complete{background-image:url("img/quest-active.png")}
+.wow-mark-active{background-image:url("img/quest-active.png");filter:grayscale(1) brightness(.8)}
+.wow-mark-failed{display:inline-block;width:16px;height:16px;vertical-align:-3px;background:url("img/skull.png") center/16px 16px;image-rendering:auto}
+/* notification gem (replaces dots): put it absolute on a corner; red for errors, green, blue */
+.wow-gem{display:inline-block;width:11px;height:11px;background:url("img/object-yellow.png") center/11px 11px;image-rendering:auto}
+.wow-gem-red{background-image:url("img/object-red.png")}.wow-gem-green{background-image:url("img/object-green.png")}.wow-gem-blue{background-image:url("img/object-blue.png")}
+.wow-coin-gold,.wow-coin-silver,.wow-coin-copper{display:inline-block;width:13px;height:13px;vertical-align:-2px;background:url("img/coin-gold.png") center/13px 13px}
+.wow-coin-silver{background-image:url("img/coin-silver.png")}.wow-coin-copper{background-image:url("img/coin-copper.png")}
+
+/* ---------- text ---------- */
+.wow-zone-text{font:32px var(--wow-font-title);color:var(--wow-gold);text-shadow:2px 2px 0 #000;text-align:center}   /* big screen titles, fading in */
+.wow-subzone{font:18px var(--wow-font-title);color:#fff;text-shadow:2px 2px 0 #000;text-align:center}
+.wow-q-poor{color:var(--wow-poor)}.wow-q-common{color:var(--wow-common)}.wow-q-uncommon{color:var(--wow-uncommon)}.wow-q-rare{color:var(--wow-rare)}.wow-q-epic{color:var(--wow-epic)}.wow-q-legendary{color:var(--wow-legendary)}
+.wow-error{color:var(--wow-red)}.wow-warning{color:var(--wow-orange)}.wow-success{color:var(--wow-green)}.wow-muted{color:var(--wow-grey)}
+.wow code,.wow pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+.wow pre{border:8px solid #0000;border-image:url("img/frame-tooltip.png") 8 fill/8px stretch;padding:2px 6px;overflow:auto}
+
+/* ---------- scroll bars (Chromium, Safari): 16 px, arrow buttons, the knob, no track ---------- */
+.wow ::-webkit-scrollbar{width:16px;height:16px;background:none}
+.wow ::-webkit-scrollbar-track{background:#0005}
+.wow ::-webkit-scrollbar-thumb{background:url("img/scroll-knob.png") center/16px 16px no-repeat;min-height:16px}
+.wow ::-webkit-scrollbar-button{display:none}
+.wow ::-webkit-scrollbar-button:vertical:start:decrement{display:block;height:16px;background:url("img/scroll-up-up.png")}
+.wow ::-webkit-scrollbar-button:vertical:end:increment{display:block;height:16px;background:url("img/scroll-down-up.png")}
+.wow ::-webkit-scrollbar-button:vertical:start:decrement:active{background:url("img/scroll-up-down.png")}
+.wow ::-webkit-scrollbar-button:vertical:end:increment:active{background:url("img/scroll-down-down.png")}
+.wow ::-webkit-scrollbar-button:vertical:start:decrement:disabled{background:url("img/scroll-up-disabled.png")}
+.wow ::-webkit-scrollbar-button:vertical:end:increment:disabled{background:url("img/scroll-down-disabled.png")}
+
+/* ---------- effects ---------- */
+/* "it failed": the low-health glow pulses at the screen's edges. Add .wow-low-health to a full-screen layer */
+.wow-low-health{position:fixed;inset:0;pointer-events:none;background:url("img/low-health.png") center/100% 100%;mix-blend-mode:screen;animation:wow-pulse .52s ease-in-out infinite alternate}
+@keyframes wow-pulse{from{opacity:.2}to{opacity:.9}}
+/* "done": a star burst behind a title */
+.wow-starburst{position:relative}
+.wow-starburst::before{content:"";position:absolute;left:50%;top:50%;width:128px;height:128px;translate:-50% -50%;z-index:-1;background:url("img/starburst.png");mix-blend-mode:screen;animation:wow-burst 1.2s ease-out both}
+@keyframes wow-burst{from{scale:.2;opacity:1}to{scale:2;opacity:0}}
+.wow-fade-in{animation:wow-fade 1.5s ease-out both}
+@keyframes wow-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.wow *,.wow *::before,.wow *::after{animation:none!important;transition:none!important}}
