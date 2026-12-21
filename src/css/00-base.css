@@ -58,10 +58,11 @@ code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mo
 /* except the account badge on a provider icon: T3's own round tag (rounded-full), a circle, a pill for two letters */
 .absolute.rounded-full.text-4xs{border-radius:9999px!important}
 /* T3's small notification dots (settings and tabs: an update or news; a preview's live mark; an integration's warning) are the
-   minimap's gold-rimmed object marks, in the dot's own sense: gold, red for an error, green, blue; centred where the dot was */
-.absolute.rounded-full[class~="size-1.5"]{width:11px!important;height:11px!important;margin:-2.5px;background:%fit(vquest/object-yellow)!important;image-rendering:auto;
+   minimap's gold-rimmed object marks, in the dot's own sense: gold, red for an error, green, blue; centred where the dot was.
+   Newer T3 draws the settings button's dot a size larger (size-2, ringed in the sidebar colour): the same mark */
+.absolute.rounded-full:is([class~="size-1.5"],[class~="size-2"][class~=ring-sidebar]){width:11px!important;height:11px!important;margin:-2.5px;&[class~="size-2"]{top:-1px;right:0;margin:0}background:%fit(vquest/object-yellow)!important;image-rendering:auto;
   &.bg-destructive{background:%fit(vquest/object-red)!important}&.bg-success{background:%fit(vquest/object-green)!important}&:is(.bg-info,.bg-primary){background:%fit(vquest/object-blue)!important}}
-:is(button,span):has(>.absolute.rounded-full[class~="size-1.5"]),button:has(>span>.absolute.rounded-full[class~="size-1.5"]){overflow:visible!important}
+:is(button,span):has(>.absolute.rounded-full:is([class~="size-1.5"],[class~=ring-sidebar])),button:has(>span>.absolute.rounded-full[class~="size-1.5"]){overflow:visible!important}
 
 /* T3 draws soft inner rims with ::before on these */
 [data-slot=popover-popup]::before,[data-slot=tooltip-popup]::before,[data-slot=composer-shell]::before,[data-slot=input-control]::before{display:none}
