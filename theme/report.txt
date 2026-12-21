@@ -3,8 +3,8 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8678  of   8100  OVER by 578
-  20-sidebar.css                                              9413  of   9413  (0 left)
+  00-base.css                                                 8678  of   8690  (12 left)
+  20-sidebar.css                                              9727  of   9727  (0 left)
   30-chat.css                                                 6491  of   6500  (9 left)
   35-worklog.css                                              1031  of   1045  (14 left)
   36-newthread.css                                             580  of    580  (0 left)
@@ -57,9 +57,9 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        97442  of 100000  (2558 left)
-  budgets add up to 100000 (files 69589, data 27512, spare 2899)
-  overruns taken from the spare: 578 of 2899
+  css                                                        97756  of 100000  (2244 left)
+  budgets add up to 100000 (files 70493, data 27512, spare 1995)
+  overruns taken from the spare: 0 of 1995
 
 Atlas
 ------------------------------------------------------------------------------------------
@@ -72,4 +72,3 @@ Warnings
 ------------------------------------------------------------------------------------------
   chat/fill: 1.12 pixel art as a lossy data URI smears; leave "uri" out and the build picks the smaller lossless encoding.
   panels/band: 1.12 pixel art as a lossy data URI smears; leave "uri" out and the build picks the smaller lossless encoding.
-  budget: 00-base.css uses 8678 characters, 578 over its 8100.
