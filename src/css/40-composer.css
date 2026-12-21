@@ -59,7 +59,7 @@ aside [aria-label^="Context: "]>span:nth-child(2){
    (asked for); its numbers (241k / 1M) show on the bar while the mouse is on it, centred, as the game's bar text */
 aside section:has([aria-label^="Context: "]){height:0!important;min-height:0;margin:0!important;padding:0!important;border:0!important;visibility:hidden}
 aside [aria-label^="Context: "]>span:nth-child(2){visibility:visible;&:hover+span{visibility:visible}}
-aside [aria-label^="Context: "]>span:nth-child(3){position:fixed!important;position-anchor:--xp;left:calc(anchor(left) + 6px);top:calc(anchor(top) - 12px);width:calc(anchor-size(width) - 12px);z-index:32;pointer-events:none;
+aside [aria-label^="Context: "]>span:nth-child(3){position:fixed!important;position-anchor:--xp;left:calc(anchor(left) + 6px);top:calc(anchor(top) - 11px);width:calc(anchor-size(width) - 12px);z-index:32;pointer-events:none;
   font:10px/16px var(--f)!important;text-align:center;color:#fff!important;text-shadow:var(--sh)}
 /* the meter leaves the composer's layer, so it would cover the gryphons' feet: the gryphons are drawn again over it,
    on the same spots, only while the real ones are shown */
