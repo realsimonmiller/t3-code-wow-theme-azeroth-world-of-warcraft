@@ -155,8 +155,9 @@
 }
 /* drafts: the chat bubble mark instead of T3's pencil */
 & [data-testid=sidebar-draft-row]{--qm:%at(vquest/gossip-chat);&>div>div>svg:first-child{display:none}}
-/* settled rows: grey like the game's trivial quests */
-& [data-testid=sidebar-row-slim][aria-label]{--bt:10px;--tc:gray;&:hover{--tc:#fff}&>div>span:nth-child(2){font-size:12px;color:var(--tc)!important}}
+/* settled rows: grey like the game's trivial quests; the title starts past the quest mark, which sat on its first letter
+   when T3's project icon is switched off (Simon saw it) */
+& [data-testid=sidebar-row-slim][aria-label]{--bt:10px;padding-left:30px!important;--tc:gray;&:hover{--tc:#fff}&>div>span:nth-child(2){font-size:12px;color:var(--tc)!important}}
 & [data-testid=sidebar-row-folder]{
   --bt:10px;padding-left:30px!important;
   &:has(>div:nth-child(2)){--bt:8px}
