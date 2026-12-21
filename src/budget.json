@@ -4,7 +4,7 @@
   "20-sidebar": 10497,
   "30-chat": 6500,
   "35-worklog": 1045,
-  "40-composer": 11750,
+  "40-composer": 12320,
   "45-cast-spells": 5690,
   "50-panels": 6106,
   "55-player": 2730,
@@ -12,6 +12,6 @@
   "60-overlays": 8430,
   "70-fx": 2586,
   "75-milestones": 4179,
-  "spare": 1075,
+  "spare": 505,
   "36-newthread": 580
 }

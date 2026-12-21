@@ -55,6 +55,12 @@ aside [aria-label^="Context: "]>span:nth-child(2){
   clip-path:inset(0 50% 0 0);container-type:inline-size;z-index:30;background:none!important;
   &>span{background:%tile(cmp/xp-cell),%fit(vhud/xpbar-fill)!important;&::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(100% - 50cqw);background:%tile(cmp/xp-cell),%fit(vhud/xpbar-fill-rested)}}
 }
+/* the panel no longer shows the context window, it is on the bar: its section folds away and only the meter stays seen
+   (asked for); its numbers (241k / 1M) show on the bar while the mouse is on it, centred, as the game's bar text */
+aside section:has([aria-label^="Context: "]){height:0!important;min-height:0;margin:0!important;padding:0!important;border:0!important;visibility:hidden}
+aside [aria-label^="Context: "]>span:nth-child(2){visibility:visible;&:hover+span{visibility:visible}}
+aside [aria-label^="Context: "]>span:nth-child(3){position:fixed!important;position-anchor:--xp;left:calc(anchor(left) + 6px);top:calc(anchor(top) - 13px);width:calc(anchor-size(width) - 12px);z-index:32;pointer-events:none;
+  font:10px/16px var(--f)!important;text-align:center;color:#fff!important;text-shadow:var(--sh)}
 /* the meter leaves the composer's layer, so it would cover the gryphons' feet: the gryphons are drawn again over it,
    on the same spots, only while the real ones are shown */
 @container cl (width>=940px){[data-chat-composer-footer]{anchor-name:--xp,--gr}}
