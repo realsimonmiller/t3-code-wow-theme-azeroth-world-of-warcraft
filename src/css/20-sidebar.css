@@ -82,8 +82,8 @@
    light one below, as carved metal, not a lit line (asked for); hover lights them white as before */
 & :is([data-slot=sidebar-group]:not([role]),[data-slot=sidebar-footer]) button svg.lucide{color:#b8901f!important;stroke-width:2px;filter:drop-shadow(0 -1px 0 #000e) drop-shadow(0 1px 0 #ffd79a3a)}
 & :is([data-slot=sidebar-group]:not([role]),[data-slot=sidebar-footer]) button:hover svg.lucide{color:#fff!important}
-/* the footer's icons fit inside the red button's 16 px face, not over its rims (asked for) */
-& [data-slot=sidebar-footer] button svg.lucide{width:12px!important;height:12px!important;stroke-width:2.6px}
+/* the footer's icons fit inside the red button's face, not over its rims, centred on it (its lit face sits half a px low) (asked for) */
+& [data-slot=sidebar-footer] button svg.lucide{width:12px!important;height:12px!important;stroke-width:2.6px;translate:0 .5px}
 /* the list scrolls with the real scrollbar, standing in the frame's channel: the up button in the top socket, the down
    button in the bottom one, the knob between (base draws them). It is always there, as in the game's text panels:
    with nothing to scroll both arrows are grey and there is no knob. With sbk (base) it follows the scroll position:
@@ -165,7 +165,7 @@
   &::before{content:"";position:absolute;left:0;right:0;bottom:0;height:63px;border-right:24px solid #0000;z-index:-1;background:%rgt(sb/fbr) border-box,%lft(sb/fbl) padding-box;pointer-events:none}
   & ul{gap:0;width:125px}
   & li{flex:1;height:22px;&+li{margin-left:-5px}}
-  & li:not(:has(>[data-sidebar])){position:absolute;right:11px;width:77px;margin:0;& div>button{background:none!important}& :is([viewBox$="32"],.ring-2){display:none}&>*{color:var(--g)!important;&:hover{color:#fff!important}}}
+  & li:not(:has(>[data-sidebar])){position:absolute;right:11px;width:77px;margin:0;& div>button{background:none!important;width:100%;justify-content:center}& :is([viewBox$="32"],.ring-2){display:none}&>*{color:var(--g)!important;&:hover{color:#fff!important}}}
   & :is([data-sidebar=menu-button],li:not(:has(>[data-sidebar]))>*){
     --mf:var(--btn);
     width:100%!important;height:22px!important;padding:0!important;border:solid #0000;border-width:0 4px;justify-content:center;background:var(--mf)!important;

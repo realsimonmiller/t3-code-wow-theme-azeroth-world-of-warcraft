@@ -1,7 +1,7 @@
 {
   "data": 27512,
   "00-base": 8690,
-  "20-sidebar": 9836,
+  "20-sidebar": 9887,
   "30-chat": 6500,
   "35-worklog": 1045,
   "40-composer": 11730,
@@ -12,6 +12,6 @@
   "60-overlays": 8430,
   "70-fx": 2586,
   "75-milestones": 4179,
-  "spare": 1886,
+  "spare": 1835,
   "36-newthread": 580
 }
