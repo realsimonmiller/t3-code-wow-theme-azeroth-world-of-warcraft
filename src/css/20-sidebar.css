@@ -18,11 +18,11 @@
 
 /* T3's stage label beside the wordmark (Nightly, Dev): the minimap's zone name plate (MinimapBorderTop) with the name
    in GameFontNormal as the zone's is, and in the plate's socket the moon of the day and night dial (GameTimeFrame),
-   drawn at four tenths as an icon, 2.5 px left of and 1.5 px under where it was first (asked for) */
+   drawn at four tenths as an icon, 1.5 px left of and half a px under where it was first (asked for) */
 [data-environment-identification]{
   /* the end pieces' widths as clear side borders: the stretched middle stays between them, not under their cut corners */
   height:28px!important;padding:0 0 3px!important;border:solid #0000!important;border-width:0 32px 0 12px!important;background:%h3(sb/plate)!important;font:12px var(--f)!important;color:var(--g)!important;
-  &::after{content:"";position:absolute;right:-24px;top:5px;%spr(sb/moon .4);image-rendering:auto}
+  &::after{content:"";position:absolute;right:-25px;top:4px;%spr(sb/moon .4);image-rendering:auto}
 }
 
 [data-app-sidebar]{
