@@ -4,7 +4,7 @@ How to make any web app look like the World of Warcraft 1.12 game screen, with t
 for agents (and people) who theme an app other than T3 Code. The T3 Code theme in this repository is the full worked
 example; this folder is the part you can lift into another app.
 
-![The kit's demo page: a quest log window, an options window with tabs and controls, parchment, a tooltip, a dialog, a chat bubble, the cast bar, unit bars, action slots and notification gems](demo.jpg)
+![The kit's demo page: the Quest Log window with its scroll bar, a list window, an options window with tabs and controls, parchment, a tooltip, a dialog, a chat bubble, the cast bar, unit bars, action slots and notification gems](demo.jpg)
 
 ## What is here
 
@@ -107,6 +107,7 @@ Sizes: 10 px small text and tabs, 12 px default, 13 px parchment body, 14 px cha
 | `wow` | | Root: font, colours, shadows, no rounding, pixel-exact art at 2x |
 | `wow-world` | The world behind the interface | `--wow-wallpaper:url(…)`; darkened with a vignette so panels read |
 | `wow-window` + `wow-window-title` + `wow-close` | A window: dialog frame, title plate, close button | Leave 28 px above it for the plate |
+| `wow-questlog` + `wow-questlog-title`, `wow-questlog-close`, `wow-questlog-tools`, `wow-questlog-list`, `wow-questlog-footer` | The Quest Log window: the book in the portrait ring, title bar, close button in its socket, a stone strip for search and tools, the list on dark stone with the scroll bar in the frame's channel, a bar of joined red buttons | A side bar or any list window. At least 300 x 240; it stretches both ways. `--wow-portrait:url(…)` puts another 64 x 64 picture in the ring. Markup is in the comment above its rules in wow.css and in the demo |
 | `wow-dialog`, `wow-dialog-gold` | Grey and gold dialog boxes | Pop-ups, confirmations, small panels. Add `img/dialog-alert.png` for a warning |
 | `wow-tooltip` | Game tooltip | Also menus, drop-down lists, cards, code blocks. First line larger; colour it by quality |
 | `wow-bubble` | Chat bubble | A person's message |
@@ -132,7 +133,7 @@ Sizes: 10 px small text and tabs, 12 px default, 13 px parchment body, 14 px cha
 | `wow-q-poor` … `wow-q-legendary`, `wow-error`, `wow-warning`, `wow-success`, `wow-muted` | Text colours | |
 | `wow-low-health` | The low-health red glow at the screen edges | Something failed |
 | `wow-starburst`, `wow-fade-in` | Star flash, fade | Something finished |
-| (scroll bars) | The game's 16 px scroll bar with arrows | Automatic inside `.wow` in Chromium and Safari |
+| (scroll bars) + `wow-scroll` | The game's 16 px scroll bar: arrow buttons, the knob, no track | Automatic inside `.wow` in Chromium and Safari; with nothing to scroll both arrows are grey. Add `wow-scroll` to a scroller and it behaves as the game's along the scroll: the up arrow greys at the top, the down arrow at the bottom, the knob travels the whole channel |
 
 ## Map the app to the game
 

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="wow.css">
 <style>
   body{margin:0;min-height:100vh;--wow-wallpaper:url("../../assets/wallpaper/khazalgar-hallowfall-concept-2560.jpg")}
-  main{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:48px 28px;padding:56px 28px 40px;max-width:1180px;margin:auto}
+  main{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:110px 28px;padding:90px 28px 40px;max-width:1180px;margin:auto}
   .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
   .label{color:var(--wow-grey);font-size:10px;margin:10px 0 2px}
   .settings-btn{position:relative;display:inline-block}
@@ -19,8 +19,21 @@
   <div class="wow-zone-text wow-fade-in" style="padding-top:28px">Azeroth design kit</div>
   <div class="wow-subzone wow-fade-in">wow.css, from the game's own 1.12 art</div>
   <main>
+    <section class="wow-questlog" style="height:420px">
+      <h2 class="wow-questlog-title">Quest Log</h2>
+      <button class="wow-questlog-close wow-close" aria-label="Close"></button>
+      <div class="wow-questlog-tools"><input class="wow-input" placeholder="Search"></div>
+      <ul class="wow-questlog-list wow-list wow-scroll">
+        <li class="wow-list-header"><button class="wow-minus" aria-label="Collapse"></button>Elwynn Forest</li>
+        <li class="wow-list-item"><span class="wow-mark-complete"></span> Review the Q3 numbers</li><li class="wow-list-item"><span class="wow-mark-available"></span> Fix the login page</li><li class="wow-list-item"><span class="wow-mark-active"></span> Wolves of the forest</li><li class="wow-list-item"><span class="wow-mark-failed"></span> Deploy to staging</li><li class="wow-list-item"><span class="wow-mark-active"></span> Update the price list</li><li class="wow-list-item"><span class="wow-mark-complete"></span> Answer the supplier</li><li class="wow-list-item"><span class="wow-mark-available"></span> Plan the store visit</li><li class="wow-list-item"><span class="wow-mark-active"></span> Clean up the backlog</li>
+        <li class="wow-list-header"><button class="wow-minus" aria-label="Collapse"></button>Westfall</li>
+        <li class="wow-list-item"><span class="wow-mark-complete"></span> Review the Q3 numbers</li><li class="wow-list-item"><span class="wow-mark-available"></span> Fix the login page</li><li class="wow-list-item"><span class="wow-mark-active"></span> Wolves of the forest</li><li class="wow-list-item"><span class="wow-mark-failed"></span> Deploy to staging</li><li class="wow-list-item"><span class="wow-mark-active"></span> Update the price list</li><li class="wow-list-item"><span class="wow-mark-complete"></span> Answer the supplier</li><li class="wow-list-item"><span class="wow-mark-available"></span> Plan the store visit</li><li class="wow-list-item"><span class="wow-mark-active"></span> Clean up the backlog</li>
+      </ul>
+      <div class="wow-questlog-footer"><button class="wow-btn">Track</button><button class="wow-btn">Share</button><button class="wow-btn">Exit</button></div>
+    </section>
+
     <section class="wow-window">
-      <header class="wow-window-title">Quest Log</header>
+      <header class="wow-window-title">Tasks</header>
       <button class="wow-close" aria-label="Close"></button>
       <ul class="wow-list">
         <li class="wow-list-header"><button class="wow-minus" aria-label="Collapse"></button>Elwynn Forest</li>

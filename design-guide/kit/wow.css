@@ -192,16 +192,51 @@ textarea.wow-input{height:auto;min-height:60px;border:8px solid #0000;border-ima
 .wow pre{border:8px solid #0000;border-image:url("img/frame-tooltip.png") 8 fill/8px stretch;padding:2px 6px;overflow:auto}
 
 /* ---------- scroll bars (Chromium, Safari): 16 px, arrow buttons, the knob, no track ---------- */
+/* With nothing to scroll both arrows are grey and there is no knob. Add .wow-scroll to a scroller and it follows the
+   scroll as the game's does: the up arrow greys at the top, the down arrow at the bottom, and the knob travels the
+   whole channel between them (a scroll-driven animation; browsers without it keep plain arrows) */
 .wow ::-webkit-scrollbar{width:16px;height:16px;background:none}
-.wow ::-webkit-scrollbar-track{background:#0005}
-.wow ::-webkit-scrollbar-thumb{background:url("img/scroll-knob.png") center/16px 16px no-repeat;min-height:16px}
+.wow ::-webkit-scrollbar-track{background:var(--wow-track,#0005)}
+.wow ::-webkit-scrollbar-thumb{background:url("img/scroll-knob.png") 50% var(--wow-kp,50%)/16px 16px no-repeat;min-height:16px}
 .wow ::-webkit-scrollbar-button{display:none}
-.wow ::-webkit-scrollbar-button:vertical:start:decrement{display:block;height:16px;background:url("img/scroll-up-up.png")}
-.wow ::-webkit-scrollbar-button:vertical:end:increment{display:block;height:16px;background:url("img/scroll-down-up.png")}
+.wow ::-webkit-scrollbar-button:vertical:start:decrement{display:block;height:16px;background:var(--wow-au,url("img/scroll-up-up.png"))}
+.wow ::-webkit-scrollbar-button:vertical:end:increment{display:block;height:16px;background:var(--wow-ad,url("img/scroll-down-up.png"))}
 .wow ::-webkit-scrollbar-button:vertical:start:decrement:active{background:url("img/scroll-up-down.png")}
 .wow ::-webkit-scrollbar-button:vertical:end:increment:active{background:url("img/scroll-down-down.png")}
 .wow ::-webkit-scrollbar-button:vertical:start:decrement:disabled{background:url("img/scroll-up-disabled.png")}
 .wow ::-webkit-scrollbar-button:vertical:end:increment:disabled{background:url("img/scroll-down-disabled.png")}
+@property --wow-kp{syntax:"<percentage>";inherits:true;initial-value:50%}
+.wow-scroll{overflow-y:scroll;animation:wow-sbk linear both;animation-timeline:scroll(self)}
+@keyframes wow-sbk{0%{--wow-kp:0%;--wow-au:url("img/scroll-up-disabled.png")}.2%,99.8%{--wow-au:initial;--wow-ad:initial}to{--wow-kp:100%;--wow-ad:url("img/scroll-down-disabled.png")}}
+
+/* ---------- the Quest Log window ---------- */
+/* The game's quest log as a resizable window: the book in the portrait ring, the title bar, the close button in its
+   socket, a stone strip for search and tools, the list on dark stone with the scroll bar in the frame's channel (its
+   arrows in the channel's sockets), and a bar of joined red buttons at the bottom. At least 300 x 240.
+   <section class="wow-questlog">
+     <h2 class="wow-questlog-title">Quest Log</h2> <button class="wow-questlog-close wow-close" aria-label="Close"></button>
+     <div class="wow-questlog-tools"><input class="wow-input">…</div>
+     <ul class="wow-questlog-list wow-list wow-scroll">…</ul>
+     <div class="wow-questlog-footer"><button class="wow-btn">…</button>…</div>
+   </section>
+   Set --wow-portrait:url(…) for another picture in the ring (64 x 64, round art reads best) */
+.wow-questlog{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:300px;min-height:240px;box-sizing:border-box;
+  border:solid #0000;border-width:72px 29px 31px 18px;background:url("img/questlog-stone.png") 0 0/480px 853px no-repeat,#0b0b0b;background-clip:padding-box}
+.wow-questlog::before{content:"";position:absolute;left:-14px;top:-70px;width:64px;height:64px;z-index:-1;background:var(--wow-portrait,url("img/questlog-book-icon.png")) center/64px 64px}
+.wow-questlog::after{content:"";position:absolute;inset:-72px -29px -31px -18px;z-index:1;pointer-events:none;
+  border:solid #0000;border-width:72px 89px 63px 138px;border-image:url("img/frame-questlog.png") 72 89 63 138/72px 89px 63px 138px repeat}
+.wow-questlog>.wow-questlog-title{position:absolute;z-index:2;top:-58px;left:52px;right:0;height:18px;margin:0;display:grid;place-items:center;color:var(--wow-gold);font:12px var(--wow-font);text-shadow:var(--wow-shadow);white-space:nowrap;overflow:hidden}
+.wow-questlog-close{z-index:2;top:-66px;right:-30px}
+.wow-questlog-tools{position:absolute;z-index:2;top:-34px;left:54px;right:4px;height:28px;display:flex;align-items:center;gap:6px}
+.wow-questlog-tools .wow-input{flex:1;min-width:0}
+.wow-questlog-list{position:relative;z-index:2;flex:1;min-height:0;overflow-y:scroll;margin:0 -16px 0 0;padding:6px 4px 6px 2px;--wow-track:none}
+/* the bottom bar: joined buttons in the first slot (125 px), the last one alone in the right slot (77 px) as the game's Exit */
+.wow-questlog-footer{position:absolute;z-index:2;left:-1px;right:-18px;top:calc(100% + 2px);height:22px;display:flex}
+.wow-questlog-footer>.wow-btn{min-width:0;flex:1;padding:0 2px;max-width:125px}
+.wow-questlog-footer>.wow-btn+.wow-btn{margin-left:-5px}
+.wow-questlog-footer>.wow-btn:last-child{flex:none;width:77px;margin-left:auto}
+.wow-questlog-footer>.wow-btn:not(:last-child){flex-basis:0}
+.wow-questlog-footer:has(>.wow-btn:nth-child(3))>.wow-btn:not(:last-child){max-width:65px}
 
 /* ---------- effects ---------- */
 /* "it failed": the low-health glow pulses at the screen's edges. Add .wow-low-health to a full-screen layer */

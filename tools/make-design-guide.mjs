@@ -20,13 +20,14 @@ const FAMILIES = {
   fx: "Later-era effects: level-up and boss banners, toasts, achievement alerts, proc glows, raid markers",
   made: "Made for the theme from game art",
 };
+const MADE = ["questlog-stone"];
 
 // sprites wow.css uses as they are
 const COPY = {
   vcontrols: ["red-button-up", "red-button-down", "red-button-disabled", "red-button-highlight-alpha", "close-up", "close-down", "close-highlight-alpha", "checkbox-up", "checkbox-check", "checkbox-highlight-alpha", "radio-normal", "radio-checked", "radio-highlight-alpha", "scroll-up-up", "scroll-up-down", "scroll-up-disabled", "scroll-down-up", "scroll-down-down", "scroll-down-disabled", "scroll-knob", "input", "tab-active", "tab-inactive", "tab-highlight-alpha", "listbox-highlight-alpha", "questlog-title-highlight-alpha", "horizontal-break", "slider-border-filled", "slider-thumb", "plus-up", "minus-up", "expand-arrow", "dropdown-button-up", "dropdown-button-down"],
   vframes: ["dialog-header-3", "parchment-tile", "stone-tile", "dark-tile", "marble-dark-tile", "statusbar-border", "questlog-ring"],
   vhud: ["xpbar-fill", "xpbar-fill-rested", "statusbar-health", "statusbar-mana", "castbar-fill", "castbar-border", "castbar-spark", "actionbar-slot", "gryphon-left", "gryphon-right", "coin-gold", "coin-silver", "coin-copper", "skull"],
-  vquest: ["quest-available", "quest-active", "object-yellow", "object-red", "object-green", "object-blue", "dialog-alert", "quest-bullet", "item-slot-empty"],
+  vquest: ["questlog-book-icon", "quest-available", "quest-active", "object-yellow", "object-red", "object-green", "object-blue", "dialog-alert", "quest-bullet", "item-slot-empty"],
   vfx: ["low-health", "starburst"],
 };
 // sprites cut to what the frames need (as the theme's src/art.json does): crop is [x, y, w, h]; trim keeps the outer n px of each border band
@@ -57,6 +58,20 @@ for (const [fam, names] of Object.entries(COPY))
   }
 for (const s of manifests.vicons) fs.copyFileSync(path.join(ROOT, s.file), path.join(KIT, "img/icons", s.name + ".png"));
 
+for (const n of MADE) fs.copyFileSync(path.join(ROOT, byKey.get(`made/${n}`).file), path.join(KIT, "img", n + ".png"));
+// the quest log window as one nine-slice: its top 72 rows (portrait ring, title bar, close socket, stone strip), the rails,
+// and its bottom 63 (scroll socket, button bar); slice 72 89 63 138 as in the manifest's columns
+{
+  const f = path.join(ROOT, byKey.get("vframes/questlog-frame").file);
+  const parts = [[0, 72], [196, 206], [402, 63]];
+  const comp = [];
+  let y = 0;
+  for (const [top, height] of parts) {
+    comp.push({ input: await sharp(f).extract({ left: 0, top, width: 351, height }).toBuffer(), left: 0, top: y });
+    y += height;
+  }
+  await sharp({ create: { width: 351, height: y, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite(comp).png({ compressionLevel: 9 }).toFile(path.join(KIT, "img/frame-questlog.png"));
+}
 for (const [name, o] of Object.entries(DERIVED)) {
   const s = byKey.get(o.from);
   let img = sharp(path.join(ROOT, s.file)).ensureAlpha();
