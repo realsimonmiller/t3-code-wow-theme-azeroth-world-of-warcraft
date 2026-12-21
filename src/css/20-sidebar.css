@@ -105,7 +105,16 @@
   & [data-slot=project-monogram],&::before{width:16px;height:16px;flex:none;background:var(--ph,none),var(--pm)}
   & [data-slot=project-monogram] svg{opacity:0}
 }
-& li[data-testid$=-header]>button{gap:6px;&::before{content:""}& span[aria-hidden]{background:#b3b3b340}}
+/* the shelves (Working, Open, Snoozed, Settled) are leather bars with scrolls at the corners (asked for, after a bar Simon
+   picked; made/shelf-bar): the name and its count in brackets centred, the plus or minus inside the left end */
+& li[data-testid$=-header]>button{
+  height:22px!important;margin:5px 0;padding:0 18px!important;border:solid #0000;border-width:0 14px;gap:4px;justify-content:center;
+  background:%h3(made/shelf-bar)!important;color:#ddd3c6!important;position:relative;
+  &::before{content:"";position:absolute;left:1px;top:3px}
+  & span[aria-hidden]{display:none}
+  &>span:last-of-type{color:#a39889!important;&::before{content:"("}&::after{content:")"}}
+  &:hover{filter:brightness(1.15)}
+}
 
 /* quests (and search hits): gold GameFontNormal titles, white when hovered or selected, the real title highlight */
 & :is([data-sidebar-row],[role=option])[aria-label]{

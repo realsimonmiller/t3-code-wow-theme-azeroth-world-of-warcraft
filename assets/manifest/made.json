@@ -12,5 +12,39 @@
     "kind": "surface",
     "scale": 1,
     "notes": "Not game art: the Quest Log's list background as one large picture, painted by an image model from the game's 304x98 list pane, then made greyscale, evened out and darkened to the pane's own levels. The right 48 px fade to the flat colour rgb(11,11,11)."
+  },
+  {
+    "name": "shelf-bar",
+    "file": "assets/sprites/made/shelf-bar.png",
+    "w": 560,
+    "h": 44,
+    "source": {
+      "made": "tools/make-shelf-bar.py",
+      "from": [
+        {
+          "site": "wago.tools",
+          "fileDataID": 982840,
+          "path": "Interface/Garrison/GarrLanding.BLP",
+          "atlas": "garrlanding-headerbar",
+          "use": "the leather's grain"
+        },
+        {
+          "site": "wago.tools",
+          "fileDataID": 4035524,
+          "path": "Interface/AchievementFrame/AchievementToast.BLP",
+          "atlas": "ui-achievement-guild-filigree-left",
+          "use": "the corner scrolls"
+        }
+      ]
+    },
+    "kind": "threeslice",
+    "scale": 2,
+    "slice": {
+      "top": 0,
+      "right": 28,
+      "bottom": 0,
+      "left": 28
+    },
+    "notes": "Not 1.12 art: the sidebar shelf headers' bar (Working, Open, Snoozed, Settled), after a header bar Simon picked from a screenshot. Brown leather, light in the middle, a dark rim and small pale scrolls at its four corners, put together from two later-game textures by tools/make-shelf-bar.py. The ends (14 CSS px, with the scrolls) stay; the middle stretches."
   }
 ]
