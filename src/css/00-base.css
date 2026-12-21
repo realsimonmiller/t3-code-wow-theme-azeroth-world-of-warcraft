@@ -60,7 +60,7 @@ code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mo
 /* T3's small notification dots (settings and tabs: an update or news; a preview's live mark; an integration's warning) are the
    minimap's gold-rimmed object marks, in the dot's own sense: gold, red for an error, green, blue; centred where the dot was.
    Newer T3 draws the settings button's dot a size larger (size-2, ringed in the sidebar colour): the same mark */
-.absolute.rounded-full:is([class~="size-1.5"],[class~="size-2"][class~=ring-sidebar]){width:11px!important;height:11px!important;margin:-2.5px;&[class~="size-2"]{top:-1px;right:0;margin:0}background:%fit(vquest/object-yellow)!important;image-rendering:auto;
+.absolute.rounded-full:is([class~="size-1.5"],[class~="size-2"][class~=ring-sidebar]){width:11px!important;height:11px!important;margin:-2.5px;z-index:2;&[class~="size-2"]{top:-1px;right:0;margin:0}background:%fit(vquest/object-yellow)!important;image-rendering:auto;
   &.bg-destructive{background:%fit(vquest/object-red)!important}&.bg-success{background:%fit(vquest/object-green)!important}&:is(.bg-info,.bg-primary){background:%fit(vquest/object-blue)!important}}
 :is(button,span):has(>.absolute.rounded-full:is([class~="size-1.5"],[class~=ring-sidebar])),button:has(>span>.absolute.rounded-full[class~="size-1.5"]){overflow:visible!important}
 

@@ -176,6 +176,8 @@
   &::before{content:"";position:absolute;left:0;right:0;bottom:0;height:63px;border-right:24px solid #0000;z-index:-1;background:%rgt(sb/fbr) border-box,%lft(sb/fbl) padding-box;pointer-events:none}
   & ul{gap:0;width:125px}
   & li{flex:1;height:22px;&+li{margin-left:-5px}}
+  /* a button with a notification gem lies over its right neighbour, so the gem is not cut (asked for) */
+  & li:has(>[data-sidebar] .absolute.rounded-full){position:relative;z-index:1}
   & li:not(:has(>[data-sidebar])){position:absolute;right:11px;width:77px;margin:0;& div>button{background:none!important;width:100%;justify-content:center}& :is([viewBox$="32"],span.absolute){display:none}& path{stroke-dasharray:none!important}&>*{color:var(--g)!important;&:hover{color:#fff!important}}}
   & :is([data-sidebar=menu-button],li:not(:has(>[data-sidebar]))>*){
     --mf:var(--btn);
