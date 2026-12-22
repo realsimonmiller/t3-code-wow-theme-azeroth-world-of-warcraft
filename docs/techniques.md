@@ -242,14 +242,18 @@ part past half (`width:calc(100% - 50cqw)`, negative is nothing) in the rested b
 ## A piece that hides when it does not fit (80-agent)
 
 The agent's frame is the model button's `::before` and `::after`, `position:fixed` between two anchors:
-its left on the player frame (`--pf`), its right on the composer footer (`right:anchor(--xp left)`). With
+its left on the quest log (`--pf`, as the player frame), its right on the composer footer (`right:anchor(--xp left)`). With
 `position-visibility:no-overflow` the browser hides a box that is wider than the space between them, so
 the frame goes away in a narrow window, with the right panel open or with a wide quest log, with no
 width to guess. Both boxes must be as wide as the whole piece for them to go together: the name has a
 `margin-right` for the rest. A `filter` on the button would become the containing block of its fixed
 pseudo-elements, so the hover brightness sits on the button's children.
 
-## Only after a long turn (70-fx, 80-agent)
+The portrait and the border are two sprites of one size on top of each other. Efforts and providers only swap
+`background-position` (`%fitpos()`), so five steps and two portraits need no picture per pair. Mind the names:
+`--fr` was taken by a registered integer in 55-player, and a value of the wrong type falls back without a word.
+
+## Only after a long turn (70-fx)
 
 "Quest Complete" fades out from `opacity:1`, which the text gets while the working row is there.
 `transition:opacity 0s 20s` on that state makes the 1 arrive 20 s late, so a shorter turn ends with the

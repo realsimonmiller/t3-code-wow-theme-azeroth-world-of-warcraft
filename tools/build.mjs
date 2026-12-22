@@ -452,7 +452,7 @@ function minify(css, file) {
 // Macros
 // ---------------------------------------------------------------------------------------
 const MACRO = /(?<![0-9.\w])%([a-z0-9]+)\(([^()]*)\)/g;
-const SPRITE_MACROS = new Set(["spr", "at", "mid", "fit", "rail", "top", "bot", "lft", "rgt", "v3", "h3", "x3", "y3", "img", "9", "9w", "tile", "w", "h", "n"]);
+const SPRITE_MACROS = new Set(["spr", "at", "mid", "fit", "fitpos", "rail", "top", "bot", "lft", "rgt", "v3", "h3", "x3", "y3", "img", "9", "9w", "tile", "w", "h", "n"]);
 const OTHER_MACROS = new Set(["wall", "wallcolor", "data"]);
 const EDGE_OF = { top: "T", bot: "B", lft: "L", rgt: "R" }; // the box edge a cap sits on
 
@@ -496,7 +496,7 @@ async function collect(name, args, where) {
   const wantUri = (id) => {
     if (!uris.has(id)) uris.set(id, { name: `--u${uris.size.toString(36)}` });
   };
-  if (name === "spr" || name === "at" || name === "mid" || name === "fit") want(a.part, "free");
+  if (name === "spr" || name === "at" || name === "mid" || name === "fit" || name === "fitpos") want(a.part, "free");
   else if (name === "x3" || name === "y3") {
     if (a.part) die(`${where}: %${name}() takes a whole sprite, not a part.`);
     const [p1, p2, ends] = name === "x3" ? ["l", "r", s.slice.left && s.slice.right] : ["t", "b", s.slice.top && s.slice.bottom];
@@ -912,6 +912,7 @@ async function main() {
   };
   const layer = {
     at: (p, k) => `${R} ${px(-p.x * k)} ${px(-p.y * k)}/${px(W * k)} auto`,
+    fitpos: (p) => `${pcPos(p.x / (W - p.w), W / p.w)} ${pcPos(p.y / (H - p.h), H / p.h)}`,
     fit: (p) => `${R} ${pcPos(p.x / (W - p.w), W / p.w)} ${pcPos(p.y / (H - p.h), H / p.h)}/${pc(W / p.w)} ${pc(H / p.h)}`,
     top: (p, k) => `${R} ${pcPos(p.x / (W - p.w), W / p.w)} ${px(-(H - p.h) * k)}/${pc(W / p.w)} ${px(H * k)}`,
     bot: (p, k) => `${R} ${pcPos(p.x / (W - p.w), W / p.w)} calc(100% + ${px((H - p.h) * k)})/${pc(W / p.w)} ${px(H * k)}`,
@@ -981,6 +982,8 @@ async function main() {
       }
       case "fit":
         return layer.fit(place(a, "free", where));
+      case "fitpos":
+        return layer.fitpos(place(a, "free", where)); // swaps the art of a %fit of the same size: background-position only
       case "x3":
       case "y3": {
         const u = (pt) => `var(${uris.get(`${a.key}#${pt}`).name})`;

@@ -52,7 +52,7 @@ a demo page, the rules that make it read as the game, and a catalogue of all 748
 | Composer | The chat edit box over the stone action bar, on the bottom edge of the window as in the game, with the gryphons and the experience bar; the model picker and access mode are the game's drop-downs |
 | Context window | The experience bar: purple up to half the window, the rested blue past half |
 | Machine load | The player frame at the quest log's corner: free CPU as health, free memory as mana, each with its percentage |
-| Agent | The target frame under your own: a night elf for Claude, a gnome for the rest, the model as its name and the reasoning effort as its level (see [The agent's frame](#the-agents-frame)) |
+| Agent | The target frame under your own: a night elf for Claude, a gnome for the rest, the model as its name and the reasoning effort as its border and level (see [The agent's frame](#the-agents-frame)) |
 | Thread details panel | The zone's minimap hangs over it, with quest marks for threads that wait for you (see [Living zones](#living-zones)) |
 | Subagents | Raid frames in the thread details panel's Lineage list: a tile per subagent in its model's class colour (Claude a druid, Codex a mage), the run time as health text, a gold rim and swing bar while it works ("Raid · in combat"), Dead when it failed, Offline when stopped, the raid's red cross to stop one |
 | Connection | The latency meter on the action bar: green, yellow while reconnecting, red when the connection failed |
@@ -144,17 +144,24 @@ that took T3 from 60 to about 20 frames a second.
 
 ## The agent's frame
 
-![The agent's frame: idle, working, and at Max effort](screenshots/agent-frame.png)
+![The agent's frame at Low, Medium, High, Extra High and Max effort, and at Max while it works](screenshots/agent-frame.png)
 
 Under the player frame stands the agent you talk to, as the game's target frame. The portrait is a
-night elf for Claude and a gnome for every other provider. The name is the model, the level its
-reasoning effort: 20 for Low, 40 for Medium, 60 above that. At Max and Ultracode it is a boss: a red
-`??` in the gold dragon. It glows red while the agent works. Its two bars are always full; they show
-no numbers.
+night elf for Claude and a gnome for every other provider. The name is the model; the border and the
+level are its reasoning effort:
 
-It needs the player frame (see [Turn them on](#turn-them-on)) and room between the quest log and the
-conversation. Where it would cover the text, in a smaller window or with the right panel open, it
-hides.
+| Effort | Border | Level |
+| --- | --- | --- |
+| Low | Plain | 20 |
+| Medium | Studded ring | 40 |
+| High | Silver dragon, the game's rare | 60 |
+| Extra High | Gold dragon, the game's elite | 60 |
+| Max, Ultracode, Ultrathink | Gold dragon, a boss | `??` in red |
+
+It glows red while the agent works. Its two bars are always full; they show no numbers.
+
+It needs room between the quest log and the conversation. Where it would cover the text, in a smaller
+window or with the right panel open, it hides.
 
 ## Install
 

@@ -1,24 +1,11 @@
 [
  {
-  "name": "elf-frame-elite",
-  "file": "assets/sprites/vzone/elf-frame-elite.png",
+  "name": "elf",
+  "file": "assets/sprites/vzone/elf.png",
   "w": 232,
   "h": 100,
   "source": {
-   "from": "vhud/target-frame, Interface/Glues/CharacterCreate/UI-CharacterCreate-Races",
-   "made": "tools/make-hud-art.sh"
-  },
-  "kind": "sprite",
-  "scale": 1,
-  "notes": "several 1.12 textures baked into one"
- },
- {
-  "name": "elf-frame",
-  "file": "assets/sprites/vzone/elf-frame.png",
-  "w": 232,
-  "h": 100,
-  "source": {
-   "from": "vhud/target-frame, Interface/Glues/CharacterCreate/UI-CharacterCreate-Races",
+   "from": "Interface/Glues/CharacterCreate/UI-CharacterCreate-Races",
    "made": "tools/make-hud-art.sh"
   },
   "kind": "sprite",
@@ -39,25 +26,12 @@
   "notes": "several 1.12 textures baked into one"
  },
  {
-  "name": "gnome-frame-elite",
-  "file": "assets/sprites/vzone/gnome-frame-elite.png",
+  "name": "gnome",
+  "file": "assets/sprites/vzone/gnome.png",
   "w": 232,
   "h": 100,
   "source": {
-   "from": "vhud/target-frame, Interface/Glues/CharacterCreate/UI-CharacterCreate-Races",
-   "made": "tools/make-hud-art.sh"
-  },
-  "kind": "sprite",
-  "scale": 1,
-  "notes": "several 1.12 textures baked into one"
- },
- {
-  "name": "gnome-frame",
-  "file": "assets/sprites/vzone/gnome-frame.png",
-  "w": 232,
-  "h": 100,
-  "source": {
-   "from": "vhud/target-frame, Interface/Glues/CharacterCreate/UI-CharacterCreate-Races",
+   "from": "Interface/Glues/CharacterCreate/UI-CharacterCreate-Races",
    "made": "tools/make-hud-art.sh"
   },
   "kind": "sprite",
@@ -396,6 +370,19 @@
   "h": 848,
   "source": {
    "from": "vframes/questlog, vframes/questlog-frame",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "studded",
+  "file": "assets/sprites/vzone/studded.png",
+  "w": 232,
+  "h": 100,
+  "source": {
+   "from": "vhud/target-frame-raremob",
    "made": "tools/make-hud-art.sh"
   },
   "kind": "sprite",

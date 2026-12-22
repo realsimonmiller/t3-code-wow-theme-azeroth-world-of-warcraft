@@ -4,7 +4,8 @@
 # (not in this repository; the baked sprites are). Run from anywhere: tools/make-hud-art.sh
 #
 #   map-<version>.png  a minimap at 2x: the zone cut round out of the game's own zone map, the ring, the arrow
-#   *-frame*.png       the target frame with a portrait and its bars; -elite has the gold dragon
+#   elf.png gnome.png  an agent's portrait and bars, to lie under one of the target frames (vhud/target-frame*)
+#   studded.png        the target frame with the studded ring, moved to where the others have it in their file
 #   mmbtn.png mini.png the round minimap button on its dark disc, and the name plate's minimise button
 #   fog.png            white fog with clear gaps, for the living zones
 #   rail.png           the quest log's right side rail as one strip: its top socket, then the rail four times
@@ -79,12 +80,12 @@ magick -size 650x190 xc:white "$T/a.png" -alpha off -compose CopyOpacity -compos
 # portraits: the character screen's race pictures (night elf, gnome)
 R=$B/Glues/CharacterCreate/UI-CharacterCreate-Races.png
 magick "$R" -crop 64x64+192+0 +repage "$T/elf.png"; magick "$R" -crop 64x64+128+0 +repage "$T/gnome.png"
-for p in elf gnome; do for f in frame frame-elite; do
+for p in elf gnome; do
   magick -size 232x100 xc:none -fill black -draw 'rectangle 6,22 125,64' \
     \( "$H/statusbar-health.png" -resize '119x12!' \) -geometry +7+41 -composite \( "$H/statusbar-mana.png" -resize '119x12!' \) -geometry +7+52 -composite \
-    \( "$T/$p.png" -crop 56x56+4+4 +repage -resize 64x64 \( -size 64x64 xc:none -fill white -draw 'circle 32,32 32,1' \) -compose DstIn -composite \) -compose over -geometry +126+12 -composite \
-    "$H/target-$f.png" -geometry +0+0 -composite "png32:$Z/$p-$f.png"
-done; done
+    \( "$T/$p.png" -crop 56x56+4+4 +repage -resize 64x64 \( -size 64x64 xc:none -fill white -draw 'circle 32,32 32,1' \) -compose DstIn -composite \) -compose over -geometry +126+12 -composite "png32:$Z/$p.png"
+done
+magick -size 232x100 xc:none "$H/target-frame-raremob.png" -geometry -37+8 -composite "png32:$Z/studded.png"
 
 # the rail: 24 px with the scroll bar's socket, then four times the frame's own 206 px. The frame's last two columns, a soft
 # shadow and an empty one, stay out: the strip must be solid (see %rail in docs/build.md)
@@ -96,10 +97,10 @@ node - <<'JS'
 const fs = require("fs"), { execFileSync } = require("child_process"), dir = "assets/sprites/vzone";
 const zones = { andorhal: "WesternPlaguelands", "hillsbrad-foothills": "Hilsbrad", "loch-modan": "LochModan", orgrimmar: "Ogrimmar", "orgrimmar-sunset": "Ogrimmar", "redridge-mountains": "Redridge", "scarlet-monastery": "Tirisfal", "silverpine-forest": "Silverpine", "stranglethorn-vale": "Stranglethorn", "the-barrens": "Barrens", "thousand-needles": "Thousandneedles", "tirisfal-glades": "Tirisfal", "undercity-throne-room": "Undercity" };
 const own = { hallowfall: "assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg", cthun: "assets/wallpaper/vanilla/cthun-3840.jpg", "imperial-chamber": "assets/wallpaper/imperial-chamber-1920.jpg" };
-const from = { mmbtn: "vhud/minimap-tracking-border", mini: "Interface/Minimap/UI-Minimap-MinimizeButtonUp-Up", rail: "vframes/questlog, vframes/questlog-frame", fog: "assets/zone/fog.svg" };
+const from = { mmbtn: "vhud/minimap-tracking-border", mini: "Interface/Minimap/UI-Minimap-MinimizeButtonUp-Up", rail: "vframes/questlog, vframes/questlog-frame", fog: "assets/zone/fog.svg", studded: "vhud/target-frame-raremob" };
 const mapFrom = (z) => own[z] ?? `Interface/WorldMap/${zones[z] ?? z[0].toUpperCase() + z.slice(1)}`;
 fs.writeFileSync("assets/manifest/vzone.json", JSON.stringify(fs.readdirSync(dir).filter((f) => f.endsWith(".png")).sort().map((f) => {
   const name = f.slice(0, -4), [w, h] = execFileSync("magick", ["identify", "-format", "%w %h", `${dir}/${f}`]).toString().split(" ").map(Number);
-  return { name, file: `${dir}/${f}`, w, h, source: { from: name.startsWith("map-") ? mapFrom(name.slice(4)) : from[name] ?? "vhud/target-frame, Interface/Glues/CharacterCreate/UI-CharacterCreate-Races", made: "tools/make-hud-art.sh" }, kind: "sprite", scale: name.startsWith("map-") ? 2 : 1, notes: "several 1.12 textures baked into one" };
+  return { name, file: `${dir}/${f}`, w, h, source: { from: name.startsWith("map-") ? mapFrom(name.slice(4)) : from[name] ?? "Interface/Glues/CharacterCreate/UI-CharacterCreate-Races", made: "tools/make-hud-art.sh" }, kind: "sprite", scale: name.startsWith("map-") ? 2 : 1, notes: "several 1.12 textures baked into one" };
 }), null, 1) + "\n");
 JS

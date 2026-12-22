@@ -37,7 +37,7 @@ body{isolation:isolate}
 body::before,body::after,#root::before,#root::after{content:"";position:fixed;z-index:-1;pointer-events:none;--w:max(100vw,177.78vh);animation:var(--a)}
 body::before,#root::before{left:calc(50vw - .5*var(--w));top:calc(50vh - .28125*var(--w));width:var(--w);height:calc(.5625*var(--w))}
 body::after{inset:0 -200px -1200px;opacity:.9}
-@media (prefers-reduced-motion:reduce){[data-panel-layout-controls]::after{animation:none!important}body::after{display:none}body::before,#root::before,#root::after{animation:none}}
+@media (prefers-reduced-motion:reduce){[data-panel-layout-controls]::after,button[data-chat-provider-model-picker]::before{animation:none!important}body::after{display:none}body::before,#root::before,#root::after{animation:none}}
 @keyframes zup{from{translate:0 0}to{translate:0 -1200px}}
 @keyframes zsw{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
 @keyframes zfl{0%{opacity:.75}12%{opacity:1}20%{opacity:.7}34%{opacity:.95}45%{opacity:.62}58%{opacity:1}70%{opacity:.8}82%{opacity:.98}90%{opacity:.68}to{opacity:.75}}

@@ -27,8 +27,9 @@
   }
 }
 .messages-timeline-scroll:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])){
-  &::before,&>div::before{opacity:1;filter:opacity(0);transition:none}
-  &::before{scale:.3}
+  /* rewards by effort: Quest Complete arms itself only after the turn has run for 20 s; a short turn keeps the star alone */
+  &::before,&>div::before{opacity:1;filter:opacity(0);transition:opacity 0s 20s}
+  &::before{scale:.3;transition:none}
 }
 /* 4. A failed turn: the error alert (and the sidebar's Failed/Limited word) cancel the release. Staged for real
    (kill -9 of the agent): the alert arrived in the same frame the working row left, the Failed word 150 ms later and

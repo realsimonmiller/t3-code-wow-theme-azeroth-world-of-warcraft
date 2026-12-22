@@ -188,6 +188,7 @@ every `v*` piece); `h=28` or `w=120` sets the drawn size instead (not for 1.12 a
 | `%at(g/n [k])` | the same sprite as one background layer, at the box's top left | T2 |
 | `%mid(g/n [k])` | one layer: the sprite at its own size, centred in the box (box at most the sprite's size) | T2 |
 | `%fit(g/n[#part])` | one layer that stretches the sprite over the box | T3 |
+| `%fitpos(g/n[#part])` | only the `background-position` of that layer: puts another sprite of the same size in a `%fit` | T3 |
 | `%top(…[#part] [k])`, `%bot`, `%lft`, `%rgt` | one layer: the sprite along that edge, full length, `k` thick | T7 |
 | `%v3(g/n [k\|w=N])` | three layers: top cap, bottom cap, stretched middle | T7 |
 | `%h3(g/n [k\|h=N])` | three layers: left cap, right cap, stretched middle | T7 |
