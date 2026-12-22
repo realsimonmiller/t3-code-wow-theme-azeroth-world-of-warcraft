@@ -158,7 +158,7 @@ hides.
 
 ## Install
 
-Needs T3 Code 0.1.11 or later (the theme is up to 99,600 characters of CSS; older versions stop
+Needs T3 Code 0.1.11 or later (the theme is up to 99,900 characters of CSS; older versions stop
 at 50,000). The player frame needs a 0.1.14 nightly (see below).
 
 Copy a version's two files from `theme/` into T3's themes folder and pick it in Settings,
@@ -167,8 +167,8 @@ Appearance (**Azeroth: Hallowfall** for the main one):
 ```sh
 mkdir -p ~/.t3/userdata/themes
 cp theme/wow-azeroth.json theme/wow-azeroth.webp ~/.t3/userdata/themes/
-# or every version:
-cp theme/wow-azeroth*.json theme/wow-azeroth*.webp ~/.t3/userdata/themes/
+# another version, such as Duskwood (T3 has room for 20 of the 23):
+cp theme/wow-azeroth-duskwood.* ~/.t3/userdata/themes/
 ```
 
 ## Live bars: context, machine load, connection
