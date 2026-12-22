@@ -15,8 +15,9 @@ aside[data-thread-details-panel=inline]{
 :root:has([data-sidebar-row]:is([aria-label*=", Done,"],[aria-label*=", Completed,"])){--m2:%img(vquest/quest-active) 62px 92px/16px no-repeat}
 /* T3's panel buttons on the ring: thread details is the plate's minimise button, the other two the game's round buttons.
    They hang on the map itself (--mm, its top right corner), not on where T3 has them: the desktop app's top bar is lower and
-   ends further left than the browser's */
-:root:has([data-thread-details-panel=inline]) [data-panel-layout-controls]{
+   ends further left than the browser's. With the right panel open beside the map, T3 splits them: the group with the thread
+   details button stays on the map, the other two go to the right panel's title bar and keep their look there */
+:root:has([data-thread-details-panel=inline]) [data-panel-layout-controls]:has([data-thread-panel-toggle]){
   & button{border-radius:50%!important}
   &>span,&::after{position:fixed;position-anchor:--mm;right:anchor(right);top:anchor(top)}
   &>:nth-child(1){translate:-3px -15px;& button{background:%mid(vzone/mini)!important;& svg{opacity:0}&:hover{filter:brightness(1.4)}}}

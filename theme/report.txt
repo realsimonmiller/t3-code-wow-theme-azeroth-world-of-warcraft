@@ -10,14 +10,14 @@ CSS characters after minifying (data URIs counted apart)
   36-newthread.css                                             500  of    500  (0 left)
   40-composer.css                                            11333  of  11339  (6 left)
   45-cast-spells.css                                          5681  of   5681  (0 left)
-  50-panels.css                                               5850  of   5851  (1 left)
+  50-panels.css                                               5880  of   5881  (1 left)
   55-player.css                                               2495  of   2496  (1 left)
   56-raid.css                                                 2416  of   2416  (0 left)
   60-overlays.css                                             7847  of   7849  (2 left)
   70-fx.css                                                   2564  of   2566  (2 left)
   75-milestones.css                                           4061  of   4065  (4 left)
-  80-agent.css                                                1615  of   1618  (3 left)
-  zones/common.css                                            2860  of   2866  (6 left)
+  80-agent.css                                                1555  of   1563  (8 left)
+  zones/common.css                                            2892  of   2892  (0 left)
   zones/hallowfall.css                                        1360  of   1750  (390 left)
 
 Data URIs
@@ -59,9 +59,9 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        99539  of 100000  (461 left)
-  budgets add up to 100000 (files 75107, data 24861, spare 32)
-  overruns taken from the spare: 0 of 32
+  css                                                        99541  of 100000  (459 left)
+  budgets add up to 100000 (files 75108, data 24861, spare 31)
+  overruns taken from the spare: 0 of 31
 
 Atlas
 ------------------------------------------------------------------------------------------

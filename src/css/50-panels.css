@@ -30,6 +30,8 @@
      T3 resets the row's children to initial; the art gets the same */
   &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;-webkit-app-region:initial;left:0;right:0;top:var(--pt);height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
   &::before{left:8px;right:9px;top:calc(100% - 2px);height:42px;background:%tile(panels/band)}
+  /* the arrows T3 shows when the tabs need more room: beside the tabs, not halfway into the title bar */
+  & [role=group]{align-self:end}
 }
 /* window buttons: where T3 puts them, untouched; the panel toggle becomes the close button */
 /* no surface open: no breadcrumb row, so no stone band for it */
