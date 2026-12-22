@@ -275,25 +275,47 @@ packer checks for overlaps and fails if a side would pass 4096 px or the file 16
 
 ## A living world
 
-A version with a `zone` gets the minimap and moving light: `"zone": "hallowfall"` in `src/art.json`
-for the main theme, `"zone"` on an entry in `src/versions.json` for another. The build then adds two
-files after `src/css/`:
+Every version has a `zone`: `"zone": "hallowfall"` in `src/art.json` for the main theme, `"zone"` on
+its entry in `src/versions.json` for another. It brings the minimap and the moving light. The build
+adds two files after `src/css/`:
 
 | File | Holds |
 | --- | --- |
-| `src/zones/common.css` | the minimap over the thread details panel, T3's panel buttons on its ring, the three layers behind the interface and their shared movements. `ZONE` in it becomes the zone's name |
-| `src/zones/<zone>.css` | the zone's name on the plate (`--zn`) and its lights |
+| `src/zones/common.css` | the minimap over the thread details panel, T3's panel buttons on its ring, the four layers behind the interface and their shared keyframes. `ZONE` in it becomes the zone's name |
+| `src/zones/<zone>.css` | the zone's name on the plate (`--zn`) and what each layer shows |
 
-To add a zone: make `map-<zone>.png` in `tools/make-hud-art.sh`, write `src/zones/<zone>.css`, add
-`zones/<zone>` to `src/budget.json` and the `zone` to the version.
+Four layers lie between the painting and the interface, at `z-index:-1`; `body{isolation:isolate}`
+keeps them above the painting. A zone gives each its picture and, in `--a`, its movement:
 
-- The layers are `body::before`, `body::after` and `[data-slot=sidebar-wrapper]::before` at
-  `z-index:-1`; `body{isolation:isolate}` keeps them above the wallpaper.
-- Place a light on its spot in the painting with `--w`, the painting's drawn width:
-  `calc(50vw + X*var(--w)) calc(50vh + Y*var(--w))`, where X and Y are the distance from the
-  painting's centre in painting widths. It then stays there in every window size.
-- Animate only transforms and opacity, inside `prefers-reduced-motion:no-preference`.
-- A zone costs about 4,900 characters, and the total is close to the limit: about 400 are left.
+| Layer | For | Keyframes |
+| --- | --- | --- |
+| `body::before` | lamps, fires, windows | `zfl` flickers |
+| `#root::before` | the sun, the moon, a glow | `zgl` breathes |
+| `#root::after` | shafts of light, or fog, smoke, dust and cloud shadow | `zray` turns, `zfog` drifts |
+| `body::after` | what floats, rises or falls | `zup` rises (`reverse` falls), `zsw` sways |
+
+The first two are the painting's own box at every window size, so a light stays on its spot. These
+macros (`tools/lib/living.mjs`, zone files only) write the pictures. Places are measured from the
+painting's centre in painting widths: x from -.5 to .5, y from -.281 to .281.
+
+| Macro | Gives |
+| --- | --- |
+| `%lamp(x y r core [halo])` | one light; `r` in px, or below 1 in painting widths |
+| `%rays(x y one other)` | shafts that turn about a place |
+| `%fog(top opacity colour)` | a drifting bank from `top` (in vh) down; a dark colour makes cloud shadow |
+| `%motes(gold\|fly\|ember\|dust [c c c])` | drifting specks, in the set's own colours or yours |
+| `%leaves(c c)` | falling leaves in two colours |
+| `%rain(c)` | slanted streaks; needs the zone's own `zrn` (see `silverpine-forest.css`) |
+
+To add a zone: a line in the table of `tools/make-hud-art.sh` for `map-<zone>.png` (with the map's
+overlays in `tools/zone-overlays.txt`), `src/zones/<zone>.css`, and the `zone` on the version.
+
+- Animate only transforms and opacity. `common.css` stops all four layers under reduced motion.
+- A zone file may use 1,760 characters (`zones/own` in `src/budget.json`), and the largest version has
+  about 140 left of T3's 100,000. The build leaves out the keyframes a zone doesn't use.
+- Without a graphics card any movement redraws the whole window: 16 to 20 frames a second with all four
+  layers moving, 20 to 34 with only one, 60 with all of them standing still (Nightly, 1600x1000,
+  software rendering). Stopping one of the four wins nothing.
 
 ## What fails the build
 

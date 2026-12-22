@@ -1,0 +1,6 @@
+/* tirisfal-glades: the green light turns its shafts through the trees, Brill's windows flicker, plague spores float */
+:root{--zn:"Brill"}
+body::before{--a:zfl 4s linear infinite;background:%lamp(-.2731 .08 100 #ffc86a99 #ff9a2e2b),%lamp(.035 .055 60 #ff9a5a66 #ff6a2e1c),%lamp(.1369 .1019 90 #c8ff9a88 #8ae05a26),%lamp(.275 .0462 80 #d8ffc866 #a0e08a1c)}
+#root::before{--a:zgl 8s ease-in-out infinite alternate;background:%lamp(-.21 -.22 .3 #d8ffb05c #8ae07a20)}
+#root::after{--a:zray 18s ease-in-out infinite alternate;%rays(-.21 -.24 #d0ffb045 #8affa033)}
+body::after{--a:zup 90s linear infinite,zsw 10s ease-in-out infinite alternate;%motes(fly #a8ff8a #7ae08a #d8ffb0)}

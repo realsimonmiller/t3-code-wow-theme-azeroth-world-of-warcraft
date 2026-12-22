@@ -27,10 +27,10 @@ bar the connection (see [Live bars](#live-bars-context-machine-load-connection))
 
 ![The player frame, the experience bar as the context window and the latency meter](screenshots/hud.jpg)
 
-Four versions are living zones, with moving light, weather and their own minimap (see
+Every version is a living zone, with moving light, weather and its own minimap (see
 [Living zones](#living-zones)):
 
-![Hallowfall, Duskwood, Ironforge and Orgrimmar Sunset, each with its own light and minimap](screenshots/living-zones.jpg)
+![C'Thun, Silverpine Forest, Durotar, Thousand Needles, Undercity and Tirisfal Glades, each with its own light, weather and minimap](screenshots/living-zones.jpg)
 
 ## Theming other apps
 
@@ -53,7 +53,7 @@ a demo page, the rules that make it read as the game, and a catalogue of all 748
 | Context window | The experience bar: purple up to half the window, the rested blue past half |
 | Machine load | The player frame at the quest log's corner: free CPU as health, free memory as mana, each with its percentage |
 | Agent | The target frame under your own: a night elf for Claude, a gnome for the rest, the model as its name and the reasoning effort as its level (see [The agent's frame](#the-agents-frame)) |
-| Thread details panel | In the four living zones the minimap hangs over it, with quest marks for threads that wait for you (see [Living zones](#living-zones)) |
+| Thread details panel | The zone's minimap hangs over it, with quest marks for threads that wait for you (see [Living zones](#living-zones)) |
 | Subagents | Raid frames in the thread details panel's Lineage list: a tile per subagent in its model's class colour (Claude a druid, Codex a mage), the run time as health text, a gold rim and swing bar while it works ("Raid · in combat"), Dead when it failed, Offline when stopped, the raid's red cross to stop one |
 | Connection | The latency meter on the action bar: green, yellow while reconnecting, red when the connection failed |
 | Questions from the agent | The game's pop-up, with the game's check boxes and radio buttons for the answers |
@@ -95,19 +95,39 @@ throne rooms. Each has its own darkening so the panels stay easy to read.
 
 Each version is its own pair of files in `theme/`: `wow-azeroth.json` (Hallowfall) and
 `wow-azeroth-<name>.json` for the others (`-westfall`, `-the-barrens`, `-orgrimmar-sunset` and so
-on), each with the `.webp` of the same name. `docs/wallpaper.md` lists every picture, its source
+on), each with the `.webp` of the same name. T3 keeps at most 2 MB of themes per machine, which is
+room for 20 of the 23. `docs/wallpaper.md` lists every picture, its source
 and its treatment.
 
 ## Living zones
 
-In four versions the world moves behind the interface, and the zone has its minimap:
+In every version the world moves behind the interface, and the zone has its minimap:
 
 | Version | What moves |
 | --- | --- |
-| **Hallowfall** | Beledar's light turns and breathes, the airship's lamps glow, gold motes rise |
-| **Duskwood** | Fog drifts over the road, the lanterns flicker, fireflies |
-| **Ironforge** | The two forge fires flicker, embers rise |
-| **Orgrimmar Sunset** | The sun breathes, the braziers flicker, sparks rise |
+| **Hallowfall** | Beledar's light turns and breathes, the airship's lamps flicker, gold motes rise |
+| **Andorhal** | A sick fog rolls through the ruins, green lamps flicker, spores float |
+| **Ashenvale** | Moonlight falls through the canopy in shafts, the gate glows, blue wisps float |
+| **The Barrens** | Cloud shadows cross the savanna, the sun comes and goes, dust in the wind |
+| **C'Thun** | The eye's glare turns through the dark, spells and torches flicker, void motes rise |
+| **Durotar** | The campfire lights the circle, the warlock's lantern flickers, sparks rise |
+| **Duskwood** | Fog drifts over the road, the lanterns flicker, moonlight in the trees, fireflies |
+| **Hillsbrad Foothills** | Mist in the grass, the road lamps flicker, morning light behind the trees, fireflies |
+| **Imperial Chamber** | Torches flicker, the light from above breathes on the seal, dust turns in it |
+| **Ironforge** | The two forge fires flicker, smoke drifts over the floor, embers rise |
+| **Loch Modan** | The falls shimmer, spray drifts from their foot, evening light over the dam |
+| **Orgrimmar** | Braziers flicker, red dust blows through the valley, sparks rise |
+| **Orgrimmar Sunset** | The sun breathes, the braziers flicker, dust blows over the ground, sparks rise |
+| **Redridge Mountains** | Lakeshire's windows flicker, the lake glitters, autumn leaves fall |
+| **Scarlet Monastery** | Candles flicker, moonlight falls from the window, dust hangs in the hall |
+| **Silverpine Forest** | Rain, the green lantern flickers, mist crawls between the trees |
+| **Stormwind** | Street lamps flicker, the sun comes and goes over the roofs, leaves fall in the square |
+| **Stranglethorn Vale** | The sun turns its shafts over the temple, jungle mist, falling leaves |
+| **Thousand Needles** | The sun behind the totem turns its rays, dust hangs in the light |
+| **Tirisfal Glades** | Green light falls through the trees, Brill's windows flicker, plague spores float |
+| **Undercity** | The slime glows from below and its vapour drifts, the lanterns flicker |
+| **Undercity Throne Room** | The shaft of light from the broken roof breathes, torches flicker, dust falls through it |
+| **Westfall** | The low sun turns its rays over the fields, chaff and dry leaves blow by |
 
 <img src="screenshots/minimap.png" alt="The minimap with a quest mark for a thread that waits for you" width="230">
 
@@ -117,7 +137,10 @@ waits for your answer or approval, a gold `?` that one is done. T3's three panel
 it: the small red button on the name plate closes the thread details, and the two round ones on the
 ring open the terminal and the right panel.
 
-With the reduced-motion setting on, the lights stand still and nothing drifts or rises.
+With your system's reduced-motion setting on, the lights stand still and nothing drifts, falls or
+rises. Turn it on if T3 feels slow: the moving world is meant for a graphics card. Without one
+(a remote desktop or a virtual machine) the whole window is redrawn for every step, and in our test
+that took T3 from 60 to about 20 frames a second.
 
 ## The agent's frame
 
@@ -311,7 +334,8 @@ Entertainment. This project is not affiliated with or endorsed by Blizzard.
   ([Warcraft Tavern](https://www.warcrafttavern.com/community/art-resources/ultrawide-wallpapers-each-zone-and-city/),
   [barrens.chat](https://barrens.chat/viewtopic.php?t=1146)), the Lordaeron throne room from
   warcraft.wiki.gg, and an Undercity throne room from Wallhaven whose origin is unknown.
-- The minimaps are cut from the 1.12 zone maps of Duskwood, Ironforge and Orgrimmar. Hallowfall is not
-  in 1.12, so its map is a piece of the painting. The agent's portraits are the 1.12 character
+- The minimaps are cut from the 1.12 zone maps, with the explored areas put in place by the positions
+  in [pfUI](https://github.com/shagu/pfUI) (MIT). Hallowfall is not in 1.12, and the Temple of Ahn'Qiraj
+  and the Imperial Chamber have no map there, so those three are pieces of their paintings. The agent's portraits are the 1.12 character
   screen's race pictures. `tools/make-hud-art.sh` puts each together with its frame.
 - T3 Code's own small icons are kept and coloured gold.

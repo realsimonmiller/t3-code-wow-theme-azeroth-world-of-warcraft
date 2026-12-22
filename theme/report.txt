@@ -4,21 +4,21 @@ built from src/ by tools/build.mjs
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
   00-base.css                                                 8487  of   8497  (10 left)
-  20-sidebar.css                                             10229  of  10239  (10 left)
-  30-chat.css                                                 6326  of   6336  (10 left)
-  35-worklog.css                                              1035  of   1045  (10 left)
-  36-newthread.css                                             500  of    510  (10 left)
-  40-composer.css                                            11320  of  11330  (10 left)
-  45-cast-spells.css                                          5681  of   5691  (10 left)
-  50-panels.css                                               5804  of   5814  (10 left)
-  55-player.css                                               2494  of   2504  (10 left)
-  56-raid.css                                                 2414  of   2424  (10 left)
-  60-overlays.css                                             7842  of   7852  (10 left)
-  70-fx.css                                                   2540  of   2550  (10 left)
-  75-milestones.css                                           4063  of   4073  (10 left)
-  80-agent.css                                                1747  of   1757  (10 left)
-  zones/common.css                                            2466  of   2476  (10 left)
-  zones/hallowfall.css                                        1769  of   1800  (31 left)
+  20-sidebar.css                                             10229  of  10229  (0 left)
+  30-chat.css                                                 6326  of   6331  (5 left)
+  35-worklog.css                                              1035  of   1040  (5 left)
+  36-newthread.css                                             500  of    500  (0 left)
+  40-composer.css                                            11320  of  11333  (13 left)
+  45-cast-spells.css                                          5681  of   5681  (0 left)
+  50-panels.css                                               5825  of   5851  (26 left)
+  55-player.css                                               2494  of   2496  (2 left)
+  56-raid.css                                                 2414  of   2416  (2 left)
+  60-overlays.css                                             7842  of   7847  (5 left)
+  70-fx.css                                                   2540  of   2540  (0 left)
+  75-milestones.css                                           4063  of   4063  (0 left)
+  80-agent.css                                                1747  of   1753  (6 left)
+  zones/common.css                                            2784  of   2786  (2 left)
+  zones/hallowfall.css                                        1360  of   1760  (400 left)
 
 Data URIs
 ------------------------------------------------------------------------------------------
@@ -55,13 +55,13 @@ Data URIs
   --ut vquest/quest-available (16x16, webp lossless)           322
   --uu vquest/quest-active (16x16, webp lossless)              322
   inline assets/fonts/azeroth-ui.woff2                        8852
-  data URIs in total                                         24861  of  24871  (10 left)
+  data URIs in total                                         24861  of  24861  (0 left)
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        99578  of 100000  (422 left)
-  budgets add up to 100000 (files 74898, data 24871, spare 231)
-  overruns taken from the spare: 0 of 231
+  css                                                        99508  of 100000  (492 left)
+  budgets add up to 100000 (files 75123, data 24861, spare 16)
+  overruns taken from the spare: 0 of 16
 
 Atlas
 ------------------------------------------------------------------------------------------

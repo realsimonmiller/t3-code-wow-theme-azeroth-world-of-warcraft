@@ -1,0 +1,6 @@
+/* redridge-mountains: Lakeshire's windows flicker, the lake glitters, autumn leaves fall */
+:root{--zn:"Lakeshire"}
+body::before{--a:zfl 7s linear infinite;background:%lamp(.1087 .0144 90 #ffd36b88 #ffb02e22),%lamp(.0456 .0387 40 #ffd36b66 #ffb02e22),%lamp(.2469 .0331 90 #ffd36b88 #ffb02e22),%lamp(.3856 -.0213 50 #ffd36b66 #ffb02e22),%lamp(.375 .025 70 #ffd36b77 #ffb02e22),%lamp(.4606 .035 50 #ffd36b66 #ffb02e22),%lamp(-.3331 -.0138 40 #ffd36b66 #ffb02e22)}
+#root::before{--a:zfl 2.2s steps(9) infinite;background:radial-gradient(5px 1.4px at 40px 21px,#eaf6ff,#0000),radial-gradient(4px 1.2px at 91px 58px,#eaf6ff,#0000),radial-gradient(6px 1.6px at 60px 99px,#eaf6ff,#0000);background-size:127px 83px,149px 97px,211px 131px;mask:radial-gradient(60% 40% at 8% 105%,#000 70%,#0000)}
+#root::after{--a:zfog 80s ease-in-out infinite alternate;%fog(30 .3 #99a8cc)}
+body::after{--a:zup 48s linear infinite reverse,zsw 5s ease-in-out infinite alternate;%leaves(#d8822a #b8401c)}

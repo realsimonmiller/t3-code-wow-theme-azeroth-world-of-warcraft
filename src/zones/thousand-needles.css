@@ -1,0 +1,5 @@
+/* thousand-needles: the sun behind the totem turns its rays and breathes, dust hangs in the light */
+:root{--zn:"Freewind Post"}
+#root::before{--a:zgl 7s ease-in-out infinite alternate;background:%lamp(-.07 -.088 .24 #fff0a066 #ffc86a22),%lamp(-.07 -.088 60 #fffbe0aa #ffe9a844)}
+#root::after{--a:zray 18s ease-in-out infinite alternate;%rays(-.07 -.088 #ffe9a840 #ffb0a030)}
+body::after{--a:zup 90s linear infinite,zsw 8s ease-in-out infinite alternate;%motes(dust)}

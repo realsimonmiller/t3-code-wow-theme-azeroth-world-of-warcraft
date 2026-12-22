@@ -10,22 +10,26 @@
   "thousand-needles": {
    "id": "azeroth-thousand-needles",
    "name": "Azeroth: Thousand Needles",
-   "file": "assets/wallpaper/vanilla/thousand-needles-3840.jpg"
+   "file": "assets/wallpaper/vanilla/thousand-needles-3840.jpg",
+   "zone": "thousand-needles"
   },
   "westfall": {
    "id": "azeroth-westfall",
    "name": "Azeroth: Westfall",
-   "file": "assets/wallpaper/vanilla/westfall-3840.jpg"
+   "file": "assets/wallpaper/vanilla/westfall-3840.jpg",
+   "zone": "westfall"
   },
   "andorhal": {
    "id": "azeroth-andorhal",
    "name": "Azeroth: Andorhal",
-   "file": "assets/wallpaper/vanilla/andorhal-3840.jpg"
+   "file": "assets/wallpaper/vanilla/andorhal-3840.jpg",
+   "zone": "andorhal"
   },
   "cthun": {
    "id": "azeroth-c-thun",
    "name": "Azeroth: C'Thun",
-   "file": "assets/wallpaper/vanilla/cthun-3840.jpg"
+   "file": "assets/wallpaper/vanilla/cthun-3840.jpg",
+   "zone": "cthun"
   },
   "imperial-chamber": {
    "id": "azeroth-imperial-chamber",
@@ -37,7 +41,8 @@
     "multiply": 0.8,
     "saturate": 0.9,
     "vignette": 0.45
-   }
+   },
+   "zone": "imperial-chamber"
   },
   "scarlet-monastery": {
    "id": "azeroth-scarlet-monastery",
@@ -48,7 +53,8 @@
     "height": 1080,
     "multiply": 0.85,
     "vignette": 0.35
-   }
+   },
+   "zone": "scarlet-monastery"
   },
   "silverpine-forest": {
    "id": "azeroth-silverpine-forest",
@@ -58,7 +64,8 @@
     "width": 1920,
     "height": 1080,
     "multiply": 0.8
-   }
+   },
+   "zone": "silverpine-forest"
   },
   "stormwind": {
    "id": "azeroth-stormwind",
@@ -68,7 +75,8 @@
     "width": 1920,
     "height": 1080,
     "multiply": 0.62
-   }
+   },
+   "zone": "stormwind"
   },
   "the-barrens": {
    "id": "azeroth-the-barrens",
@@ -82,7 +90,8 @@
      0.35,
      0.5
     ]
-   }
+   },
+   "zone": "the-barrens"
   },
   "undercity": {
    "id": "azeroth-undercity",
@@ -93,7 +102,8 @@
     "height": 1080,
     "multiply": 0.85,
     "vignette": 0.4
-   }
+   },
+   "zone": "undercity"
   },
   "undercity-throne-room": {
    "id": "azeroth-undercity-throne-room",
@@ -102,7 +112,8 @@
    "wallpaper": {
     "multiply": 0.85,
     "vignette": 0.4
-   }
+   },
+   "zone": "undercity-throne-room"
   },
   "ashenvale": {
    "id": "azeroth-ashenvale",
@@ -112,7 +123,8 @@
     "width": 1920,
     "height": 1080,
     "multiply": 0.75
-   }
+   },
+   "zone": "ashenvale"
   },
   "duskwood": {
    "id": "azeroth-duskwood",
@@ -133,7 +145,8 @@
     "width": 1920,
     "height": 1080,
     "multiply": 0.68
-   }
+   },
+   "zone": "hillsbrad-foothills"
   },
   "ironforge": {
    "id": "azeroth-ironforge",
@@ -157,7 +170,8 @@
     "height": 1080,
     "multiply": 0.6,
     "saturate": 0.8
-   }
+   },
+   "zone": "orgrimmar"
   },
   "redridge-mountains": {
    "id": "azeroth-redridge-mountains",
@@ -167,7 +181,8 @@
     "width": 1920,
     "height": 1080,
     "multiply": 0.7
-   }
+   },
+   "zone": "redridge-mountains"
   },
   "loch-modan": {
    "id": "azeroth-loch-modan",
@@ -177,7 +192,8 @@
     "width": 1920,
     "height": 1080,
     "multiply": 0.5
-   }
+   },
+   "zone": "loch-modan"
   },
   "tirisfal-glades": {
    "id": "azeroth-tirisfal-glades",
@@ -185,7 +201,8 @@
    "file": "assets/wallpaper/vanilla/tirisfal-glades-mist-3840.jpg",
    "wallpaper": {
     "multiply": 0.8
-   }
+   },
+   "zone": "tirisfal-glades"
   },
   "orgrimmar-sunset": {
    "id": "azeroth-orgrimmar-sunset",
@@ -204,7 +221,8 @@
    "wallpaper": {
     "multiply": 0.7,
     "saturate": 0.8
-   }
+   },
+   "zone": "stranglethorn-vale"
   },
   "durotar": {
    "id": "azeroth-durotar",
@@ -213,7 +231,8 @@
    "wallpaper": {
     "multiply": 0.6,
     "saturate": 0.7
-   }
+   },
+   "zone": "durotar"
   }
  }
 }

@@ -1,0 +1,6 @@
+/* undercity: the lanterns flicker, the slime's green light breathes from below, its vapour drifts, bubbles of plague rise */
+:root{--zn:"Undercity"}
+body::before{--a:zfl 4s linear infinite;background:%lamp(-.1094 -.275 100 #fff0a077 #ffc84a24),%lamp(.303 -.138 170 #fff0a088 #ffc84a26),%lamp(.4763 -.0262 130 #fff0a077 #ffc84a24),%lamp(.0931 .0187 120 #fff0a088 #ffc84a2b),%lamp(.08 .1106 80 #fff0a077 #ffc84a24),%lamp(-.34 .0788 80 #fff0a077 #ffc84a24),%lamp(-.45 .05 190 #fff0a077 #ffc84a24),%lamp(.0256 .2062 90 #ff9a5a77 #ff6a2e24)}
+#root::before{--a:zgl 5s ease-in-out infinite alternate;background:linear-gradient(#0000 58%,#4aff2e33)}
+#root::after{--a:zfog 50s ease-in-out infinite alternate;%fog(48 .4 #66cc4c)}
+body::after{--a:zup 45s linear infinite,zsw 7s ease-in-out infinite alternate;%motes(fly #a8ff6a #6ae04a #d0ff9a)}

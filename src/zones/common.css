@@ -25,13 +25,19 @@ aside[data-thread-details-panel=inline]{
 @keyframes png{0%{opacity:0;scale:.1}15%{opacity:1}70%,to{opacity:0;scale:1}}
 @media (prefers-reduced-motion:reduce){[data-panel-layout-controls]::after{animation:none!important}}
 
-/* The living world, between the painting and the interface: three layers (body's two pseudo-elements and the sidebar
-   wrapper's) at z-index -1 in a stacking context of the body's own, or they would lie behind its painting. Lights sit on
-   their spot in the painting at any window size: --w is the painting's drawn width. Only transforms and opacity move */
+/* The living world, between the painting and the interface: four layers at z-index -1 in a stacking context of the body's own,
+   or they would lie behind its painting. 1 body::before: lamps that flicker. 2 #root::before: light that breathes. 3 #root::after:
+   shafts of light, fog or smoke. 4 body::after: what floats or falls. 1 and 2 are the painting's own box at any window size (--w is
+   its drawn width), so a light keeps its spot. A zone gives each its picture and, in --a, its movement: only transforms and
+   opacity move. The build leaves out the keyframes a zone does not use */
 body{isolation:isolate}
-[data-slot=sidebar-wrapper]::before,body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;--w:max(100vw,177.78vh)}
+body::before,body::after,#root::before,#root::after{content:"";position:fixed;z-index:-1;pointer-events:none;--w:max(100vw,177.78vh);animation:var(--a)}
+body::before,#root::before{left:calc(50vw - .5*var(--w));top:calc(50vh - .28125*var(--w));width:var(--w);height:calc(.5625*var(--w))}
 body::after{inset:0 -200px -1200px;opacity:.9}
+@media (prefers-reduced-motion:reduce){body::after{display:none}body::before,#root::before,#root::after{animation:none}}
 @keyframes zup{from{translate:0 0}to{translate:0 -1200px}}
 @keyframes zsw{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
 @keyframes zfl{0%{opacity:.75}12%{opacity:1}20%{opacity:.7}34%{opacity:.95}45%{opacity:.62}58%{opacity:1}70%{opacity:.8}82%{opacity:.98}90%{opacity:.68}to{opacity:.75}}
-@media (prefers-reduced-motion:reduce){body::after{display:none}}
+@keyframes zgl{from{opacity:.5}}
+@keyframes zray{from{rotate:-5deg;opacity:.55}50%{opacity:1}to{rotate:6deg;opacity:.65}}
+@keyframes zfog{to{translate:-1000px 0}}

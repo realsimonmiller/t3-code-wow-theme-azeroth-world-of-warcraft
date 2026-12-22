@@ -1,0 +1,6 @@
+/* stormwind: street lamps flicker, sun over the roofs comes and goes, leaves fall in the square */
+:root{--zn:"Stormwind City"}
+body::before{--a:zfl 6s linear infinite;background:%lamp(-.016 .025 120 #ffd98a88 #ffb84a26),%lamp(-.016 .025 26 #fff3c0bb #ffd86b55),%lamp(-.2294 .0375 90 #ffd98a77 #ffb84a22),%lamp(-.1081 .0675 60 #ffd98a66 #ffb84a22)}
+#root::before{--a:zgl 9s ease-in-out infinite alternate;background:%lamp(.04 -.25 .3 #ffe9b840 #ffd08a18)}
+#root::after{--a:zray 20s ease-in-out infinite alternate;%rays(.05 -.29 #fff0c02b #cfe4ff22)}
+body::after{--a:zup 56s linear infinite reverse,zsw 6s ease-in-out infinite alternate;%leaves(#9aa83a #c98a2e)}

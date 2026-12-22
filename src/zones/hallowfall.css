@@ -1,8 +1,6 @@
-/* hallowfall: Beledar's light: turning rays and a breathing glow on the crystal, warm airship lights, gold motes */
+/* hallowfall: Beledar's light: turning rays and a breathing glow on the crystal, the airship's lamps flicker, gold motes */
 :root{--zn:"Hallowfall"}
-body::before{inset:-20vh -20vw;transform-origin:calc(20vw + 50vw - .197*var(--w)) calc(20vh + 50vh - .1817*var(--w));background:repeating-conic-gradient(from 96deg at calc(70vw - .197*var(--w)) calc(70vh - .1817*var(--w)),#0000 0 4deg,#ffe9a838 9deg,#0000 13deg 19deg,#bff7ff26 24deg,#0000 31deg 37deg);mask:radial-gradient(circle at calc(70vw - .197*var(--w)) calc(70vh - .1817*var(--w)),#0008 3%,#000 14%,#0000 62%)}
-[data-slot=sidebar-wrapper]::before{inset:0;background:radial-gradient(calc(.2*var(--w)) at calc(50vw + -0.197*var(--w)) calc(50vh + -0.1817*var(--w)),#ffeeb066,#ffdf8a1f 45%,#0000),radial-gradient(90px at calc(50vw + 0.2085*var(--w)) calc(50vh + -0.0104*var(--w)),#ffc45a77,#ff9a2e22 40%,#0000),radial-gradient(80px at calc(50vw + 0.276*var(--w)) calc(50vh + 0.0174*var(--w)),#ffc45a55,#ff9a2e1a 40%,#0000)}
-body::after{background-image:radial-gradient(2.6px at 240px 387px,#ffe9a8 30%,#0000),radial-gradient(2.6px at 392px 137px,#ffe9a8 30%,#0000),radial-gradient(2.6px at 205px 52px,#ffe9a8 30%,#0000),radial-gradient(1.8px at 51px 78px,#fff6d6 30%,#0000),radial-gradient(1.8px at 134px 267px,#fff6d6 30%,#0000),radial-gradient(3.6px at 222px 828px,#ffd97a 30%,#0000),radial-gradient(3.6px at 665px 70px,#ffd97a 30%,#0000);background-size:530px 600px,530px 600px,530px 600px,410px 400px,410px 400px,690px 1200px,690px 1200px}
-@media (prefers-reduced-motion:no-preference){body::before{animation:zray 16s ease-in-out infinite alternate}[data-slot=sidebar-wrapper]::before{animation:zgl 7s ease-in-out infinite alternate}body::after{animation:zup 80s linear infinite,zsw 11s ease-in-out infinite alternate}}
-@keyframes zray{from{rotate:-5deg;opacity:.55}50%{opacity:1}to{rotate:6deg;opacity:.65}}
-@keyframes zgl{from{opacity:.55}}
+body::before{--a:zfl 6s linear infinite;background:%lamp(.2085 -.0104 90 #ffc45a88 #ff9a2e22),%lamp(.276 .0174 80 #ffc45a66 #ff9a2e1a)}
+#root::before{--a:zgl 7s ease-in-out infinite alternate;background:%lamp(-.197 -.1817 .2 #ffeeb066 #ffdf8a1f)}
+#root::after{--a:zray 16s ease-in-out infinite alternate;%rays(-.197 -.1817 #ffe9a838 #bff7ff26)}
+body::after{--a:zup 80s linear infinite,zsw 11s ease-in-out infinite alternate;%motes(gold)}

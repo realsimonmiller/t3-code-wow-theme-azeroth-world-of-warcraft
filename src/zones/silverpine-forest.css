@@ -1,0 +1,7 @@
+/* silverpine-forest: rain, the green lantern flickers, mist crawls between the trees */
+:root{--zn:"Silverpine Forest"}
+body::before{--a:zfl 4s linear infinite;background:%lamp(.3906 .0006 190 #a8ff7a77 #5ad03a24),%lamp(.3906 .0006 40 #eaffc0aa #a8ff7a44)}
+#root::before{--a:zgl 10s ease-in-out infinite alternate;background:%lamp(.02 -.02 .24 #cfe8f033 #9ac0d014)}
+#root::after{--a:zfog 60s ease-in-out infinite alternate;%fog(20 .6 #94adb2)}
+body::after{--a:zrn 1.1s linear infinite;%rain(#e4f2ff);opacity:.5}
+@keyframes zrn{from{translate:167px -1188.3px}}

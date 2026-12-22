@@ -1,0 +1,6 @@
+/* loch-modan: evening light turns over the dam, the falls shimmer, spray rises and drifts from their foot */
+:root{--zn:"Stonewrought Dam"}
+body::before{--a:zfl 3s linear infinite;background:radial-gradient(4% 26% at 77% 68%,#e8f4ff55,#e8f4ff22 50%,#0000),radial-gradient(2% 24% at 65.5% 70%,#e8f4ff44,#0000),radial-gradient(2% 22% at 87.5% 72%,#e8f4ff33,#0000),%lamp(.24 .21 .1 #dff0ff55 #b8d8f022)}
+#root::before{--a:zgl 9s ease-in-out infinite alternate;background:%lamp(.1 -.26 .32 #ffd0b04d #e8a08a1c)}
+#root::after{--a:zfog 50s ease-in-out infinite alternate;%fog(50 .5 #b8cce0)}
+body::after{--a:zup 40s linear infinite,zsw 9s ease-in-out infinite alternate;%motes(gold #e6f4ff #fff #cfe6ffaa)}

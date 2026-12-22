@@ -70,7 +70,7 @@ aside[data-thread-terminal-drawer]{
     padding-left:20px;color:var(--g)!important;
     &:hover{color:#fff!important}
     &:disabled{filter:none;color:gray!important;& svg{color:gray}}
-    &[aria-haspopup=menu]{padding:0;width:28px}
+    &[aria-haspopup=menu]:not([class~=w-full]){padding:0;width:28px}
   }
   /* values are the white objective lines */
   & [data-composer-label]{color:#fff}

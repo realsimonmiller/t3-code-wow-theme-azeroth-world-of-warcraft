@@ -1,0 +1,5 @@
+/* the-barrens: cloud shadows cross the savanna, the sun comes and goes, dust in the wind */
+:root{--zn:"The Barrens"}
+#root::before{--a:zgl 11s ease-in-out infinite alternate;background:%lamp(-.02 -.26 .42 #ffe9b840 #ffd08a1c)}
+#root::after{--a:zfog 60s ease-in-out infinite alternate;%fog(28 .75 #000)}
+body::after{--a:zup 60s linear infinite,zsw 4s ease-in-out infinite alternate;%motes(dust #ffd9a0 #ffe8c4 #e8bd8455)}

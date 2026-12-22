@@ -1,0 +1,5 @@
+/* stranglethorn-vale: the sun turns its shafts over the temple, jungle mist, falling leaves */
+:root{--zn:"Stranglethorn Vale"}
+#root::before{--a:zgl 8s ease-in-out infinite alternate;background:%lamp(.24 -.25 .34 #ffe08a59 #d8b84a20),%lamp(-.245 .03 .07 #7affa03d #3ad07018)}
+#root::after{--a:zray 18s ease-in-out infinite alternate;%rays(.22 -.3 #ffe9a066 #d8ff9a48)}
+body::after{--a:zup 60s linear infinite reverse,zsw 6s ease-in-out infinite alternate;%leaves(#7ab83a #4a8a2a)}

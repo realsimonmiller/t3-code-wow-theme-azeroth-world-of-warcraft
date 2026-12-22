@@ -1,0 +1,6 @@
+/* undercity-throne-room: torches flicker, the shaft of light from the broken roof breathes, dust falls through it */
+:root{--zn:"Ruins of Lordaeron"}
+body::before{--a:zfl 3s linear infinite;background:%lamp(-.4594 -.1762 100 #ffb04a77 #ff7a1e26),%lamp(-.3606 -.1156 110 #ffb04a77 #ff7a1e26),%lamp(-.2675 -.0737 100 #ffb04a77 #ff7a1e26),%lamp(-.1881 -.0488 90 #ffb04a77 #ff7a1e26),%lamp(.1856 -.0475 90 #ffb04a77 #ff7a1e26),%lamp(.2656 -.0731 100 #ffb04a77 #ff7a1e26),%lamp(.3575 -.1144 110 #ffb04a77 #ff7a1e26),%lamp(.4581 -.1756 100 #ffb04a77 #ff7a1e26),%lamp(-.264 .1429 120 #ffb04a77 #ff7a1e26),%lamp(.258 .1429 120 #ffb04a77 #ff7a1e26)}
+#root::before{--a:zgl 6s ease-in-out infinite alternate;background:conic-gradient(from 163deg at 50% -50%,#0000,#dfeaff40 12deg 22deg,#0000 34deg)}
+#root::after{--a:zfog 70s ease-in-out infinite alternate;%fog(62 .4 #9eb2cc)}
+body::after{--a:zup 100s linear infinite reverse,zsw 10s ease-in-out infinite alternate;%motes(gold #dfeaff #fff #cfdcff99)}

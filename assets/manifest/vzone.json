@@ -26,6 +26,19 @@
   "notes": "several 1.12 textures baked into one"
  },
  {
+  "name": "fog",
+  "file": "assets/sprites/vzone/fog.png",
+  "w": 650,
+  "h": 190,
+  "source": {
+   "from": "assets/zone/fog.svg",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
   "name": "gnome-frame-elite",
   "file": "assets/sprites/vzone/gnome-frame-elite.png",
   "w": 232,
@@ -49,6 +62,58 @@
   },
   "kind": "sprite",
   "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-andorhal",
+  "file": "assets/sprites/vzone/map-andorhal.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/WesternPlaguelands",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-ashenvale",
+  "file": "assets/sprites/vzone/map-ashenvale.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Ashenvale",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-cthun",
+  "file": "assets/sprites/vzone/map-cthun.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "assets/wallpaper/vanilla/cthun-3840.jpg",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-durotar",
+  "file": "assets/sprites/vzone/map-durotar.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Durotar",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
   "notes": "several 1.12 textures baked into one"
  },
  {
@@ -78,6 +143,32 @@
   "notes": "several 1.12 textures baked into one"
  },
  {
+  "name": "map-hillsbrad-foothills",
+  "file": "assets/sprites/vzone/map-hillsbrad-foothills.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Hilsbrad",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-imperial-chamber",
+  "file": "assets/sprites/vzone/map-imperial-chamber.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "assets/wallpaper/imperial-chamber-1920.jpg",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
   "name": "map-ironforge",
   "file": "assets/sprites/vzone/map-ironforge.png",
   "w": 384,
@@ -91,12 +182,181 @@
   "notes": "several 1.12 textures baked into one"
  },
  {
+  "name": "map-loch-modan",
+  "file": "assets/sprites/vzone/map-loch-modan.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/LochModan",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
   "name": "map-orgrimmar-sunset",
   "file": "assets/sprites/vzone/map-orgrimmar-sunset.png",
   "w": 384,
   "h": 384,
   "source": {
    "from": "Interface/WorldMap/Ogrimmar",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-orgrimmar",
+  "file": "assets/sprites/vzone/map-orgrimmar.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Ogrimmar",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-redridge-mountains",
+  "file": "assets/sprites/vzone/map-redridge-mountains.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Redridge",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-scarlet-monastery",
+  "file": "assets/sprites/vzone/map-scarlet-monastery.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Tirisfal",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-silverpine-forest",
+  "file": "assets/sprites/vzone/map-silverpine-forest.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Silverpine",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-stormwind",
+  "file": "assets/sprites/vzone/map-stormwind.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Stormwind",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-stranglethorn-vale",
+  "file": "assets/sprites/vzone/map-stranglethorn-vale.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Stranglethorn",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-the-barrens",
+  "file": "assets/sprites/vzone/map-the-barrens.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Barrens",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-thousand-needles",
+  "file": "assets/sprites/vzone/map-thousand-needles.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Thousandneedles",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-tirisfal-glades",
+  "file": "assets/sprites/vzone/map-tirisfal-glades.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Tirisfal",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-undercity-throne-room",
+  "file": "assets/sprites/vzone/map-undercity-throne-room.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Undercity",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-undercity",
+  "file": "assets/sprites/vzone/map-undercity.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Undercity",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-westfall",
+  "file": "assets/sprites/vzone/map-westfall.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Westfall",
    "made": "tools/make-hud-art.sh"
   },
   "kind": "sprite",

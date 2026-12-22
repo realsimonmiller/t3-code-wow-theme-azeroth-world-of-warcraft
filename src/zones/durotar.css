@@ -1,0 +1,6 @@
+/* durotar: the campfire lights the circle, the warlock's lantern, a hazy sunset, sparks rise */
+:root{--zn:"Durotar"}
+body::before{--a:zfl 1.9s linear infinite;background:%lamp(-.0325 .13 .22 #ff9a2e80 #ff6a002b),%lamp(-.0325 .1237 90 #ffe9a877 #ffb84d44),%lamp(.0788 .0912 40 #ffd36baa #ffb02e44)}
+#root::before{--a:zgl 9s ease-in-out infinite alternate;background:%lamp(-.2 -.24 .36 #ffe08a40 #ff9a4a18)}
+#root::after{--a:zfog 50s ease-in-out infinite alternate;%fog(48 .3 #cc8057)}
+body::after{--a:zup 20s linear infinite,zsw 5s ease-in-out infinite alternate;%motes(ember)}

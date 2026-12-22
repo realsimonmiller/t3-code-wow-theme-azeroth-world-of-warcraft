@@ -1,0 +1,6 @@
+/* hillsbrad-foothills: the road lamps flicker, morning light breathes behind the trees, mist in the grass, fireflies */
+:root{--zn:"Hillsbrad Foothills"}
+body::before{--a:zfl 5s linear infinite;background:%lamp(-.0044 .1069 90 #fff0c077 #ffd98a22),%lamp(-.0044 .1069 18 #fffbe0cc #fff0c055),%lamp(.4431 .1531 130 #fff0c088 #ffd98a26),%lamp(.4431 .1531 24 #fffbe0cc #fff0c055)}
+#root::before{--a:zgl 9s ease-in-out infinite alternate;background:%lamp(-.08 -.02 .2 #b8f0e84d #7ac8c01c)}
+#root::after{--a:zfog 70s ease-in-out infinite alternate;%fog(38 .5 #8cb8ad)}
+body::after{--a:zup 100s linear infinite,zsw 9s ease-in-out infinite alternate;%motes(fly #ffe98a #d8ff8a #fff3b0)}

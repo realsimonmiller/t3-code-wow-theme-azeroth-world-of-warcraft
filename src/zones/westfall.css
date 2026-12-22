@@ -1,0 +1,5 @@
+/* westfall: the low sun turns its rays over the fields and breathes, chaff and dry leaves blow by */
+:root{--zn:"Westfall"}
+#root::before{--a:zgl 7s ease-in-out infinite alternate;background:%lamp(-.405 -.15 .34 #ffe9a080 #ffb84a2e),%lamp(-.405 -.15 50 #fffbe099 #ffe9a844)}
+#root::after{--a:zray 18s ease-in-out infinite alternate;%rays(-.405 -.15 #ffe08a66 #ffc06a50)}
+body::after{--a:zup 34s linear infinite reverse,zsw 4s ease-in-out infinite alternate;%leaves(#e0b04a #a8641c)}

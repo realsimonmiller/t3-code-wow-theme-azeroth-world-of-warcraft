@@ -1,0 +1,5 @@
+/* ashenvale: moonlight falls through the canopy in shafts, the gate glows, blue wisps float */
+:root{--zn:"Ashenvale"}
+#root::before{--a:zgl 8s ease-in-out infinite alternate;background:%lamp(-.17 .085 .12 #7fd0ff66 #4aa0e022),%lamp(-.13 -.2 .26 #6ab8f040 #4a90d018)}
+#root::after{--a:zray 20s ease-in-out infinite alternate;%rays(-.15 -.3 #a8dcff40 #c0a0ff30)}
+body::after{--a:zup 100s linear infinite,zsw 9s ease-in-out infinite alternate;%motes(fly #9adfff #c9a8ff #d8f4ff)}

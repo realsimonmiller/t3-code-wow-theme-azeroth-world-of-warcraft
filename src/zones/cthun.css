@@ -1,0 +1,6 @@
+/* cthun: the eye's glare turns through the dark and its glow breathes, spells and torches flicker, void motes rise */
+:root{--zn:"Temple of Ahn'Qiraj"}
+body::before{--a:zfl 2.6s linear infinite;background:%lamp(-.3544 .0625 90 #fff0d877 #c8a8ff2b),%lamp(-.3044 .1631 60 #8ab0ff77 #6a7aff2b),%lamp(-.2469 .1344 50 #ffb06a77 #ff7a2e26),%lamp(-.0706 .0981 70 #ff8af077 #c04aff2b),%lamp(.2631 .105 60 #ff8a6a77 #ff4a2e2b)}
+#root::before{--a:zgl 4s ease-in-out infinite alternate;background:%lamp(.097 .02 .1 #ffe95a59 #ffb02e1c),%lamp(.137 .02 .26 #9a4aff66 #6a2ae02b)}
+#root::after{--a:zray 9s ease-in-out infinite alternate;%rays(.097 .02 #b06aff45 #ff6ae030)}
+body::after{--a:zup 40s linear infinite,zsw 7s ease-in-out infinite alternate;%motes(fly #c08aff #ff9af0 #a8a0ff)}

@@ -1,0 +1,6 @@
+/* andorhal: the plague: a sick fog rolls through the ruins, green lamps flicker, spores float */
+:root{--zn:"Ruins of Andorhal"}
+body::before{--a:zfl 3.4s linear infinite;background:%lamp(-.1269 .0437 130 #8affc077 #3ad09024),%lamp(-.1269 .0437 26 #e0ffe8bb #8affc055),%lamp(-.4344 .1075 70 #8affc066 #3ad09022)}
+#root::before{--a:zgl 9s ease-in-out infinite alternate;background:%lamp(-.05 -.22 .34 #d8d88a33 #a0a85a14)}
+#root::after{--a:zfog 60s ease-in-out infinite alternate;%fog(26 .6 #9ead5c)}
+body::after{--a:zup 80s linear infinite,zsw 10s ease-in-out infinite alternate;%motes(fly #c8e86a #a8c84a #e0f08a)}

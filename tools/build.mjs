@@ -5,6 +5,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { living, prune } from "./lib/living.mjs";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
@@ -788,7 +789,8 @@ async function main() {
   for (const f of files) {
     const own = f.startsWith("zones/");
     if (own && !fs.existsSync(P(SRC, f))) die(`src/art.json: zone "${zone}" needs src/${f}.`);
-    const raw = own ? fs.readFileSync(P(SRC, f), "utf8").replaceAll("ZONE", zone) : fs.readFileSync(path.join(cssDir, f), "utf8");
+    const text = own ? fs.readFileSync(P(SRC, f), "utf8") : "";
+    const raw = own ? living(f === "zones/common.css" ? prune(text, fs.readFileSync(P(SRC, `zones/${zone}.css`), "utf8")).replaceAll("ZONE", zone) : text, f) : fs.readFileSync(path.join(cssDir, f), "utf8");
     const toks = tokenize(raw, f).filter((t) => t.t !== "comment");
     let line = 1;
     for (const tk of toks) {
@@ -1104,8 +1106,9 @@ async function main() {
   };
   lines.push("Azeroth theme build report", `built from src/ by tools/build.mjs`, "", "CSS characters after minifying (data URIs counted apart)", "-".repeat(90));
   let known = 0;
+  const budgetId = (file) => file.replace(/\.css$/, "").replace(/^zones\/(?!common$).*/, "zones/own"); // one zone per build
   for (const f of perFile) {
-    const id = f.file.replace(/\.css$/, "");
+    const id = budgetId(f.file);
     const cap = budget[id];
     if (cap === undefined) warnings.push(`budget: src/budget.json has no entry for ${id}.`);
     else known += cap;
@@ -1118,7 +1121,7 @@ async function main() {
   row("  css", css.length, LIMIT);
   const planned = known + (budget.data ?? 0) + (budget.spare ?? 0);
   lines.push(`  budgets add up to ${planned} (files ${known}, data ${budget.data ?? 0}, spare ${budget.spare ?? 0})${planned === LIMIT ? "" : `  NOTE: not ${LIMIT}`}`);
-  const overs = perFile.reduce((n, f) => n + Math.max(0, f.chars - (budget[f.file.replace(/\.css$/, "")] ?? 0)), 0) + Math.max(0, dataTotal - (budget.data ?? 0));
+  const overs = perFile.reduce((n, f) => n + Math.max(0, f.chars - (budget[budgetId(f.file)] ?? 0)), 0) + Math.max(0, dataTotal - (budget.data ?? 0));
   lines.push(`  overruns taken from the spare: ${overs} of ${budget.spare ?? 0}`);
   if (overs > (budget.spare ?? 0)) warnings.push(`budget: overruns (${overs}) are larger than the spare (${budget.spare ?? 0}).`);
   const decoded = W * H * 4;

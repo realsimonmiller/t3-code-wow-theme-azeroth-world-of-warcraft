@@ -1,0 +1,6 @@
+/* orgrimmar: the sky glows behind the zeppelin, braziers flicker, red dust blows through the valley, sparks rise */
+:root{--zn:"Orgrimmar"}
+body::before{--a:zfl 2.6s linear infinite;background:%lamp(-.4075 .1869 170 #ffb04a88 #ff7a1e2e),%lamp(-.4075 .1869 34 #ffe9a8aa #ffb84d55),%lamp(.1537 .2644 150 #ffb04a88 #ff7a1e2e),%lamp(.1537 .2644 30 #ffe9a8aa #ffb84d55)}
+#root::before{--a:zgl 8s ease-in-out infinite alternate;background:%lamp(.03 -.17 .3 #ffd08a4d #ff9a4a1c)}
+#root::after{--a:zfog 45s ease-in-out infinite alternate;%fog(42 .4 #cc6b4c)}
+body::after{--a:zup 24s linear infinite,zsw 5s ease-in-out infinite alternate;%motes(ember)}

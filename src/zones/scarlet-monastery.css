@@ -1,0 +1,6 @@
+/* scarlet-monastery: candles flicker, moonlight falls from the window, dust hangs in the hall */
+:root{--zn:"Scarlet Monastery"}
+body::before{--a:zfl 3.6s linear infinite;background:%lamp(-.337 -.05 190 #ffb85a88 #ff8a2e2b),%lamp(-.337 -.05 40 #fff0b0aa #ffd06a44),%lamp(-.1394 -.03 100 #ffb85a77 #ff8a2e26),%lamp(-.007 -.0419 180 #ffb85a88 #ff8a2e2b),%lamp(-.007 -.0419 36 #fff0b0aa #ffd06a44)}
+#root::before{--a:zgl 7s ease-in-out infinite alternate;background:%lamp(.165 -.075 .12 #b8d4ff5c #7aa8ff1c),conic-gradient(from 188deg at 66.5% 30%,#0000,#b8d4ff2e 14deg,#0000 30deg)}
+#root::after{--a:zfog 90s ease-in-out infinite alternate;%fog(50 .28 #b2805c)}
+body::after{--a:zup 110s linear infinite,zsw 10s ease-in-out infinite alternate;%motes(gold #ffd9a0 #ffe8c4 #ffc87a)}
