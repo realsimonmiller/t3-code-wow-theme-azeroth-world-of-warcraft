@@ -10,7 +10,7 @@
   /* the title bar sits on T3's window buttons (2 px under their centre line reads as centred in the desktop app), which
      stand untouched in the top bar: --pt from the panel's top */
   --pt:max(0px,calc(var(--workspace-controls-top,0px) + var(--workspace-topbar-height,52px)/2 - 11px));
-  border:0!important;isolation:isolate;background:linear-gradient(#0e0d0b,#0e0d0b) 0 var(--pt)/100% 100% no-repeat!important;
+  border:0;isolation:isolate;background:linear-gradient(#0e0d0b,#0e0d0b) 0 var(--pt)/100% 100% no-repeat;
   --background:#0000;--trees-selected-bg-override:#4c3c10;--trees-hover-bg-override:#ffd10014;--trees-selected-fg-override:#fff;
   &::before,&::after{content:"";position:absolute;pointer-events:none;z-index:-1}
   /* rails from under the title bar to the foot */
@@ -18,13 +18,13 @@
   /* the foot, over the rails' ends */
   &::after{inset:auto 0 0;height:14px;background:%h3(panels/foot)}
   & :is(.diff-render-surface,.file-preview-virtualizer){--code-background:#0000;background:linear-gradient(var(--nv),var(--nv)) 0 0/calc(100% - 9px) calc(100% - 14px) no-repeat}
-  & aside{border-color:#0000!important;background:#0000!important}
+  & aside{border-color:#0000;background:#0000}
 }
 /* the tab row keeps T3's padding and alignment and nothing moves T3's window buttons or their clickable hole; it is only
    taller, so the tabs, standing on its bottom edge, come under the title bar. The art lies behind it: the title bar
    (centred on the buttons), the stone band behind the breadcrumb row under it */
 [data-right-panel-tabbar]{
-  position:relative;height:calc(52px + var(--pt))!important;min-height:calc(52px + var(--pt))!important;
+  position:relative;height:calc(52px + var(--pt));min-height:calc(52px + var(--pt));
   /* the desktop app makes this row a window drag area, and a pseudo-element inherits that and lies after T3's clickable
      hole for the window buttons: the title bar would swallow their top half, the band the breadcrumb row's buttons.
      T3 resets the row's children to initial; the art gets the same */
@@ -43,8 +43,8 @@ aside[data-thread-terminal-drawer]{
   &>div:last-child{padding:28px 9px 7px 5px}
   &>div:nth-child(2){top:2px;right:10px}
   /* terminal tools and tabs */
-  & [data-slot=popover-trigger]{width:21px!important;height:21px!important;padding:4px!important;margin-left:2px;&+div{display:none}}
-  & :is([class~=border],[class*=border-b]):not(button){border-color:#0000!important;background:none!important}
+  & [data-slot=popover-trigger]{width:21px;height:21px;padding:4px;margin-left:2px;&+div{display:none}}
+  & :is([class~=border],[class*=border-b]):not(button){border-color:#0000;background:none}
   /* the terminal list: chat tabs, the selected one whole and white, the others faint */
   & [class*="group/tab"]{
     position:relative;isolation:isolate;color:var(--g)!important;background:none!important;
@@ -57,13 +57,13 @@ aside[data-thread-terminal-drawer]{
 
 /* ---- thread details card: quest-watch text, no box ---- */
 [data-thread-details-card]{
-  border:0!important;
-  background:linear-gradient(90deg,#0000,#0008 25%)!important;
+  border:0;
+  background:linear-gradient(90deg,#0000,#0008 25%);
   font-size:12px;
   & section{
-    border:0!important;padding:0 0 8px!important;
+    border:0;padding:0 0 8px;
     &::before{content:attr(aria-label);display:block;padding:8px 0 2px 10px;color:var(--g);font-size:13px}
-    & :is(button,[data-composer-context-control],[role=group]){height:22px!important;background:none!important;border:0!important}
+    & :is(button,[data-composer-context-control],[role=group]){height:22px;background:none;border:0!important}
     & [data-composer-context-control]{padding-left:20px}
   }
   & button{
@@ -74,7 +74,7 @@ aside[data-thread-terminal-drawer]{
   }
   /* values are the white objective lines */
   & [data-composer-label]{color:#fff}
-  & [data-slot=select-label]{padding-left:0;background:none!important}
+  & [data-slot=select-label]{padding-left:0;background:none}
   & [data-slot=tooltip-trigger][class~=truncate]{color:#fff}
   & [aria-hidden][class~=w-px]{display:none}
 }
@@ -86,7 +86,7 @@ aside[data-thread-terminal-drawer]{
   &:active{translate:1px 1px}
 }
 [data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]) button[data-right-panel-toggle][aria-pressed]{
-  width:32px!important;height:32px!important;background:var(--x)!important;image-rendering:pixelated;
+  width:32px;height:32px;background:var(--x)!important;image-rendering:pixelated;
   & svg{opacity:0}
   &:hover{background:var(--xh),var(--x)!important}
   &:active{translate:none;background:var(--xp)!important}
@@ -97,12 +97,12 @@ aside[data-thread-terminal-drawer]{
 /* tabs: the generic 1.12 top tab, native 32 high, standing on the band */
 [data-active-tab]{
   /* the label in the middle of the tab's body (the art's top 6 rows are clear) */
-  height:32px;padding:6px 14px 0 10px;align-items:center!important;border:0!important;color:var(--g)!important;font-size:12px;
-  background:%h3(vcontrols/tab-inactive)!important;
+  height:32px;padding:6px 14px 0 10px;align-items:center;border:0;color:var(--g);font-size:12px;
+  background:%h3(vcontrols/tab-inactive);
   /* hover lights the label; the game's tab highlight is additive art and turns into a blue block here */
   &:hover{color:#fff!important}
 }
-[data-active-tab=true]{color:#fff!important;background:%h3(vcontrols/tab-active)!important}
+[data-active-tab=true]{color:#fff;background:%h3(vcontrols/tab-active)}
 /* button[…]: base's borderless-button rule (button[class~=border-transparent]) would strip the art */
 [data-right-panel-tab-list] button[aria-label="Add panel surface"]{
   background:%mid(vcontrols/plus-up)!important;
@@ -115,9 +115,9 @@ aside[data-thread-terminal-drawer]{
 [data-open-favorite-editor]:disabled::after{filter:grayscale(1) brightness(.7)}
 /* breadcrumb and toolbar row, on the band */
 [data-surface-subheader]{
-  border:0!important;background:none!important;
+  border:0;background:none;
   & nav *{color:var(--g)}
   & li:last-child *{color:#fff}
   & button:disabled svg{color:gray}
-  & [data-slot=toggle-group],& [data-slot=separator]{background:none!important}
+  & [data-slot=toggle-group],& [data-slot=separator]{background:none}
 }

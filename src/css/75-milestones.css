@@ -11,16 +11,16 @@
 div:has(>.messages-timeline-row-frame [data-language^=fx-]){contain:none!important}
 .chat-markdown [data-language^=fx-]{
   --fxt:1;--in:min(var(--fxt)*16,1);
-  position:fixed!important;inset:0;z-index:60;margin:0!important;border:0!important;background:radial-gradient(#0006,#000c)!important;pointer-events:none;image-rendering:auto;
+  position:fixed;inset:0;z-index:60;margin:0;border:0!important;background:radial-gradient(#0006,#000c)!important;pointer-events:none;image-rendering:auto;
   display:grid;place-content:center;opacity:clamp(0,min(var(--fxt)*12,(1 - var(--fxt))*4),1);
-  & .chat-markdown-codeblock-header{position:absolute;inset:50%;padding:0!important;&>*{display:none}}
-  &::before,&::after,& pre.diffs::after,& .chat-markdown-codeblock-header::before,& .chat-markdown-codeblock-header::after{content:""!important;position:absolute;z-index:-1;left:0;top:0;translate:-50% -50%}
+  & .chat-markdown-codeblock-header{position:absolute;inset:50%;padding:0;&>*{display:none}}
+  &::before,&::after,& pre.diffs::after,& .chat-markdown-codeblock-header::before,& .chat-markdown-codeblock-header::after{content:"";position:absolute;z-index:-1;left:0;top:0;translate:-50% -50%}
   &::before{width:100%;height:100%;translate:none}
   &::after{left:50%;top:50%}
-  & pre.diffs{position:relative;overflow:visible!important;padding:16px 70px 20px!important;scale:min(1,.6 + var(--in))}
-  & pre.diffs,& pre.diffs::before{font:30px/1.3 var(--f)!important;text-align:center;color:#fff!important;-webkit-text-stroke:4px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000,0 0 12px #000}
-  & code,& code *{font:inherit!important;color:inherit!important}
-  & pre.diffs::before{content:var(--h);position:absolute;bottom:100%;left:-50%;right:-50%;font-size:88px!important;color:var(--hc,#ffd100)!important;-webkit-text-stroke-width:6px;scale:max(1,3 - var(--fxt)*30)}
+  & pre.diffs{position:relative;overflow:visible;padding:16px 70px 20px;scale:min(1,.6 + var(--in))}
+  & pre.diffs,& pre.diffs::before{font:30px/1.3 var(--f);text-align:center;color:#fff!important;-webkit-text-stroke:4px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000,0 0 12px #000}
+  & code,& code *{font:inherit;color:inherit!important}
+  & pre.diffs::before{content:var(--h);position:absolute;bottom:100%;left:-50%;right:-50%;font-size:88px;color:var(--hc,#ffd100)!important;-webkit-text-stroke-width:6px;scale:max(1,3 - var(--fxt)*30)}
 }
 @media (prefers-reduced-motion:no-preference){.chat-markdown [data-language^=fx-]{transition:--fxt 6s linear}}
 .messages-timeline-scroll:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-language^=fx-]{--fxt:0;transition:none;animation:fxs 1s 2s infinite}
@@ -46,7 +46,7 @@ div:has(>.messages-timeline-row-frame [data-language^=fx-]){contain:none!importa
   & .chat-markdown-codeblock-header::before{width:150px;height:198px;margin-top:-190px;background:%fit(fx/bossbanner-skullspikes)}
   & .chat-markdown-codeblock-header::after{width:132px;height:132px;margin-top:-178px;background:%fit(fx/bossbanner-skullcircle)}
   & .chat-markdown-codeblock-header{translate:0 calc(-60vh*(1 - var(--in)))}
-  & pre.diffs{margin-top:250px;padding:22px 90px 26px!important;color:#ffd100!important;background:%fit(fx/bossbanner-bgbanner-mid)!important}
+  & pre.diffs{margin-top:250px;padding:22px 90px 26px;color:#ffd100!important;background:%fit(fx/bossbanner-bgbanner-mid)!important}
 }
 
 /* Legendary Loot: an orange flash, the legendary star glow turning, the dragon toast rising with the milestone as
@@ -55,7 +55,7 @@ div:has(>.messages-timeline-row-frame [data-language^=fx-]){contain:none!importa
   --h:"Legendary!";--hc:#ff8000;
   &::before{background:radial-gradient(circle,#ff9a1f99,#0000 65%);opacity:calc(1 - var(--fxt)*2)}
   &::after{width:800px;height:808px;background:%fit(fx/legendarytoast-orangestarglow);rotate:calc(var(--fxt)*90deg);scale:var(--in)}
-  & pre.diffs{width:604px;height:238px;display:grid;align-content:center;padding:0 40px 0 190px!important;font-size:26px!important;color:#ff8000!important;background:%fit(fx/legendarytoast-background)!important;translate:0 calc(40px*(1 - var(--in)))}
+  & pre.diffs{width:604px;height:238px;display:grid;align-content:center;padding:0 40px 0 190px;font-size:26px;color:#ff8000!important;background:%fit(fx/legendarytoast-background)!important;translate:0 calc(40px*(1 - var(--in)))}
   & .chat-markdown-codeblock-header::after{width:80px;height:80px;margin-left:-155px;background:%fit(vicons/gem-legendary)}
   & pre.diffs::after{left:50%;top:0;width:248px;height:340px;background:%fit(fx/legendarytoast-particles1);translate:-50% calc(var(--fxt)*-260px - 60%)}
 }

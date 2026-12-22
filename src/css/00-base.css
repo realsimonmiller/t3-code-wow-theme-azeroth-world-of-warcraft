@@ -39,7 +39,6 @@
   --sel:%fit(vcontrols/listbox-highlight-alpha);
   --hov:%fit(vcontrols/questlog-title-highlight-alpha);
   --div:%x3(base/div bottom);
-  --brk:%img(vcontrols/horizontal-break) 50% 50%/256px 32px no-repeat;
   --thumb:%img(vcontrols/scroll-knob) 50% 50%/16px 16px no-repeat;
   --track:#0005;
 }
@@ -51,7 +50,7 @@ body{background-color:%wallcolor()!important;%wall();font-family:var(--f);color:
    behind the composer's surface only, so a banner above it (the stash chip) floats over the conversation as in T3 */
 [data-chat-composer-main-surface]{position:relative}
 [data-chat-composer-main-surface]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;image-rendering:auto;background-color:%wallcolor();%wall()}
-code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mono)!important}
+code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mono)}
 ::selection{background:#6d5c0f;color:#fff}
 /* the game has no rounded cards and no soft shadows; a part that wants either says so with !important */
 *{border-radius:0!important;box-shadow:none!important}
@@ -70,14 +69,14 @@ code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mo
 /* the panel button (UIPanelButtonTemplate): 22 px, 12 px caps, GameFontNormal; icon-sized and borderless buttons stay icons.
    The 4 px side borders hold the stretched middle of the art back from the clear margin and round corners of its end pieces */
 button:is([class~=bg-primary],[class~=border-input],[class~=bg-destructive]):not([data-slot=select-trigger],[class*=" size-"]),[data-slot=inline-button]{
-  height:22px!important;min-height:0!important;padding:0 9px!important;
-  background:var(--btn)!important;border:solid #0000!important;border-width:0 4px!important;color:var(--g)!important;font:12px var(--f)!important;
+  height:22px;min-height:0;padding:0 9px;
+  background:var(--btn)!important;border:solid #0000!important;border-width:0 4px!important;color:var(--g)!important;font:12px var(--f);
   &:is(:hover,:focus-visible){background:var(--btnh),var(--btn)!important;color:#fff!important}
   &:active{background:var(--btnp)!important;padding:2px 7px 0 11px!important}
-  &:disabled{background:var(--btnd)!important;color:gray!important;opacity:1!important;& svg{color:inherit}}
+  &:disabled{background:var(--btnd)!important;color:gray!important;opacity:1;& svg{color:inherit}}
 }
 button{
-  & svg{color:var(--g)}
+  & svg{color:var(--g)!important}
   &:hover svg,&[data-pressed] svg{color:#fff}
   &[class~=border-transparent]{background:none!important}
 }
@@ -87,20 +86,20 @@ button{
 svg.lucide{stroke-width:2.3px}
 
 /* edit box (InputBoxTemplate, 20 px, ChatFontNormal) and drop-down (GameFontHighlightSmall, button on the right cap) */
-[data-slot=input-control],[data-slot=input-group]{background:var(--edit)!important;border:solid #0000!important;border-width:0 8px!important;font:14px var(--fc)}
+[data-slot=input-control],[data-slot=input-group]{background:var(--edit);border:solid #0000;border-width:0 8px;font:14px var(--fc)}
 [data-slot=select-trigger]{
-  height:28px!important;background:var(--drop)!important;border:solid #0000!important;border-width:0 6px!important;padding:0 30px 0 8px!important;font:12px var(--f);color:#fff!important;
+  height:28px;background:var(--drop);border:solid #0000;border-width:0 6px;padding:0 30px 0 8px;font:12px var(--f);color:#fff;
   &:hover{filter:brightness(1.25)}
 }
 [data-slot=select-icon]{opacity:0}
-div[class~=border-input]:not([data-slot]){border:5px solid #0000!important;border-image:var(--tip)!important;background:none!important}
+div[class~=border-input]:not([data-slot]){border:5px solid #0000;border-image:var(--tip);background:none}
 
 /* check box (UICheckButtonTemplate, 32 px art, 23x21 drawn); switches become check boxes */
 [data-slot=switch],[data-slot=checkbox]{
-  position:relative;width:24px!important;height:22px!important;background:var(--chk)!important;border:0!important;
+  position:relative;width:24px;height:22px;background:var(--chk);border:0;
   &:hover{background:var(--chkh),var(--chk)!important}
 }
-[data-slot=switch-thumb]{position:absolute!important;inset:0;width:auto!important;height:auto!important;transform:none!important;translate:none!important;background:var(--chkd)!important;opacity:0}
+[data-slot=switch-thumb]{position:absolute;inset:0;width:auto;height:auto;transform:none;translate:none;background:var(--chkd);opacity:0}
 [data-checked]>[data-slot=switch-thumb]{opacity:1}
 
 /* scrollbars (UIPanelScrollBarTemplate): 16 px, the knob between the up and down buttons; 1.12 draws no track.

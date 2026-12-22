@@ -1,7 +1,8 @@
 // Theme versions with another wallpaper: theme/wow-azeroth-<name>.json and .webp, one per entry in src/versions.json.
 //   node tools/make-versions.mjs                 every version
 //   node tools/make-versions.mjs westfall cthun  some of them
-// Each is a normal build of src/ with only the wallpaper (file and treatment) and the theme's name changed.
+// Each is a normal build of src/ with only the wallpaper (file and treatment) and the theme's name changed. A version with
+// "zone" also gets the minimap and the living world of src/zones/<zone>.css (docs/build.md, "A living world").
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -24,7 +25,7 @@ for (const name of names) {
   const src = path.join(tmp, "src"), out = path.join(tmp, "out");
   fs.cpSync(P("src"), src, { recursive: true });
   const wall = { ...art.wallpaper, ...cfg.wallpaper, ...v.wallpaper, file: v.file };
-  fs.writeFileSync(path.join(src, "art.json"), JSON.stringify({ ...art, wallpaper: wall }, null, 1));
+  fs.writeFileSync(path.join(src, "art.json"), JSON.stringify({ ...art, wallpaper: wall, zone: v.zone ?? null }, null, 1));
   const meta = read(path.join(src, "theme.json"));
   fs.writeFileSync(path.join(src, "theme.json"), JSON.stringify({ ...meta, id: v.id, name: v.name }, null, 1));
   execFileSync("node", [P("tools/build.mjs"), "--src", src, "--out", out, "--id", id, "--quiet"], { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] });

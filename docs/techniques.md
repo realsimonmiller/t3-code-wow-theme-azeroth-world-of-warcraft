@@ -239,6 +239,23 @@ overlay's `z-index` (20) and comes earlier, so it is raised to 21. The track is 
 clipped to its first half, with `container-type:inline-size`, so the fill's `::after` can draw the
 part past half (`width:calc(100% - 50cqw)`, negative is nothing) in the rested blue.
 
+## A piece that hides when it does not fit (80-agent)
+
+The agent's frame is the model button's `::before` and `::after`, `position:fixed` between two anchors:
+its left on the player frame (`--pf`), its right on the composer footer (`right:anchor(--xp left)`). With
+`position-visibility:no-overflow` the browser hides a box that is wider than the space between them, so
+the frame goes away in a narrow window, with the right panel open or with a wide quest log, with no
+width to guess. Both boxes must be as wide as the whole piece for them to go together: the name has a
+`margin-right` for the rest. A `filter` on the button would become the containing block of its fixed
+pseudo-elements, so the hover brightness sits on the button's children.
+
+## Only after a long turn (70-fx, 80-agent)
+
+"Quest Complete" fades out from `opacity:1`, which the text gets while the working row is there.
+`transition:opacity 0s 20s` on that state makes the 1 arrive 20 s late, so a shorter turn ends with the
+text still at 0 and nothing to show. Measured with real turns: 7.4, 14.2 and 18.8 s show the star only, 21.2 and
+27.0 s show the text.
+
 ## A one-shot effect an agent asks for (75-milestones)
 
 A fenced code block in an assistant message is the trigger and the canvas at once. T3 renders it as
@@ -259,9 +276,12 @@ about 0.6 s before the working row goes.
 
 ## Gotchas
 
-- The theme is an adopted stylesheet, after the app's own CSS. Every proof that restyled an app
-  element (`body`, the cleared layers, the composer surface) used `!important` on each
-  declaration; whether each one is needed was not tested.
+- The theme is an adopted stylesheet, after the app's own CSS, and T3's utility classes are in a
+  cascade layer, so most rules win without `!important`. Tested on 0.1.16 and a 0.1.18 nightly: 325
+  of the theme's 549 marks could go with no computed style changed, at rest, hovered, pressed,
+  focused and with 17 state attributes forced (disabled, pressed, selected and so on). The ones
+  that must stay mostly beat the theme's own rules, not T3's. A test of the resting state alone
+  is not enough: it also removed 43 marks that only hover, focus and disabled need.
 - `position:fixed` pseudo-elements on `html`, `body`, `#root`, `[data-slot="sidebar-wrapper"]`,
   `[data-slot="sidebar-inset"]`, `[data-chat-column]`, `[data-chat-canvas]` and
   `[data-chat-header]` all drew at viewport coordinates and were not clipped.

@@ -451,7 +451,7 @@ function minify(css, file) {
 // Macros
 // ---------------------------------------------------------------------------------------
 const MACRO = /(?<![0-9.\w])%([a-z0-9]+)\(([^()]*)\)/g;
-const SPRITE_MACROS = new Set(["spr", "at", "mid", "fit", "top", "bot", "lft", "rgt", "v3", "h3", "x3", "y3", "img", "9", "9w", "tile", "w", "h", "n"]);
+const SPRITE_MACROS = new Set(["spr", "at", "mid", "fit", "rail", "top", "bot", "lft", "rgt", "v3", "h3", "x3", "y3", "img", "9", "9w", "tile", "w", "h", "n"]);
 const OTHER_MACROS = new Set(["wall", "wallcolor", "data"]);
 const EDGE_OF = { top: "T", bot: "B", lft: "L", rgt: "R" }; // the box edge a cap sits on
 
@@ -502,6 +502,7 @@ async function collect(name, args, where) {
     if (!ends) die(`${where}: wrong kind: %${name}(${a.key}) needs ${name === "x3" ? "a left and a right" : "a top and a bottom"} slice; ${a.key} is "${s.kind}" with slice ${s.slice.top},${s.slice.right},${s.slice.bottom},${s.slice.left}.`);
     for (const pt of [p1, name === "x3" ? "c" : "m", p2]) (partRect(s, pt, where), wantUri(`${a.key}#${pt}`));
   }
+  else if (name === "rail") want(a.part, "C");
   else if (EDGE_OF[name]) want(a.part, EDGE_OF[name]);
   else if (name === "v3") {
     if (a.part) die(`${where}: %v3() takes a whole sprite, not a part.`);
@@ -591,7 +592,9 @@ async function wallpaper() {
 // ---------------------------------------------------------------------------------------
 // T7 puts caps on the atlas's rim: a cap for the box's top edge sits on the atlas's bottom
 // edge (nothing below it can show), a bottom cap on the top edge, a left cap on the right
-// edge and a right cap on the left edge.
+// edge and a right cap on the left edge. One tall strip (%rail) may take the bottom left corner: nothing is left of it
+// or below it, so copies of it further down a box's right edge show past its end. A lower copy brings the atlas above the
+// strip along, in the strip's own width, so the strip must be solid: the copy on top of it hides that.
 function pack(items, wall) {
   const G = atlasOpt.gutter;
   const MAX = atlasOpt.maxSize;
@@ -600,18 +603,21 @@ function pack(items, wall) {
   const botRow = by("T"); // top caps -> atlas bottom edge
   const leftCol = by("R"); // right caps -> atlas left edge
   const rightCol = by("L"); // left caps -> atlas right edge
+  const corner = by("C");
+  if (corner.length > 1) die(`atlas: %rail() has one place, the bottom left corner; ${corner.map((i) => i.id).join(" and ")} both want it.`);
   const free = items.filter((i) => i.role === "free").sort((a, b) => b.h - a.h || b.w - a.w || a.id.localeCompare(b.id));
   const max = (list, f) => list.reduce((m, i) => Math.max(m, f(i)), 0);
   const sum = (list, f) => list.reduce((m, i) => m + f(i) + G, -G);
   const topH = max(topRow, (i) => i.h);
   const botH = max(botRow, (i) => i.h);
-  const leftW = max(leftCol, (i) => i.w);
+  const leftW = max([...leftCol, ...corner], (i) => i.w);
+  const botX = corner.length ? corner[0].w + G : 0; // the bottom row starts right of the corner
   const rightW = max(rightCol, (i) => i.w);
   const x0 = leftW ? leftW + G : 0;
   const rpad = rightW ? rightW + G : 0;
   const wallW = wall ? wall.w : 0;
   const want = art.atlas?.width ?? 0;
-  let W = Math.max(want, x0 + wallW + rpad, sum(topRow, (i) => i.w), sum(botRow, (i) => i.w), x0 + max(free, (i) => i.w) + rpad, 64);
+  let W = Math.max(want, x0 + wallW + rpad, sum(topRow, (i) => i.w), botX + sum(botRow, (i) => i.w), x0 + max(free, (i) => i.w) + rpad, 64);
   W = Math.ceil(W / 4) * 4;
   if (W > MAX) die(`atlas: needs ${W} px of width, the limit is ${MAX}. Shrink the wallpaper or the edge caps in src/art.json.`);
   const y0 = topH ? topH + G : 0;
@@ -641,12 +647,13 @@ function pack(items, wall) {
   }
   y += rowH ? rowH + G : 0;
   const colH = Math.max(sum(leftCol, (i) => i.h), sum(rightCol, (i) => i.h), 0);
-  let H = Math.max(y, y0 + (colH > 0 ? colH + G : 0)) + botH;
+  let H = Math.max(Math.max(y, y0 + (colH > 0 ? colH + G : 0)) + botH, y0 + sum([...leftCol, ...corner], (i) => i.h));
   H = Math.ceil(H / 4) * 4;
   if (H > MAX) die(`atlas: needs ${H} px of height, the limit is ${MAX}. Use fewer or smaller atlas sprites, or a smaller wallpaper.`);
   let cx = 0;
   for (const it of topRow) (it.x = cx), (it.y = 0), (cx += it.w + G);
-  cx = 0;
+  for (const it of corner) (it.x = 0), (it.y = H - it.h);
+  cx = botX;
   for (const it of botRow) (it.x = cx), (it.y = H - it.h), (cx += it.w + G);
   let cy = y0;
   for (const it of leftCol) (it.x = 0), (it.y = cy), (cy += it.h + G);
@@ -772,11 +779,16 @@ async function main() {
   const wanted = only ? only.split(",").map((x) => x.trim()).filter(Boolean) : null;
   const files = fs.readdirSync(cssDir).filter((f) => /^\d\d-.*\.css$/.test(f)).filter((f) => !wanted || wanted.some((w) => f.startsWith(w))).sort();
   if (!files.length) die("src/css has no NN-name.css files.");
+  // a living world: art.json's "zone" adds src/zones/common.css and the zone's own file, with ZONE as its name
+  const zone = wanted ? null : art.zone;
+  if (zone) files.push("zones/common.css", `zones/${zone}.css`);
 
   // pass 1: find the macros (never inside strings, url() or comments)
   const sources = [];
   for (const f of files) {
-    const raw = fs.readFileSync(path.join(cssDir, f), "utf8");
+    const own = f.startsWith("zones/");
+    if (own && !fs.existsSync(P(SRC, f))) die(`src/art.json: zone "${zone}" needs src/${f}.`);
+    const raw = own ? fs.readFileSync(P(SRC, f), "utf8").replaceAll("ZONE", zone) : fs.readFileSync(path.join(cssDir, f), "utf8");
     const toks = tokenize(raw, f).filter((t) => t.t !== "comment");
     let line = 1;
     for (const tk of toks) {
@@ -979,6 +991,14 @@ async function main() {
           return `${u("l")} 0 ${ax}/${px(l.w * k)} ${px(l.h * k)} no-repeat border-box,${u("r")} 100% ${ax}/${px(rr.w * k)} ${px(rr.h * k)} no-repeat border-box,${u("c")} 0 ${ax}/${px(c.w * k)} ${px(c.h * k)} repeat-x padding-box`;
         return `${u("t")} ${ax} 0/${px(l.w * k)} ${px(l.h * k)} no-repeat border-box,${u("b")} ${ax} 100%/${px(rr.w * k)} ${px(rr.h * k)} no-repeat border-box,${u("m")} ${ax} 0/${px(c.w * k)} ${px(c.h * k)} repeat-y padding-box`;
       }
+      case "rail": {
+        // a strip down the box's right edge at its own size, k copies of it; each copy starts where the last ends,
+        // less the strip's top socket ("socket" rows that must not repeat: art.json's "slice":{"top":n})
+        const p = place(a, "C", where);
+        const n = a.k ?? 1;
+        for (let i = 3; i < p.data.length; i += 4) if (p.data[i] !== 255) die(`${where}: a %rail() strip must be solid; ${a.key} has see-through pixels.`);
+        return Array.from({ length: n }, (_, i) => `${R} calc(100% + ${px(W - p.w)}) ${px(i * (p.h - s.slice.top) - p.y)}/${px(W)} auto`).join(",");
+      }
       case "top":
       case "bot":
       case "lft":
@@ -1127,7 +1147,7 @@ async function main() {
   const map = {
     atlas: { width: W, height: H, bytes: atlasBuf.length, gutter: atlasOpt.gutter },
     wallpaper: wall ? { x: wall.x, y: wall.y, w: wall.w, h: wall.h, color: wall.color } : null,
-    sprites: Object.fromEntries(items.sort((a, b) => a.id.localeCompare(b.id)).map((i) => [i.id, { x: i.x, y: i.y, w: i.w, h: i.h, edge: i.role === "free" ? null : { T: "bottom", B: "top", L: "right", R: "left" }[i.role], density: Number(num(i.density)) }])),
+    sprites: Object.fromEntries(items.sort((a, b) => a.id.localeCompare(b.id)).map((i) => [i.id, { x: i.x, y: i.y, w: i.w, h: i.h, edge: i.role === "free" ? null : { T: "bottom", B: "top", L: "right", R: "left", C: "corner" }[i.role], density: Number(num(i.density)) }])),
     dataUris: Object.fromEntries([...uris].map(([k, u]) => [k, { var: u.name, bytes: u.bytes, chars: u.url.length }])),
   };
   fs.writeFileSync(P(OUT, "atlas-map.json"), `${JSON.stringify(map, null, 1)}\n`);
@@ -1137,7 +1157,7 @@ async function main() {
   const dbgKey = `debug-${sha(canvasHash, map.sprites)}.jpg`;
   const dbg = await cached(dbgKey, async () => {
     const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    const colour = { free: "#35e0ff", T: "#ffd100", B: "#ff8a3d", L: "#7dff6a", R: "#ff6ad5" };
+    const colour = { free: "#35e0ff", T: "#ffd100", B: "#ff8a3d", L: "#7dff6a", R: "#ff6ad5", C: "#c79bff" };
     let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">`;
     if (wall) svg += `<rect x="${wall.x + 2}" y="${wall.y + 2}" width="${wall.w - 4}" height="${wall.h - 4}" fill="none" stroke="#ffffff" stroke-width="4"/><text x="${wall.x + 20}" y="${wall.y + 50}" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#fff" stroke="#000" stroke-width="1">wallpaper ${wall.w}x${wall.h} at ${wall.x},${wall.y}</text>`;
     for (const it of items) {

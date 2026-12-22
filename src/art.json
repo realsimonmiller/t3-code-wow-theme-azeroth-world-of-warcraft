@@ -1,4 +1,5 @@
 {
+  "zone": "hallowfall",
   "wallpaper": {
     "file": [
       "assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg",
@@ -16,7 +17,6 @@
     "gutter": 16
   },
   "sprites": {
-    "vcontrols/horizontal-break": {"uri": {"format": "png", "colours": 128}},
     "base/drop": {
       "from": "vcontrols/dropdown",
       "crop": [

@@ -4,11 +4,11 @@
 [data-chat-composer-stack]:has(h1)>div:first-child{
   translate:0 calc(0px - min(38vh,380px));pointer-events:none;
   & :is(button,input){pointer-events:auto}
-  & :is(h1,[data-inline]){font:400 40px/1.2 var(--f)!important;color:var(--g)!important;text-shadow:0 0 6px #000,2px 2px 1px #000!important;animation:zt 1.6s ease-out both;
-    & *{font:inherit!important}
+  & :is(h1,[data-inline]){font:400 40px/1.2 var(--f);color:var(--g);text-shadow:0 0 6px #000,2px 2px 1px #000;animation:zt 1.6s ease-out both;
+    & *{font:inherit}
   }
-  & p{margin-top:8px;font:20px var(--f)!important;animation:zt 1.6s .5s ease-out both;
-    & :is(button,span){font:inherit!important;color:#fff!important;text-shadow:0 0 5px #000,1px 1px 1px #000!important}
+  & p{margin-top:8px;font:20px var(--f);animation:zt 1.6s .5s ease-out both;
+    & :is(button,span){font:inherit;color:#fff;text-shadow:0 0 5px #000,1px 1px 1px #000}
   }
 }
 @keyframes zt{from{opacity:0}}

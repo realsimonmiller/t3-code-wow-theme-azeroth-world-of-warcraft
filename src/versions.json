@@ -122,7 +122,8 @@
     "width": 1920,
     "height": 1080,
     "multiply": 0.85
-   }
+   },
+   "zone": "duskwood"
   },
   "hillsbrad-foothills": {
    "id": "azeroth-hillsbrad-foothills",
@@ -144,7 +145,8 @@
     "multiply": 0.85,
     "saturate": 0.8,
     "vignette": 0.4
-   }
+   },
+   "zone": "ironforge"
   },
   "orgrimmar": {
    "id": "azeroth-orgrimmar",
@@ -192,7 +194,8 @@
    "wallpaper": {
     "multiply": 0.52,
     "saturate": 0.75
-   }
+   },
+   "zone": "orgrimmar-sunset"
   },
   "stranglethorn-vale": {
    "id": "azeroth-stranglethorn-vale",

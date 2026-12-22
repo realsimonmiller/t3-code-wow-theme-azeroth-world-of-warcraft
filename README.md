@@ -4,14 +4,14 @@ T3 Code as the original World of Warcraft game screen, built from the game's own
 art instead of CSS imitations of it. Every frame, button, bar, icon and quest mark is the real
 texture, drawn at its original size and pixel-exact on high-density screens.
 
-![A conversation in the Azeroth theme: Quest Complete as a turn ends, the cast bar, the player frame and a reply with dividers](screenshots/thread.jpg)
+![A conversation in the Azeroth theme: Quest Complete as a turn ends, the minimap, the player frame with the agent's frame under it, and a reply with a divider](screenshots/thread.jpg)
 
 | | |
 | --- | --- |
 | ![A new thread](screenshots/new.jpg) | ![A long reply with a divider and a picture](screenshots/rich.jpg) |
 | ![Right panel and terminal](screenshots/panels.jpg) | ![An approval request while the agent works](screenshots/approval.jpg) |
 | ![A question from the agent](screenshots/input.jpg) | ![Settings](screenshots/settings.jpg) |
-| ![The cast bar while the agent works](screenshots/working.jpg) | ![The moment a turn finishes](screenshots/quest-complete.jpg) |
+| ![The cast bar while the agent works](screenshots/working.jpg) | ![A milestone the agent celebrates](screenshots/level-up.jpg) |
 
 Close up, at the size a 2x screen shows it:
 
@@ -26,6 +26,11 @@ machine's load, the experience bar the thread's context window, and the latency 
 bar the connection (see [Live bars](#live-bars-context-machine-load-connection)):
 
 ![The player frame, the experience bar as the context window and the latency meter](screenshots/hud.jpg)
+
+Four versions are living zones, with moving light, weather and their own minimap (see
+[Living zones](#living-zones)):
+
+![Hallowfall, Duskwood, Ironforge and Orgrimmar Sunset, each with its own light and minimap](screenshots/living-zones.jpg)
 
 ## Theming other apps
 
@@ -47,6 +52,8 @@ a demo page, the rules that make it read as the game, and a catalogue of all 748
 | Composer | The chat edit box over the stone action bar, on the bottom edge of the window as in the game, with the gryphons and the experience bar; the model picker and access mode are the game's drop-downs |
 | Context window | The experience bar: purple up to half the window, the rested blue past half |
 | Machine load | The player frame at the quest log's corner: free CPU as health, free memory as mana, each with its percentage |
+| Agent | The target frame under your own: a night elf for Claude, a gnome for the rest, the model as its name and the reasoning effort as its level (see [The agent's frame](#the-agents-frame)) |
+| Thread details panel | In the four living zones the minimap hangs over it, with quest marks for threads that wait for you (see [Living zones](#living-zones)) |
 | Subagents | Raid frames in the thread details panel's Lineage list: a tile per subagent in its model's class colour (Claude a druid, Codex a mage), the run time as health text, a gold rim and swing bar while it works ("Raid · in combat"), Dead when it failed, Offline when stopped, the raid's red cross to stop one |
 | Connection | The latency meter on the action bar: green, yellow while reconnecting, red when the connection failed |
 | Questions from the agent | The game's pop-up, with the game's check boxes and radio buttons for the answers |
@@ -59,8 +66,8 @@ a demo page, the rules that make it read as the game, and a catalogue of all 748
 
 | State | In the sidebar | On the screen |
 | --- | --- | --- |
-| Working | Grey `?` | A cast bar fills above the composer, naming a spell from the game with every cast |
-| Finished while you watch | Gold `?`, the title in the quest log's green | "Quest Complete" appears as the game's zone text, with a star flash |
+| Working | Grey `?` | A cast bar fills above the composer, naming a spell from the game with every cast; the agent's frame glows red, in combat |
+| Finished while you watch | Gold `?`, the title in the quest log's green | A star flash; after 20 seconds of work or more, "Quest Complete" as the game's zone text too |
 | Pinned | The pin in the purple of an epic item | |
 | Needs approval or an answer | Gold `!` | The request, in the game's dialog frame, gets a pulsing gold rim |
 | Failed | Skull | The game's low-health red glow pulses at the window edges |
@@ -91,9 +98,44 @@ Each version is its own pair of files in `theme/`: `wow-azeroth.json` (Hallowfal
 on), each with the `.webp` of the same name. `docs/wallpaper.md` lists every picture, its source
 and its treatment.
 
+## Living zones
+
+In four versions the world moves behind the interface, and the zone has its minimap:
+
+| Version | What moves |
+| --- | --- |
+| **Hallowfall** | Beledar's light turns and breathes, the airship's lamps glow, gold motes rise |
+| **Duskwood** | Fog drifts over the road, the lanterns flicker, fireflies |
+| **Ironforge** | The two forge fires flicker, embers rise |
+| **Orgrimmar Sunset** | The sun breathes, the braziers flicker, sparks rise |
+
+<img src="screenshots/minimap.png" alt="The minimap with a quest mark for a thread that waits for you" width="230">
+
+The minimap hangs over T3's thread details panel, so it shows while that panel is open
+(**Ctrl+Shift+B**, or **Cmd+Shift+B** on a Mac). A gold `!` with the game's ping means a thread
+waits for your answer or approval, a gold `?` that one is done. T3's three panel buttons move onto
+it: the small red button on the name plate closes the thread details, and the two round ones on the
+ring open the terminal and the right panel.
+
+With the reduced-motion setting on, the lights stand still and nothing drifts or rises.
+
+## The agent's frame
+
+![The agent's frame: idle, working, and at Max effort](screenshots/agent-frame.png)
+
+Under the player frame stands the agent you talk to, as the game's target frame. The portrait is a
+night elf for Claude and a gnome for every other provider. The name is the model, the level its
+reasoning effort: 20 for Low, 40 for Medium, 60 above that. At Max and Ultracode it is a boss: a red
+`??` in the gold dragon. It glows red while the agent works. Its two bars are always full; they show
+no numbers.
+
+It needs the player frame (see [Turn them on](#turn-them-on)) and room between the quest log and the
+conversation. Where it would cover the text, in a smaller window or with the right panel open, it
+hides.
+
 ## Install
 
-Needs T3 Code 0.1.11 or later (the theme is about 96,100 characters of CSS; older versions stop
+Needs T3 Code 0.1.11 or later (the theme is up to 99,600 characters of CSS; older versions stop
 at 50,000). The player frame needs a 0.1.14 nightly (see below).
 
 Copy a version's two files from `theme/` into T3's themes folder and pick it in Settings,
@@ -124,9 +166,10 @@ in it:
 
 1. Open the thread details panel: press **Ctrl+Shift+B** (**Cmd+Shift+B** on a Mac), or click the
    first of the three buttons at the top right of a thread (**Toggle thread details panel**).
-2. Right-click anywhere in the panel. A menu **Show in thread details** opens.
+2. Right-click an empty spot in the panel, such as the heading **Workspace** (not the minimap). A menu
+   **Show in thread details** opens.
 3. Tick every value in the menu, at least **Context window**, **Machine load** and **Environment and
-   worktree** (the player frame's name).
+   worktree** (the player frame's name; newer nightlies call it **Environment**).
 
 <img src="screenshots/xp-guide-menu.png" alt="The Show in thread details menu with every value ticked" width="240">
 
@@ -190,7 +233,7 @@ so both show yellow.
 
 ## Milestone effects an agent can play
 
-Besides Quest Complete at the end of every turn, the theme has three big effects an agent plays on
+Besides Quest Complete at the end of a longer turn, the theme has three big effects an agent plays on
 purpose, for a milestone. The agent ends its last reply with a fenced code block whose language names
 the effect and whose one line names the milestone:
 
@@ -268,4 +311,7 @@ Entertainment. This project is not affiliated with or endorsed by Blizzard.
   ([Warcraft Tavern](https://www.warcrafttavern.com/community/art-resources/ultrawide-wallpapers-each-zone-and-city/),
   [barrens.chat](https://barrens.chat/viewtopic.php?t=1146)), the Lordaeron throne room from
   warcraft.wiki.gg, and an Undercity throne room from Wallhaven whose origin is unknown.
+- The minimaps are cut from the 1.12 zone maps of Duskwood, Ironforge and Orgrimmar. Hallowfall is not
+  in 1.12, so its map is a piece of the painting. The agent's portraits are the 1.12 character
+  screen's race pictures. `tools/make-hud-art.sh` puts each together with its frame.
 - T3 Code's own small icons are kept and coloured gold.

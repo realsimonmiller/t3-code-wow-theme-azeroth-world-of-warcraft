@@ -4,7 +4,7 @@
 [data-timeline-row-kind^=work]{
   & :where(span:has(>svg.lucide:not([class*=chevron]))){
     position:relative;--ic:%fit(vicons/gears);
-    &>svg{opacity:0!important}
+    &>svg{opacity:0}
     &::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:var(--ic);image-rendering:auto;outline:1px solid #000}
   }
   /* an icon that shares its span with words ("Compacting for 4s") takes the left end, in its own spot grown to the icon */

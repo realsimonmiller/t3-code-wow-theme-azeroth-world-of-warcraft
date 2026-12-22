@@ -49,8 +49,11 @@ sprite may be defined in one file only.
   with `!important`; any selector of yours outranks `*`.
 - `body` carries the game's text shadow (`--sh`) and it inherits everywhere. On a light surface
   (parchment) set `text-shadow:none`.
-- The app's own rules lose to yours only with `!important` when they set the same property.
-  Check with a screenshot, not by reading.
+- Leave `!important` out until you need it. The theme's sheet comes after T3's, and most of T3's
+  rules are in a cascade layer, so a plain rule wins. You do need it against the theme's own
+  stronger rules (base's hover, disabled and pressed faces), inline styles and T3's few
+  `!important` rules. Check the resting state, hover, pressed, focus and disabled with a
+  screenshot, not by reading. 325 needless marks were taken out that way (`docs/techniques.md`).
 - Write attribute selectors without quotes where the value is a plain word
   (`[data-slot=sidebar-inner]`), use `#0000` for transparent, and nest (`&:hover{…}`): T3 keeps
   nested rules and each saves characters.
@@ -58,7 +61,7 @@ sprite may be defined in one file only.
 
 ### Drawing 1.12 art: native size, whole pixels
 
-The `v*` groups (`vframes`, `vcontrols`, `vhud`, `vquest`, `vfx`, `vicons`) are 1x pixel art. The `made` group holds what is not game art: `made/questlog-stone`, the Quest Log's list background, painted by an image model from the game's list pane and prepared by `tools/make-questlog-stone.mjs` (it is drawn with `%lft`, as tall as the pane, with `image-rendering:auto`).
+The `v*` groups (`vframes`, `vcontrols`, `vhud`, `vquest`, `vfx`, `vicons`) are 1x pixel art. `vzone` holds pieces baked from several of them (minimaps at 2x, the agent's frames, the quest log's rail) by `tools/make-hud-art.sh`. The `made` group holds what is not game art: `made/questlog-stone`, the Quest Log's list background, painted by an image model from the game's list pane and prepared by `tools/make-questlog-stone.mjs` (it is drawn with `%lft`, as tall as the pane, with `image-rendering:auto`).
 
 - **Draw it at k = 1** (one texture pixel to one CSS pixel), which is the macros' default for
   these groups. Never a fraction, never `h=`/`w=` that is not the native size.
@@ -157,7 +160,6 @@ width; your `border` width only says where the content starts.
 | `--sel` | `vcontrols/listbox-highlight-alpha`: gold, 128×16, stretched over the box | a selected row; add `image-rendering:auto` to the row when it is much longer than 128 px |
 | `--hov` | `vcontrols/questlog-title-highlight-alpha`: white, 128×16, stretched | a hovered row (the quest log tints it by difficulty: lay a colour over it if you want that) |
 | `--div` | `vcontrols/dialog-divider` art (193×16, caps 8 and 12, middle repeats) on the box's bottom edge | `background:var(--div)` on any box; the 16 px strip sits on its bottom edge |
-| `--brk` | `vcontrols/horizontal-break`: 256×32, centred, the parchment ornament | `height:32px;background:var(--brk)` |
 | `--thumb` `--track` | `vcontrols/scroll-knob` (16×16) centred in the thumb; a dark wash (1.12 draws no track) | applied by the base to every scrollbar |
 
 **Applied by `00-base`** (restyle through your own file, do not copy): the fonts; the wallpaper
@@ -189,6 +191,7 @@ every `v*` piece); `h=28` or `w=120` sets the drawn size instead (not for 1.12 a
 | `%top(…[#part] [k])`, `%bot`, `%lft`, `%rgt` | one layer: the sprite along that edge, full length, `k` thick | T7 |
 | `%v3(g/n [k\|w=N])` | three layers: top cap, bottom cap, stretched middle | T7 |
 | `%h3(g/n [k\|h=N])` | three layers: left cap, right cap, stretched middle | T7 |
+| `%rail(g/n n)` | `n` layers: a solid strip down the box's right edge at its own size, copied `n` times, each copy starting where the last ends less the strip's `top` slice (a socket that must not repeat). One sprite per atlas can have it | T7 |
 | `%x3(g/n [k] [top\|bottom])` | three layers from data URIs: left cap, right cap, middle **repeated**, all at native height, centred (or on the top or bottom edge) | T4, T5 |
 | `%y3(g/n [k] [left\|right])` | the same vertically: top cap, bottom cap, middle repeated | T4, T5 |
 | `%img(g/n)` | `var(--uN)`, the sprite as a data URI defined once on `:root` | T4, T5 |
@@ -264,14 +267,40 @@ lossy encodings smear pixel art, so the build stays lossless and warns if `uri` 
 The wallpaper sits in the middle. Sprites used by `%top`, `%bot`, `%lft`, `%rgt`, `%v3` and
 `%h3` sit on the atlas's rim (a top cap on the bottom edge, a bottom cap on the top edge, a left
 cap on the right edge, a right cap on the left edge: see T7 in `docs/techniques.md`). Everything
-else is packed in rows under the wallpaper. Every sprite has a 16 px transparent gutter; the
+else is packed in rows under the wallpaper. The bottom left corner is `%rail`'s: nothing lies left of
+it or below it, so a copy further down a box shows nothing past the strip's end. Above the strip a
+lower copy brings a piece of the atlas along, hidden by the copy on top of it, so the strip must be
+solid (the build checks). Every sprite has a 16 px transparent gutter; the
 packer checks for overlaps and fails if a side would pass 4096 px or the file 16 MB.
+
+## A living world
+
+A version with a `zone` gets the minimap and moving light: `"zone": "hallowfall"` in `src/art.json`
+for the main theme, `"zone"` on an entry in `src/versions.json` for another. The build then adds two
+files after `src/css/`:
+
+| File | Holds |
+| --- | --- |
+| `src/zones/common.css` | the minimap over the thread details panel, T3's panel buttons on its ring, the three layers behind the interface and their shared movements. `ZONE` in it becomes the zone's name |
+| `src/zones/<zone>.css` | the zone's name on the plate (`--zn`) and its lights |
+
+To add a zone: make `map-<zone>.png` in `tools/make-hud-art.sh`, write `src/zones/<zone>.css`, add
+`zones/<zone>` to `src/budget.json` and the `zone` to the version.
+
+- The layers are `body::before`, `body::after` and `[data-slot=sidebar-wrapper]::before` at
+  `z-index:-1`; `body{isolation:isolate}` keeps them above the wallpaper.
+- Place a light on its spot in the painting with `--w`, the painting's drawn width:
+  `calc(50vw + X*var(--w)) calc(50vh + Y*var(--w))`, where X and Y are the distance from the
+  painting's centre in painting widths. It then stays there in every window size.
+- Animate only transforms and opacity, inside `prefers-reduced-motion:no-preference`.
+- A zone costs about 4,900 characters, and the total is close to the limit: about 400 are left.
 
 ## What fails the build
 
 Unknown sprite (with the nearest names), a macro used on the wrong kind of sprite, an unknown
 macro, a backslash outside a quoted string, a `url()` that is not `data:` or `#id`, `@import`,
-`image-set(`, more than 100,000 characters, an atlas over 16 MB or wider than 4096 px. Budget
+`image-set(`, more than 100,000 characters, an atlas over 16 MB or wider than 4096 px, a `%rail` strip with
+see-through pixels, a `zone` without its file. Budget
 overruns, an atlas over 4 MB, `round` on 1.12 art and a lossy data URI of 1.12 art are warnings.
 
 ## The embedded font

@@ -1,0 +1,37 @@
+/* zones/common: what a version with a living world adds (src/versions.json "zone"; art.json's for the main theme). ZONE is the
+   zone's name, its own file comes after this one: the plate's text (--zn) and the lights.
+
+   The minimap over the thread details: ring, zone and arrow in one picture, with quest marks for the threads that wait for
+   you or are done */
+aside[data-thread-details-panel=inline]{
+  &::before,&::after{content:"";position:absolute;right:0;pointer-events:none}
+  /* the map: ring, zone and arrow in one picture; quest marks for the threads that wait for you or are done */
+  &::before{top:4px;width:192px;height:192px;background:var(--m1,none),var(--m2,none),%fit(vzone/map-ZONE)}
+  &::after{content:var(--zn);top:-14px;width:192px;height:32px;padding:2px 32px 0 22px;box-sizing:border-box;font:12px/24px var(--f);text-align:center;color:var(--g);text-shadow:var(--sh);background:linear-gradient(#000a,#000a) 22px 4px/166px 19px no-repeat,%fit(vhud/minimap-border-top)}
+  &>[data-thread-details-card]{margin-top:172px}
+}
+:root:has([data-sidebar-row]:is([aria-label*=", Approval,"],[aria-label*=", Input,"],[aria-label*=", Request,"],[aria-label*=", Waiting,"])){--m1:%img(vquest/quest-available) 138px 40px/16px no-repeat;--pg:png}
+:root:has([data-sidebar-row]:is([aria-label*=", Done,"],[aria-label*=", Completed,"])){--m2:%img(vquest/quest-active) 62px 92px/16px no-repeat}
+/* T3's panel buttons on the ring: thread details is the plate's minimise button, the other two the game's round buttons */
+:root:has(aside[data-thread-details-panel=inline]) [data-panel-layout-controls]{
+  & button{border-radius:50%!important}
+  &>span:nth-child(1){translate:86px 37px;& button{background:%mid(vzone/mini)!important;& svg{opacity:0}&:hover{filter:brightness(1.4)}}}
+  &>span:nth-child(n+2) button{width:40px;height:40px;background:%fit(vzone/mmbtn)!important;image-rendering:pixelated;& svg{width:14px;height:14px;margin:-3px 0 0 -2px}}
+  &>span:nth-child(2){translate:-113px 77px}
+  &>span:nth-child(3){translate:-150px 121px}
+  /* the game's minimap ping on the "!" while a thread waits for you */
+  &::after{content:"";position:absolute;right:15px;top:80px;width:64px;height:64px;pointer-events:none;background:#ffe14a;mask:%fit(vfx/minimap-ping) luminance;opacity:0;animation:var(--pg,none) 2.2s ease-out infinite}
+}
+@keyframes png{0%{opacity:0;scale:.1}15%{opacity:1}70%,to{opacity:0;scale:1}}
+@media (prefers-reduced-motion:reduce){[data-panel-layout-controls]::after{animation:none!important}}
+
+/* The living world, between the painting and the interface: three layers (body's two pseudo-elements and the sidebar
+   wrapper's) at z-index -1 in a stacking context of the body's own, or they would lie behind its painting. Lights sit on
+   their spot in the painting at any window size: --w is the painting's drawn width. Only transforms and opacity move */
+body{isolation:isolate}
+[data-slot=sidebar-wrapper]::before,body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;--w:max(100vw,177.78vh)}
+body::after{inset:0 -200px -1200px;opacity:.9}
+@keyframes zup{from{translate:0 0}to{translate:0 -1200px}}
+@keyframes zsw{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+@keyframes zfl{0%{opacity:.75}12%{opacity:1}20%{opacity:.7}34%{opacity:.95}45%{opacity:.62}58%{opacity:1}70%{opacity:.8}82%{opacity:.98}90%{opacity:.68}to{opacity:.75}}
+@media (prefers-reduced-motion:reduce){body::after{display:none}}

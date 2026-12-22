@@ -1,0 +1,7 @@
+/* duskwood: fog drifting over the road, flickering lanterns, fireflies */
+:root{--zn:"Darkshire"}
+body::before{inset:0;background:radial-gradient(210px at calc(50vw + 0.052*var(--w)) calc(50vh + -0.0124*var(--w)),#ffd36b99,#ffb02e2e 40%,#0000),radial-gradient(46px at calc(50vw + 0.052*var(--w)) calc(50vh + -0.0124*var(--w)),#fff3c0cc,#ffd86b66 40%,#0000),radial-gradient(70px at calc(50vw + -0.1664*var(--w)) calc(50vh + -0.0174*var(--w)),#ffd36b88,#ffb02e22 40%,#0000),radial-gradient(44px at calc(50vw + -0.133*var(--w)) calc(50vh + -0.0135*var(--w)),#ffd36b77,#ffb02e22 40%,#0000)}
+[data-slot=sidebar-wrapper]::before{inset:24vh -1000px 0 0;background:%data(assets/zone/fog.svg) 0 0/100% 100%;mask:linear-gradient(#0000,#000 55%);opacity:.7}
+body::after{background-image:radial-gradient(4px at 251px 565px,#d8ff8a 30%,#0000),radial-gradient(4px at 141px 386px,#d8ff8a 30%,#0000),radial-gradient(2.6px at 317px 250px,#b9ff6a 30%,#0000),radial-gradient(5px at 648px 142px,#eaffb0 30%,#0000),radial-gradient(5px at 628px 34px,#eaffb0 30%,#0000);background-size:610px 600px,610px 600px,470px 400px,730px 1200px,730px 1200px}
+@media (prefers-reduced-motion:no-preference){body::before{animation:zfl 5s linear infinite}[data-slot=sidebar-wrapper]::before{animation:zfog 70s ease-in-out infinite alternate}body::after{animation:zup 110s linear infinite,zsw 9s ease-in-out infinite alternate}}
+@keyframes zfog{to{translate:-1000px 0}}

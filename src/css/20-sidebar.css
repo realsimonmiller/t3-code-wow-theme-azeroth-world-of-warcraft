@@ -11,7 +11,7 @@
    T3 centres it in a box as tall as its top bar, so the box's top follows that height (38 px for the 52 px bar) */
 [data-sidebar-state=expanded] [data-sidebar-control]{
   left:calc(var(--sidebar-width) - 29px);top:calc(64px - var(--workspace-topbar-height,52px)/2);
-  & button{min-width:32px;min-height:32px;border:0!important;background:%at(sb/x)!important;& svg{opacity:0}}
+  & button{min-width:32px;min-height:32px;border:0;background:%at(sb/x)!important;& svg{opacity:0}}
   & button:hover{background:%at(sb/xh),%at(sb/x)!important}
   & button:active{background:%at(sb/xd)!important}
 }
@@ -36,10 +36,11 @@
   &::after{content:"Quest Log";position:absolute;top:40px;left:0;right:0;height:72px;padding:17px 6px 0 70px;border-right:24px solid #0000;line-height:14px;text-align:center;font-size:12px;color:#fff;z-index:-1;background:%rgt(sb/ftr) border-box,%lft(sb/ftl) padding-box;pointer-events:none}
   &>div{
     padding-bottom:7px;
-    /* side rails and the scroll channel, repeated at native size; on top the list channel's own upper socket, whose
-       closing line with its two nails starts in the last row of the header art */
+    /* side rails and the scroll channel at native size; on top the list channel's own upper socket, whose closing line with
+       its two nails starts in the last row of the header art. The right one is a strip in the atlas's corner, three copies
+       down (2,496 px, more than a 4K window is tall); the box-shadow is the frame's own soft outer column */
     &::before,&::after,&>:nth-child(2)::before{content:"";position:absolute;pointer-events:none}
-    &::before{inset:112px 0 63px;z-index:-1;background:%img(sb/rrt) 100% 0 no-repeat,%img(sb/rr) 100% 24px repeat-y,%img(sb/rl) 7px 0 repeat-y}
+    &::before{inset:112px 2px 63px 0;z-index:-1;box-shadow:1px 0 #0003;background:%rail(vzone/rail 3),%img(sb/rl) 7px 0 repeat-y}
     /* the list pane: the dark stone of the game's list area as one large picture, as tall as the pane. It runs on
        under the bottom bar, and a stone-coloured box lies under the title bar and the strip: on a screen scaled by
        a fraction (125 %, 144 %) the frame's pieces meet in half-covered pixels, which must not show the backdrop */
@@ -47,10 +48,10 @@
     &>:nth-child(2)::before{inset:54px 31px auto 70px;height:58px;z-index:-2;background:#25221d}
     /* search and tools end with the list, clear of the column that holds the X and the scroll bar. They stand 78 px
        down whatever the height of T3's top bar (52 px in the browser, 40 in the desktop app) */
-    &>:nth-child(2){margin:calc(78px - var(--workspace-topbar-height,52px)) 39px 0 70px;width:auto!important}
+    &>:nth-child(2){margin:calc(78px - var(--workspace-topbar-height,52px)) 39px 0 70px;width:auto}
     /* the list starts and ends where the game's scroll frames do (frame rows 75 and 436), which stands the arrows in their sockets;
        1 px higher at the top, 2 px at the bottom and 1 px left of that, which reads as centred on the screens it is used on */
-    &>:nth-child(3){margin:12px 10px 2px 18px;width:auto!important}
+    &>:nth-child(3){margin:12px 10px 2px 18px;width:auto}
   }
 }
 & [data-slot=sidebar-rail]::after{opacity:0}
@@ -61,20 +62,20 @@
 & [data-slot=sidebar-footer] :is(ul,li:first-child){&::before,&::after{top:auto;bottom:var(--fb,0px);height:63px}}
 /* ---- end of window structure ---- */
 
-& a[aria-label="T3 Code home"] *{color:var(--g)!important}
+& a[aria-label="T3 Code home"] *{color:var(--g)}
 
 /* the stone strip under the title bar: search box and the three tools */
 & [data-slot=sidebar-group]:not([role]){
-  position:relative;z-index:auto!important;padding:0!important;--fm:%lft(sb/ftm);--fl:192px;
+  position:relative;z-index:auto;padding:0;--fm:%lft(sb/ftm);--fl:192px;
   &::before{--fo:0px}&::after{--fo:372px}&>div::before{--fo:744px}&>div::after{--fo:1116px}
   /* the search box; its clear button sits inside it so a narrow log keeps room to type */
   /* no padding or fill of its own (T3 tints it while searching), so the edit box spans it; the clear X inside the box's end */
-  & div:has(>[data-slot=input-control]){position:relative;height:20px;padding:0!important;background:none!important;&>svg{display:none}&>button{position:absolute;right:6px;top:2px;width:16px;height:16px;border:0}&:has(>button) input{padding-right:16px!important}}
+  & div:has(>[data-slot=input-control]){position:relative;height:20px;padding:0;background:none;&>svg{display:none}&>button{position:absolute;right:6px;top:2px;width:16px;height:16px;border:0}&:has(>button) input{padding-right:16px!important}}
   & [data-slot=input-control]{height:20px}
-  & input{height:20px!important;line-height:20px!important;font-size:12px!important}
+  & input{height:20px!important;line-height:20px;font-size:12px}
   & input::placeholder{color:gray}
   & [data-sidebar=menu-button]{
-    width:22px!important;height:24px!important;background:none!important;
+    width:22px;height:24px;background:none;
     &:is(:hover,[data-popup-open]){background:%fit(vcontrols/mouse-highlight-alpha)!important;image-rendering:auto}
     &:active svg{translate:1px 1px}
   }
@@ -84,23 +85,23 @@
 & :is([data-slot=sidebar-group]:not([role]),[data-slot=sidebar-footer]) button svg.lucide{color:#b8901f!important;stroke-width:2px;filter:drop-shadow(0 -1px 0 #000e) drop-shadow(0 1px 0 #ffd79a3a)}
 & :is([data-slot=sidebar-group]:not([role]),[data-slot=sidebar-footer]) button:hover svg.lucide{color:#fff!important}
 /* the footer's icons fit inside the red button's face, not over its rims, 1 px left of and 1 px under the face's centre, where they read as centred on its lit art (asked for) */
-& [data-slot=sidebar-footer] button svg.lucide{width:12px!important;height:12px!important;stroke-width:2.6px;translate:-1px 1px}
+& [data-slot=sidebar-footer] button svg.lucide{width:12px;height:12px;stroke-width:2.6px;translate:-1px 1px}
 /* the list scrolls with the real scrollbar, standing in the frame's channel: the up button in the top socket, the down
    button in the bottom one, the knob between (base draws them). It is always there, as in the game's text panels:
    with nothing to scroll both arrows are grey and there is no knob. With sbk (base) it follows the scroll position:
    the up arrow is grey at the top, the down arrow at the bottom, and the knob travels the whole channel */
-& [data-slot=scroll-area-viewport]{overflow:hidden scroll!important;scrollbar-width:auto!important;mask-image:none!important;--track:none;animation:sbk linear both;animation-timeline:scroll(self);&::-webkit-scrollbar{display:block!important}}
+& [data-slot=scroll-area-viewport]{overflow:hidden scroll!important;scrollbar-width:auto;mask-image:none;--track:none;animation:sbk linear both;animation-timeline:scroll(self);&::-webkit-scrollbar{display:block!important}}
 /* "No threads found" in white GameFontHighlight like "No Active Quests" */
-& [data-slot=sidebar-group][role]{padding:11px 10px 0 8px!important;&>p{color:#fff}}
+& [data-slot=sidebar-group][role]{padding:11px 10px 0 8px;&>p{color:#fff}}
 
 /* zone headers (folder mode, shelves): grey GameFontNormal with the real plus and minus buttons */
 & [data-testid=sidebar-project-folder]>button,& li[data-testid$=-header]>button{
   --pm:%at(vcontrols/minus-up);
-  color:#b3b3b3!important;font-size:12px;background:none!important;
+  color:#b3b3b3;font-size:12px;background:none;
   &[aria-expanded=false]{--pm:%at(vcontrols/plus-up)}
   &:active{--pm:%at(vcontrols/minus-down);&[aria-expanded=false]{--pm:%at(vcontrols/plus-down)}}
   &:hover{color:#fff!important;--ph:%at(vcontrols/plus-highlight-alpha)}
-  & span{color:inherit!important}
+  & span{color:inherit}
   &>svg{display:none}
   & [data-slot=project-monogram],&::before{width:16px;height:16px;flex:none;background:var(--ph,none),var(--pm)}
   & [data-slot=project-monogram] svg{opacity:0}
@@ -108,21 +109,21 @@
 /* the shelves (Working, Open, Snoozed, Settled) are leather bars with scrolls at the corners (asked for, after a bar Simon
    picked; made/shelf-bar): the name and its count in brackets centred, the plus or minus inside the left end */
 & li[data-testid$=-header]>button{
-  height:22px!important;margin:5px 0;padding:0 18px!important;border:solid #0000;border-width:0 14px;gap:4px;justify-content:center;
-  background:%h3(made/shelf-bar)!important;color:#ddd3c6!important;position:relative;
+  height:22px;margin:5px 0;padding:0 18px;border:solid #0000;border-width:0 14px;gap:4px;justify-content:center;
+  background:%h3(made/shelf-bar);color:#ddd3c6;position:relative;
   &::before{content:"";position:absolute;left:1px;top:3px}
   & span[aria-hidden]{display:none}
-  &>span:last-of-type{color:#a39889!important;&::before{content:"("}&::after{content:")"}}
+  &>span:last-of-type{color:#a39889;&::before{content:"("}&::after{content:")"}}
   &:hover{filter:brightness(1.15)}
 }
 
 /* quests (and search hits): gold GameFontNormal titles, white when hovered or selected, the real title highlight */
 & :is([data-sidebar-row],[role=option])[aria-label]{
-  --tc:var(--g);--sl:%fit(sb/sel);--bt:8px;color:var(--gy)!important;font-size:11px;background:none!important;
+  --tc:var(--g);--sl:%fit(sb/sel);--bt:8px;color:var(--gy);font-size:11px;background:none;
   /* hover is the faint highlight, selection the strong one, in the title's colour as the game tints it (--sl) */
   &:hover{--tc:#fff;--bo:.3;--band:var(--mhl)}
   &[aria-current=page]{--tc:#fff;--bo:1;--band:var(--sl)}
-  & :is(div,span){color:inherit!important}
+  & :is(div,span){color:inherit}
   /* the quest mark: gossip ! and ?, a grey ? for unfinished, the skull for failed */
   &::before{content:"";position:absolute;left:10px;top:var(--bt);width:16px;height:16px;background:var(--qm,none);pointer-events:none}
   &::after{content:"";position:absolute;left:0;right:0;top:var(--bt);height:16px;background:var(--band,none);opacity:var(--bo,1);image-rendering:auto;pointer-events:none}
@@ -138,7 +139,7 @@
     &::before{content:"(";margin-right:-3px}
     &::after{content:")";margin-left:-3px}
   }
-  & button[aria-label="Settle thread"]{color:var(--g)!important;&:hover{color:#fff!important}}
+  & button[aria-label="Settle thread"]{color:var(--g);&:hover{color:#fff!important}}
 }
 /* search hits: the band on the title line, the keyboard pick lit like a hover */
 & [role=option][aria-label]{
@@ -149,9 +150,9 @@
 }
 /* card rows: title first, project and branch under it like objectives */
 & :is([data-testid=sidebar-row-card],[data-testid=sidebar-draft-row])>div{
-  height:auto!important;display:flex;flex-direction:column;padding:6px 8px 6px 30px!important;
-  &>div{margin:0!important;height:16px}
-  &>div:nth-child(2){order:-1;height:20px;font-size:12px;color:var(--tc)!important}
+  height:auto;display:flex;flex-direction:column;padding:6px 8px 6px 30px;
+  &>div{margin:0;height:16px}
+  &>div:nth-child(2){order:-1;height:20px;font-size:12px;color:var(--tc)}
 }
 /* drafts: the chat bubble mark instead of T3's pencil */
 & [data-testid=sidebar-draft-row]{--qm:%at(vquest/gossip-chat);&>div>div>svg:first-child{display:none}}
@@ -159,9 +160,9 @@
    when T3's project icon is switched off (Simon saw it) */
 & [data-testid=sidebar-row-slim][aria-label]{--bt:10px;padding-left:30px!important;--tc:gray;&:hover{--tc:#fff}&>div>span:nth-child(2){font-size:12px;color:var(--tc)!important}}
 & [data-testid=sidebar-row-folder]{
-  --bt:10px;padding-left:30px!important;
+  --bt:10px;padding-left:30px;
   &:has(>div:nth-child(2)){--bt:8px}
-  &>div:first-child>span:first-child{font-size:12px;color:var(--tc)!important}
+  &>div:first-child>span:first-child{font-size:12px;color:var(--tc)}
 }
 
 /* footer: the whole bottom bar inside the window. T3's buttons stand where the game has Abandon Quest (125 x 22 from
@@ -171,7 +172,7 @@
    a red panel button of its own, 77 wide, over the last socket; its download ring, new-update dot and ready-to-install tick badge do not fit and go (the arrow, cut open
    for the tick, is drawn whole) */
 & [data-slot=sidebar-footer]{
-  padding:0 0 0 17px!important;--fm:%lft(sb/fbm);--fl:262px;
+  padding:0 0 0 17px;--fm:%lft(sb/fbm);--fl:262px;
   & li:first-child{--fl:245px;--fb:-7px}
   & ul::before{--fo:0px}& ul::after{--fo:372px}& li:first-child::before{--fo:744px}& li:first-child::after{--fo:1116px}
   &::before{content:"";position:absolute;left:0;right:0;bottom:0;height:63px;border-right:24px solid #0000;z-index:-1;background:%rgt(sb/fbr) border-box,%lft(sb/fbl) padding-box;pointer-events:none}
@@ -182,7 +183,7 @@
   & li:not(:has(>[data-sidebar])){position:absolute;right:11px;width:77px;margin:0;& div>button{background:none!important;width:100%;justify-content:center}& :is([viewBox$="32"],span.absolute){display:none}& path{stroke-dasharray:none!important}&>*{color:var(--g)!important;&:hover{color:#fff!important}}}
   & :is([data-sidebar=menu-button],li:not(:has(>[data-sidebar]))>*){
     --mf:var(--btn);
-    width:100%!important;height:22px!important;padding:0!important;border:solid #0000;border-width:0 4px;justify-content:center;background:var(--mf)!important;
+    width:100%;height:22px;padding:0;border:solid #0000;border-width:0 4px;justify-content:center;background:var(--mf);
     &:hover{background:var(--btnh),var(--mf)!important}
     &:active{--mf:var(--btnp);& svg{translate:1px 1px}}
   }

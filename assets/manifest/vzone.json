@@ -1,0 +1,145 @@
+[
+ {
+  "name": "elf-frame-elite",
+  "file": "assets/sprites/vzone/elf-frame-elite.png",
+  "w": 232,
+  "h": 100,
+  "source": {
+   "from": "vhud/target-frame, Interface/Glues/CharacterCreate/UI-CharacterCreate-Races",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "elf-frame",
+  "file": "assets/sprites/vzone/elf-frame.png",
+  "w": 232,
+  "h": 100,
+  "source": {
+   "from": "vhud/target-frame, Interface/Glues/CharacterCreate/UI-CharacterCreate-Races",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "gnome-frame-elite",
+  "file": "assets/sprites/vzone/gnome-frame-elite.png",
+  "w": 232,
+  "h": 100,
+  "source": {
+   "from": "vhud/target-frame, Interface/Glues/CharacterCreate/UI-CharacterCreate-Races",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "gnome-frame",
+  "file": "assets/sprites/vzone/gnome-frame.png",
+  "w": 232,
+  "h": 100,
+  "source": {
+   "from": "vhud/target-frame, Interface/Glues/CharacterCreate/UI-CharacterCreate-Races",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-duskwood",
+  "file": "assets/sprites/vzone/map-duskwood.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Duskwood",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-hallowfall",
+  "file": "assets/sprites/vzone/map-hallowfall.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-ironforge",
+  "file": "assets/sprites/vzone/map-ironforge.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Ironforge",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "map-orgrimmar-sunset",
+  "file": "assets/sprites/vzone/map-orgrimmar-sunset.png",
+  "w": 384,
+  "h": 384,
+  "source": {
+   "from": "Interface/WorldMap/Ogrimmar",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 2,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "mini",
+  "file": "assets/sprites/vzone/mini.png",
+  "w": 19,
+  "h": 18,
+  "source": {
+   "from": "Interface/Minimap/UI-Minimap-MinimizeButtonUp-Up",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "mmbtn",
+  "file": "assets/sprites/vzone/mmbtn.png",
+  "w": 40,
+  "h": 40,
+  "source": {
+   "from": "vhud/minimap-tracking-border",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "rail",
+  "file": "assets/sprites/vzone/rail.png",
+  "w": 29,
+  "h": 848,
+  "source": {
+   "from": "vframes/questlog, vframes/questlog-frame",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ }
+]

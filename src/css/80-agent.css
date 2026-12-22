@@ -1,0 +1,27 @@
+/* 80-agent: the agent you talk to as a unit frame under your own, and rewards by effort.
+   The frame is the model button's own pseudo-elements, placed on the player frame's anchor (--pf): the portrait by provider
+   (the night elf for Claude, by its logo's viewBox; the gnome for the rest), the button's label as the name, the reasoning
+   effort as the level: Low 20, Medium 40, the rest 60, and a "??" boss in the gold dragon at Max and Ultracode. The two bars
+   are painted on, always full. It lives in the gap between the quest log and the
+   conversation (--xp, the composer's footer) and hides when it does not fit there: a narrow window, an open side panel, a
+   wide quest log (position-visibility; the name's margin makes it as wide as the frame). The width query is for browsers
+   without position-visibility */
+@media (width>=1400px){
+button[data-chat-provider-model-picker]{
+  /* a filter on the button would hold its fixed pseudo-elements, so its hover light moves to what is in it */
+  --af:%fit(vzone/gnome-frame);--lv:"60";filter:none!important;&:hover>*{filter:brightness(1.25)}
+  &:has(svg[viewBox="0 0 256 257"]){--af:%fit(vzone/elf-frame)}
+  &[aria-label*="Low"]{--lv:"20"}&[aria-label*="Medium"]{--lv:"40"}
+  &:is([aria-label$="Max"],[aria-label$="Ultracode"]){--lv:"??";--lc:#ff2020;--af:%fit(vzone/gnome-frame-elite);&:has(svg[viewBox="0 0 256 257"]){--af:%fit(vzone/elf-frame-elite)}}
+  &::before,&::after{position:fixed;position-anchor:--pf;right:anchor(--xp left);position-visibility:no-overflow;pointer-events:none;box-sizing:border-box;opacity:1}
+  &::before{content:var(--lv);left:calc(anchor(right) + 2px);top:calc(anchor(top) + 92px);width:232px;height:100px;padding:60px 44px 0 168px;font:10px/13px var(--f);text-align:center;color:var(--lc,var(--g));text-shadow:var(--sh);background:var(--af)}
+  &::after{content:attr(aria-label);left:calc(anchor(right) + 9px);top:calc(anchor(top) + 114px);width:119px;margin-right:106px;height:19px;padding:0 2px;font:9px/19px var(--f);color:var(--g);text-shadow:var(--sh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+}
+}
+/* in combat: the frame glows red while the agent works */
+[data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) button[data-chat-provider-model-picker]::before{filter:drop-shadow(0 0 5px #f00);animation:cbt 1s ease-in-out infinite alternate}
+@keyframes cbt{to{filter:drop-shadow(0 0 1px #f00)}}
+
+/* rewards by effort: Quest Complete arms itself only after the turn has run for 20 s; a short turn keeps the star alone */
+.messages-timeline-scroll:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live]))>div::before{transition:opacity 0s 20s}
+@media (prefers-reduced-motion:reduce){button[data-chat-provider-model-picker]::before{animation:none!important}}

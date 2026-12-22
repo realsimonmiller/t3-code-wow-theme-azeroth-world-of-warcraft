@@ -6,7 +6,7 @@
 
 /* the surface is bare: edit box, experience bar, bar */
 [data-chat-composer-surface]{
-  background:none!important;border:0!important;border-image:none!important;padding:0!important;position:relative;overflow:visible!important;container:cs/inline-size;
+  background:none;border:0;border-image:none;padding:0;position:relative;overflow:visible;container:cs/inline-size;
   /* gryphons 128x76: 96 px out from each end, standing on the bar's bottom edge (MainMenuBar.xml) */
   &::before,&::after{content:"";position:absolute;bottom:0;pointer-events:none;z-index:5}
   &::before{%spr(vhud/gryphon-left);left:-96px}
@@ -15,31 +15,31 @@
 @container cl (width<940px){[data-chat-composer-surface]{&::before,&::after{display:none}}}
 /* the bar stands on the bottom edge (MainMenuBar is anchored BOTTOM, y 0): no safe-area spacer, no gap; the new-thread screen too */
 /* (the nightly centres the new-thread composer with a column and a spacer in front of it, 0.1.13 with a row) */
-[data-chat-composer-overlay]{align-items:flex-end!important;justify-content:flex-end!important;&::before{display:none!important}}
+[data-chat-composer-overlay]{align-items:flex-end;justify-content:flex-end;&::before{display:none}}
 [data-chat-composer-stack] [class*=safe-area-inset-bottom]{display:none}
-[data-chat-composer-main-surface]{padding:0!important}
+[data-chat-composer-main-surface]{padding:0}
 /* T3's checkout / branch / access row goes above the edit box, on a dark band */
 [data-slot=composer-shell]{display:flex;flex-direction:column;&>div:last-child{order:-1}}
 
 /* the chat edit box (ChatFrameEditBox), "Say:" header in the say colour, ChatFontNormal */
 [data-chat-composer-body]{
   --cf:14px/22px var(--fc);
-  border:12px solid #0000!important;border-width:12px 16px!important;border-image:%9(vcontrols/chat-input 1 fill repeat)!important;background:#000c padding-box!important;
-  padding:0 0 0 34px!important;margin-bottom:10px;
+  border:12px solid #0000;border-width:12px 16px;border-image:%9(vcontrols/chat-input 1 fill repeat);background:#000c padding-box;
+  padding:0 0 0 34px;margin-bottom:10px;
   &>div:last-child::before{content:"Say:";position:absolute;left:-34px;top:0;color:#fff;font:var(--cf)}
-  & [data-testid=composer-editor]{color:#fff!important;font:var(--cf)!important;padding-left:0!important}
-  & div:has(>[data-testid=composer-editor])+div{color:gray!important;font:var(--cf)!important;padding:0!important}
+  & [data-testid=composer-editor]{color:#fff;font:var(--cf);padding-left:0}
+  & div:has(>[data-testid=composer-editor])+div{color:gray;font:var(--cf);padding:0}
 }
 
 /* the main bar, 43 px: slots + page section | recess | slots + right end */
 [data-chat-composer-footer]{
-  position:relative;isolation:isolate;height:43px!important;padding:0!important;gap:0!important;align-items:flex-start!important;background:none!important;anchor-name:--xp;
+  position:relative;isolation:isolate;height:43px;padding:0;gap:0;align-items:flex-start;background:none;anchor-name:--xp;
   /* experience bar on the bar's top edge: frame cells over the purple fill on the game's 50% black. Decoration only. */
   &::after{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;box-sizing:border-box;border:solid #0000;border-width:0 6px;padding-right:38%;pointer-events:none;
     background:%tile(cmp/xp-cell) padding-box,%lft(vhud/xpbar-frame-tile#l) border-box,%rgt(vhud/xpbar-frame-tile#r) border-box,var(--xf,%fit(vhud/xpbar-fill)) content-box,linear-gradient(#0008,#0008) padding-box}
   /* the 12-slot section, cut to as many pockets as fit, ending in the page section */
-  &>div:first-child{--n:6;width:calc(46px + var(--n)*42px)!important;height:43px!important;margin:0!important;padding-left:8px;background:%rgt(vhud/actionbar-page),%at(vhud/actionbar-slots12)!important}
-  & span:has(>button:is([type=submit],[aria-label="Resume thread"])){width:auto!important;height:auto!important;display:block}
+  &>div:first-child{--n:6;width:calc(46px + var(--n)*42px);height:43px;margin:0;padding-left:8px;background:%rgt(vhud/actionbar-page),%at(vhud/actionbar-slots12)}
+  & span:has(>button:is([type=submit],[aria-label="Resume thread"])){width:auto;height:auto;display:block}
 }
 /* the experience bar shows the thread's context window when T3 draws it (thread details: Context window, in the side
    panel; in the floating card of a narrow window it stays a meter there, as that card holds fixed children): T3's meter
@@ -48,19 +48,19 @@
 :root:has(aside [aria-label^="Context: "]){--xf:none}
 /* (the details card would hold it: its paint containment, backdrop filter, isolation and its list's fade mask keep a
    fixed child inside, and its aside, a layer like the composer's but earlier, would lay it under the bar) */
-aside :is(.dropdown-glass,[data-slot=scroll-area-viewport]):has([aria-label^="Context: "]){contain:none!important;backdrop-filter:none!important;isolation:auto!important;mask:none!important}
-aside:has([aria-label^="Context: "]){z-index:21!important}
+aside :is(.dropdown-glass,[data-slot=scroll-area-viewport]):has([aria-label^="Context: "]){contain:none;backdrop-filter:none;isolation:auto;mask:none}
+aside:has([aria-label^="Context: "]){z-index:21}
 aside [aria-label^="Context: "]>span:nth-child(2){
-  position:fixed!important;position-anchor:--xp;left:calc(anchor(left) + 6px);top:calc(anchor(top) - 10px);width:calc(2*anchor-size(width) - 24px);height:10px;
-  clip-path:inset(0 50% 0 0);container-type:inline-size;z-index:30;background:none!important;
-  &>span{background:%tile(cmp/xp-cell),%fit(vhud/xpbar-fill)!important;&::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(100% - 50cqw);background:%tile(cmp/xp-cell),%fit(vhud/xpbar-fill-rested)}}
+  position:fixed;position-anchor:--xp;left:calc(anchor(left) + 6px);top:calc(anchor(top) - 10px);width:calc(2*anchor-size(width) - 24px);height:10px;
+  clip-path:inset(0 50% 0 0);container-type:inline-size;z-index:30;background:none;
+  &>span{background:%tile(cmp/xp-cell),%fit(vhud/xpbar-fill);&::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(100% - 50cqw);background:%tile(cmp/xp-cell),%fit(vhud/xpbar-fill-rested)}}
 }
 /* the panel no longer shows the context window, it is on the bar: its section folds away and only the meter stays seen
    (asked for); its numbers (241k / 1M) show on the bar while the mouse is on it, centred, as the game's bar text */
-aside section:has([aria-label^="Context: "]){height:0!important;min-height:0;margin:0!important;padding:0!important;border:0!important;visibility:hidden}
+aside section:has([aria-label^="Context: "]){height:0;min-height:0;margin:0;padding:0;border:0;visibility:hidden}
 aside [aria-label^="Context: "]>span:nth-child(2){visibility:visible;&:hover+span{visibility:visible}}
-aside [aria-label^="Context: "]>span:nth-child(3){position:fixed!important;position-anchor:--xp;left:calc(anchor(left) + 6px);top:calc(anchor(top) - 11px);width:calc(anchor-size(width) - 12px);z-index:32;pointer-events:none;
-  font:10px/16px var(--f)!important;text-align:center;color:#fff!important;text-shadow:var(--sh)}
+aside [aria-label^="Context: "]>span:nth-child(3){position:fixed;position-anchor:--xp;left:calc(anchor(left) + 6px);top:calc(anchor(top) - 11px);width:calc(anchor-size(width) - 12px);z-index:32;pointer-events:none;
+  font:10px/16px var(--f);text-align:center;color:#fff;text-shadow:var(--sh)}
 /* the meter leaves the composer's layer, so it would cover the gryphons' feet: the gryphons are drawn again over it,
    on the same spots, only while the real ones are shown */
 @container cl (width>=940px){[data-chat-composer-footer]{anchor-name:--xp,--gr}}
@@ -70,18 +70,18 @@ aside [aria-label^="Context: "]{&::before,&::after{content:"";position:fixed;top
 @container cs (width<730px){[data-chat-composer-footer]>div:first-child{--n:4}}
 @container cs (width<640px){[data-chat-composer-footer]>div:first-child{--n:2}}
 /* tight (right panel open): one pocket, no page section; tightest: the drop-down keeps only the model's name */
-@container cs (width<560px){[data-chat-composer-footer]>div:first-child{width:50px!important;background:%at(vhud/actionbar-slots12)!important}}
+@container cs (width<560px){[data-chat-composer-footer]>div:first-child{width:50px;background:%at(vhud/actionbar-slots12)}}
 @container cs (width<340px){[data-composer-control-label],[data-chat-provider-model-picker-icon]{display:none}}
-[data-chat-composer-actions=right]{flex:1;min-width:0;height:43px;gap:0!important;align-items:flex-start!important;padding-right:8px;background:%rgt(vhud/actionbar-right-end),%tile(cmp/rec-m)!important;
+[data-chat-composer-actions=right]{flex:1;min-width:0;height:43px;gap:0;align-items:flex-start;padding-right:8px;background:%rgt(vhud/actionbar-right-end),%tile(cmp/rec-m);
   &>div:not([data-chat-composer-controls]){display:flex;gap:0;align-items:center}}
 /* the slots after the recess follow the latency pocket straight on, as the game's bag pockets do (bar x 766-812, then 812):
    the bar's outer end piece would put a second, unmatched edge between them */
 /* the recess: the game's micro-button section, its two halves and a tile from its middle; the controls in it are 1.12 drop-downs */
 [data-chat-composer-controls=footer]{
-  flex:1;min-width:0;height:43px!important;justify-content:flex-end;align-items:center!important;gap:4px;padding:0 4px;
-  background:%lft(cmp/rec-l),%rgt(cmp/rec-r),%tile(cmp/rec-m)!important;
+  flex:1;min-width:0;height:43px;justify-content:flex-end;align-items:center;gap:4px;padding:0 4px;
+  background:%lft(cmp/rec-l),%rgt(cmp/rec-r),%tile(cmp/rec-m);
   & button:not([aria-label^=More]){
-    height:28px!important;background:var(--drop)!important;border:solid #0000!important;border-width:0 6px!important;padding:0 28px 0 6px!important;color:#fff!important;font:12px var(--f)!important;
+    height:28px;background:var(--drop)!important;border:solid #0000;border-width:0 6px;padding:0 28px 0 6px;color:#fff;font:12px var(--f);
     &:hover{filter:brightness(1.25)}
     & [data-composer-control-label]{color:var(--g)}
   }
@@ -101,13 +101,13 @@ aside [aria-label^="Context: "]{&::before,&::after{content:"";position:fixed;top
    hover and pressed from the game's own button textures, T3's glyph as the hotkey mark */
 form [data-chat-composer-footer] button:is([aria-label="Attach files"],[aria-label*=oice],[type=submit],[aria-label="Resume thread"],[aria-label="More composer controls"],[aria-label^=Stop]){
   --i:%fit(vicons/horn);--as:%at(vhud/actionbar-slot);
-  width:42px!important;height:43px!important;padding:3px 6px 4px 0!important;display:grid!important;place-items:end center;position:relative;border:0!important;opacity:1!important;
-  transition:none!important;scale:none!important;transform:none!important;image-rendering:auto;color:#fff!important;font:10px/1 var(--f)!important;text-shadow:0 0 2px #000,1px 1px 0 #000;
+  width:42px;height:43px;padding:3px 6px 4px 0;display:grid;place-items:end center;position:relative;border:0;opacity:1;
+  transition:none!important;scale:none;transform:none;image-rendering:auto;color:#fff!important;font:10px/1 var(--f);text-shadow:0 0 2px #000,1px 1px 0 #000;
   background:var(--i) content-box,var(--as)!important;
-  & svg{position:absolute;top:5px;right:9px;width:12px!important;height:12px!important;color:#ccc!important;filter:drop-shadow(1px 1px 0 #000)}
+  & svg{position:absolute;top:5px;right:9px;width:12px;height:12px;color:#ccc!important;filter:drop-shadow(1px 1px 0 #000)}
   &:hover{background:%fit(vhud/button-highlight-square) content-box,var(--i) content-box,var(--as)!important;background-blend-mode:screen,normal;& svg{color:#fff!important}}
   &:active{background:%fit(vhud/quickslot-depress) content-box,var(--i) content-box,var(--as)!important}
-  &:disabled{filter:grayscale(1) brightness(.45)!important}
+  &:disabled{filter:grayscale(1) brightness(.45)}
 }
 form [data-chat-composer-footer] button{
   &[aria-label="Attach files"]{--i:%fit(vicons/attach-note)}
@@ -136,9 +136,9 @@ form [data-chat-composer-footer] button[aria-label^="Compact "]{
 
 /* a worded send button (Submit, Next question, Submitting...) is a real panel button on the bar's stone */
 form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg)){
-  --pb:var(--btn);width:auto!important;display:block!important;padding:0 12px!important;border:solid #0000!important;border-width:10px 4px 11px!important;
-  background:var(--pb)!important;background-origin:padding-box!important;background-clip:padding-box!important;background-blend-mode:normal!important;image-rendering:pixelated;filter:none!important;
-  color:var(--g)!important;font:12px/22px var(--f)!important;text-shadow:var(--sh);
+  --pb:var(--btn);width:auto;display:block;padding:0 12px;border:solid #0000;border-width:10px 4px 11px;
+  background:var(--pb)!important;background-origin:padding-box!important;background-clip:padding-box!important;background-blend-mode:normal;image-rendering:pixelated;filter:none;
+  color:var(--g)!important;font:12px/22px var(--f);text-shadow:var(--sh);
   &:hover{--pb:var(--btnh),var(--btn);color:#fff!important}
   &:active{--pb:var(--btnp)}
   &:disabled{--pb:var(--btnd);color:gray!important}
@@ -173,22 +173,22 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
 
 /* the question banner: a static pop-up like the approval (dialog border); fx draws its glow outside it */
 [data-slot=composer-banner]{
-  background:#000 padding-box!important;border:11px solid #0000!important;border-image:var(--dlg)!important;backdrop-filter:none!important;padding:4px 8px;
-  &::before,&::after{display:none!important}
-  & [data-slot=composer-banner-content] span{color:var(--g)!important;font-size:12px}
+  background:#000 padding-box;border:11px solid #0000;border-image:var(--dlg);backdrop-filter:none;padding:4px 8px;
+  &::before,&::after{display:none}
+  & [data-slot=composer-banner-content] span{color:var(--g);font-size:12px}
   & .chat-markdown{color:#fff;font-size:14px}
   & button[aria-pressed]{
     &:hover{background:var(--hov)!important}
     &[aria-pressed=true]{background:var(--sel)!important}
     &>div>span:first-child{color:#fff}
-    &>div>span+span{color:#ccc!important}
+    &>div>span+span{color:#ccc}
     /* the many-answer box is the check button, the one-answer circle the radio button; T3's own fill and tick go */
-    &>span:first-child>span{background:var(--chk)!important;border:0!important;box-shadow:none!important;width:24px;height:22px;&>*{display:none!important}}
+    &>span:first-child>span{background:var(--chk);border:0;box-shadow:none;width:24px;height:22px;&>*{display:none!important}}
     &[aria-pressed=true]>span:first-child>span{background:var(--chkd),var(--chk)!important}
-    &>span:first-child>[class~=rounded-full]{background:var(--rd)!important;width:16px;height:16px}
+    &>span:first-child>[class~=rounded-full]{background:var(--rd);width:16px;height:16px}
     &[aria-pressed=true]>span:first-child>[class~=rounded-full]{background:var(--dot),var(--rd)!important}
   }
-  & kbd{background:none!important;border:0!important;color:#999!important;font:12px "Arial Narrow",Arial,sans-serif!important}
+  & kbd{background:none;border:0;color:#999;font:12px "Arial Narrow",Arial,sans-serif}
 }
-[data-slot=composer-banner-attachment]{margin-bottom:3px!important}
-[data-slot=composer-context-strip]{background:linear-gradient(90deg,#0000,#000b 10%,#000b 90%,#0000)!important;margin:0 0 4px;padding:2px 16px!important;text-shadow:var(--sh);& *{color:var(--g)!important}}
+[data-slot=composer-banner-attachment]{margin-bottom:3px}
+[data-slot=composer-context-strip]{background:linear-gradient(90deg,#0000,#000b 10%,#000b 90%,#0000);margin:0 0 4px;padding:2px 16px;text-shadow:var(--sh);& *{color:var(--g)}}
