@@ -50,9 +50,9 @@ const MACROS = {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 1200">${c.map((f, k) => `<path fill="${f}" d="${LEAVES.filter((_, i) => i % c.length === k).map(leaf).join("")}"/>`).join("")}</svg>`;
     return `background:url(data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}) 0 0/870px 1200px`;
   },
-  // rain, for body::after: streaks 8 degrees off plumb that fall along themselves (keyframes zrn)
+  // a light rain, for body::after: few short drops, 8 degrees off plumb, that fall along themselves (keyframes zrn)
   rain([c]) {
-    const at = [[211, 300, "1.6px 60px", 40, 80], [211, 300, "1.4px 44px", 150, 220], [137, 240, "1px 34px", 70, 60], [137, 240, "1px 28px", 110, 190], [331, 400, "2.2px 90px", 200, 150]];
+    const at = [[311, 400, "1.3px 30px", 60, 90], [311, 400, "1px 22px", 220, 290], [311, 400, "1px 18px", 150, 200], [457, 600, "1px 20px", 130, 180], [457, 600, "1.6px 38px", 370, 430], [457, 600, "1.2px 26px", 260, 40]];
     return `inset:-200px -20vw -1300px;rotate:8deg;background-image:${at.map(([, , r, x, y]) => `radial-gradient(${r} at ${x}px ${y}px,${c},#0000)`).join()};background-size:${at.map(([w, h]) => `${w}px ${h}px`).join()}`;
   },
 };

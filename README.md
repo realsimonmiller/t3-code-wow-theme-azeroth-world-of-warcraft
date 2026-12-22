@@ -120,7 +120,7 @@ In every version the world moves behind the interface, and the zone has its mini
 | **Orgrimmar Sunset** | The sun breathes, the braziers flicker, dust blows over the ground, sparks rise |
 | **Redridge Mountains** | Lakeshire's windows flicker, the lake glitters, autumn leaves fall |
 | **Scarlet Monastery** | Candles flicker, moonlight falls from the window, dust hangs in the hall |
-| **Silverpine Forest** | Rain, the green lantern flickers, mist crawls between the trees |
+| **Silverpine Forest** | A light rain, the green lantern flickers, mist crawls between the trees |
 | **Stormwind** | Street lamps flicker, the sun comes and goes over the roofs, leaves fall in the square |
 | **Stranglethorn Vale** | The sun turns its shafts over the temple, jungle mist, falling leaves |
 | **Thousand Needles** | The sun behind the totem turns its rays, dust hangs in the light |
