@@ -296,6 +296,10 @@ about 0.6 s before the working row goes.
   does not. Place such things with `var(--workspace-topbar-height,52px)` (the sidebar's search
   row and close button do). To see it in the harness: add the classes `wco` and `electron` to
   `<html>` and set `--workspace-topbar-height:40px` on it in a `run` script.
+- T3's three panel buttons are fixed to the window's top right corner at `--workspace-controls-right`,
+  which the desktop app also changes (they stood 27 px further left there than in the browser). Never
+  move them by a distance from there: hang each on what it belongs to with an anchor
+  (`position:fixed;position-anchor:--mm;right:anchor(right);top:anchor(top)`), as the minimap does.
 - On a screen scaled by a fraction (125 %, 144 %) the art is scaled smoothly, and two pieces
   that meet edge to edge each cover only part of the device pixel they share: whatever lies
   behind shows as a hairline. Three-slice and nine-slice pieces are safe (their middle lies

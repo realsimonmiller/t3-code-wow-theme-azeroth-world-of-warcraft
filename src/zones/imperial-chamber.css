@@ -1,6 +1,6 @@
 /* imperial-chamber: torches flicker, the light from above breathes on the seal, dust turns in it */
 :root{--zn:"Imperial Chamber"}
-body::before{--a:zfl 3s linear infinite;background:%lamp(-.38 -.2487 110 #ffb04a88 #ff7a1e2b),%lamp(-.2831 -.2506 110 #ffb04a88 #ff7a1e2b),%lamp(-.1956 -.2462 110 #ffb04a88 #ff7a1e2b),%lamp(.2006 -.2469 110 #ffb04a88 #ff7a1e2b),%lamp(.2869 -.2481 110 #ffb04a88 #ff7a1e2b),%lamp(.3881 -.2481 110 #ffb04a88 #ff7a1e2b),%lamp(-.2006 -.0794 120 #ffb04a77 #ff7a1e2b),%lamp(.205 -.0794 120 #ffb04a77 #ff7a1e2b)}
+body::before{--a:zfl 3s linear infinite;background:%lamp(-.38 -.2487 110 #ffb04a88 #ff7a1e2b),%lamp(-.2831 -.2506 110 #ffb04a88 #ff7a1e2b),%lamp(-.1956 -.2462 110 #ffb04a88 #ff7a1e2b),%lamp(.2 -.247 110 #ffb04a88 #ff7a1e2b),%lamp(.2869 -.2481 110 #ffb04a88 #ff7a1e2b),%lamp(.3881 -.2481 110 #ffb04a88 #ff7a1e2b),%lamp(-.2006 -.0794 120 #ffb04a77 #ff7a1e2b),%lamp(.205 -.0794 120 #ffb04a77 #ff7a1e2b)}
 #root::before{--a:zgl 6s ease-in-out infinite alternate;background:radial-gradient(22% 26% at 50% 71%,#cfe8ff40,#a8d0ff1c 50%,#0000)}
 #root::after{--a:zray 22s ease-in-out infinite alternate;%rays(0 -.4 #d8e8ff33 #ffe9c022)}
 body::after{--a:zup 100s linear infinite,zsw 10s ease-in-out infinite alternate;%motes(gold #dfeaff #fff #cfdcff99)}
