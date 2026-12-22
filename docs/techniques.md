@@ -311,6 +311,8 @@ about 0.6 s before the working row goes.
   behind shows as a hairline. Three-slice and nine-slice pieces are safe (their middle lies
   under the end pieces). Pieces laid side by side need something opaque in a matching colour
   under the joint, as the sidebar's header and bottom bar have. Test with `--scale 1.44`.
+  Text on art also shifts against it there, by up to 2 device pixels, as each is rounded on its own: measure small
+  things, such as a number in a ring, at 1.326 and 1.44 too, not only at 2 or 3.
 - Text that changes by itself, with no script: a string in a custom property, changed by
   `@keyframes` with `step-end` (`2%{--sn:"Fireball"}`), shown with `content:var(--sn,"")`. The
   cast bar does this, fifty names over fifty casts. When the animation stops, the last string
