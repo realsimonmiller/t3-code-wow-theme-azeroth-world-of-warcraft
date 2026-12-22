@@ -1363,98 +1363,108 @@
    "bytes": 260,
    "chars": 376
   },
-  "vcontrols/scroll-up-disabled": {
+  "vzone/point": {
    "var": "--uc",
+   "bytes": 522,
+   "chars": 724
+  },
+  "vzone/gear": {
+   "var": "--ud",
+   "bytes": 530,
+   "chars": 736
+  },
+  "vcontrols/scroll-up-disabled": {
+   "var": "--ue",
    "bytes": 228,
    "chars": 332
   },
   "vcontrols/scroll-down-disabled": {
-   "var": "--ud",
+   "var": "--uf",
    "bytes": 208,
    "chars": 308
   },
   "sb/rl": {
-   "var": "--ue",
+   "var": "--ug",
    "bytes": 432,
    "chars": 603
   },
   "chat/rim": {
-   "var": "--uf",
+   "var": "--uh",
    "bytes": 210,
    "chars": 308
   },
   "chat/fill": {
-   "var": "--ug",
+   "var": "--ui",
    "bytes": 950,
    "chars": 1296
   },
   "chat/log": {
-   "var": "--uh",
+   "var": "--uj",
    "bytes": 250,
    "chars": 364
   },
   "vcontrols/chat-input": {
-   "var": "--ui",
+   "var": "--uk",
    "bytes": 884,
    "chars": 1207
   },
   "cmp/xp-cell": {
-   "var": "--uj",
-   "bytes": 244,
-   "chars": 356
-  },
-  "cmp/rec-m": {
-   "var": "--uk",
-   "bytes": 534,
-   "chars": 739
-  },
-  "vhud/performance-bar": {
    "var": "--ul",
    "bytes": 244,
    "chars": 356
   },
-  "vhud/castbar-fill-success": {
+  "cmp/rec-m": {
    "var": "--um",
+   "bytes": 534,
+   "chars": 739
+  },
+  "vhud/performance-bar": {
+   "var": "--un",
+   "bytes": 244,
+   "chars": 356
+  },
+  "vhud/castbar-fill-success": {
+   "var": "--uo",
    "bytes": 130,
    "chars": 204
   },
   "vhud/castbar-spark": {
-   "var": "--un",
+   "var": "--up",
    "bytes": 330,
    "chars": 468
   },
   "vhud/castbar-fill": {
-   "var": "--uo",
+   "var": "--uq",
    "bytes": 228,
    "chars": 332
   },
   "panels/tmid": {
-   "var": "--up",
+   "var": "--ur",
    "bytes": 577,
    "chars": 799
   },
   "panels/band": {
-   "var": "--uq",
+   "var": "--us",
    "bytes": 556,
    "chars": 772
   },
   "ov/box": {
-   "var": "--ur",
+   "var": "--ut",
    "bytes": 256,
    "chars": 372
   },
   "fx/rim": {
-   "var": "--us",
+   "var": "--uu",
    "bytes": 234,
    "chars": 340
   },
   "vquest/quest-available": {
-   "var": "--ut",
+   "var": "--uv",
    "bytes": 214,
    "chars": 316
   },
   "vquest/quest-active": {
-   "var": "--uu",
+   "var": "--uw",
    "bytes": 216,
    "chars": 316
   }

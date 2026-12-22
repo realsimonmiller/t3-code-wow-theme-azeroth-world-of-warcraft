@@ -41,11 +41,17 @@
   --div:%x3(base/div bottom);
   --thumb:%img(vcontrols/scroll-knob) 50% 50%/16px 16px no-repeat;
   --track:#0005;
+  --cut:drop-shadow(0 -1px 0 #000e) drop-shadow(0 1px 0 #ffd79a3a); /* an icon cut into stone: a dark edge above, a faint light one below */
 }
 
 /* the world */
 body{background-color:%wallcolor()!important;%wall();font-family:var(--f);color:#fff;text-shadow:var(--sh)}
 [data-slot=sidebar-inner],[data-slot=sidebar-inset],[data-slot=sidebar-inset]>div,[data-workspace-area=conversation],[data-timeline-loading],[data-chat-header],aside[data-thread-terminal-drawer],aside[data-thread-terminal-drawer] div,[data-slot=sidebar-container],[data-workspace-area=settings-nav]{background:none!important;border-color:#0000!important}
+/* the game's mouse pointers: the gauntlet, and the gear on what can be clicked. T3's own resize, drag and not-allowed ones stay,
+   and so does the text beam where you type */
+body{cursor:%img(vzone/point),auto}
+[contenteditable=true]{cursor:text}
+:is(:any-link,button,[role=button],[role=option],[role^=menuitem],[class*=cursor-pointer]):not(:disabled,[aria-disabled=true],[data-disabled],[class*=-resize],[class*=-grab]){cursor:%img(vzone/gear),pointer!important}
 /* the composer floats over the conversation: the world is repeated behind it, so scrolled text never shows through or under the bar;
    behind the composer's surface only, so a banner above it (the stash chip) floats over the conversation as in T3 */
 [data-chat-composer-main-surface]{position:relative}

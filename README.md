@@ -57,9 +57,10 @@ a demo page, the rules that make it read as the game, and a catalogue of all 748
 | Subagents | Raid frames in the thread details panel's Lineage list: a tile per subagent in its model's class colour (Claude a druid, Codex a mage), the run time as health text, a gold rim and swing bar while it works ("Raid · in combat"), Dead when it failed, Offline when stopped, the raid's red cross to stop one |
 | Connection | The latency meter on the action bar: green, yellow while reconnecting, red when the connection failed |
 | Questions from the agent | The game's pop-up, with the game's check boxes and radio buttons for the answers |
-| Right panel | A book window with the game's tabs |
+| Right panel | A book window with the game's tabs, its small icons cut into the stone; one that is switched on is lit gold |
 | Terminal | The chat frame with chat tabs |
 | Menus, tooltips, dialogs | The game's drop-down lists, tooltips and dialog boxes |
+| Mouse pointer | The game's gauntlet, and its gear over everything you can click. The text beam, the resize arrows and the grab hand stay your system's |
 | Settings | The options window: check boxes, drop-downs, sliders and panel buttons |
 
 ### What changes with a thread's state
@@ -341,8 +342,10 @@ Entertainment. This project is not affiliated with or endorsed by Blizzard.
   ([Warcraft Tavern](https://www.warcrafttavern.com/community/art-resources/ultrawide-wallpapers-each-zone-and-city/),
   [barrens.chat](https://barrens.chat/viewtopic.php?t=1146)), the Lordaeron throne room from
   warcraft.wiki.gg, and an Undercity throne room from Wallhaven whose origin is unknown.
-- The minimaps are cut from the 1.12 zone maps, with the explored areas put in place by the positions
-  in [pfUI](https://github.com/shagu/pfUI) (MIT). Hallowfall is not in 1.12, and the Temple of Ahn'Qiraj
-  and the Imperial Chamber have no map there, so those three are pieces of their paintings. The agent's portraits are the 1.12 character
+- Six minimaps are the game's own minimap terrain, the ground seen from above: Stormwind, Westfall,
+  Duskwood, Redridge Mountains, Stranglethorn Vale and Ahn'Qiraj (for C'Thun). The others are cut from
+  the 1.12 zone maps, with the explored areas put in place by the positions in
+  [pfUI](https://github.com/shagu/pfUI) (MIT). Hallowfall is not in 1.12 and the Imperial Chamber has
+  no map there, so those two are pieces of their paintings. The agent's portraits are the 1.12 character
   screen's race pictures. `tools/make-hud-art.sh` puts each together with its frame.
 - T3 Code's own small icons are kept and coloured gold.

@@ -318,6 +318,14 @@ about 0.6 s before the working row goes.
 - A box whose fill grows cannot centre text in itself if the fill is the content box (the text
   lives in the same box). Draw the fill as a background layer whose width is a registered
   length (`@property --cw`, `0 0/var(--cw) 100% no-repeat`) and animate that length.
+- One animated length can carry several states, so the keyframes hold one value a step. The cast bar's `--cw` runs
+  from 0 to 190 px and on past it: up to 190 it is the yellow fill, past it the bar is full and green
+  (`clamp(0px,(var(--cw) - 190px)*99,190px)`), and below 0 it is a channelled spell, which empties.
+- Mouse pointers: T3 accepts `cursor:url(data:…)`, so `%img(…)` works there; always end with a system one (`,auto`).
+  T3 sets `cursor` with classes and, in its context menu, inline, so the gear needs `!important`. Leave out what
+  has a pointer with a meaning: `:disabled`, `[aria-disabled=true]`, `[class*=-resize]`, `[class*=-grab]`, text fields.
+- Icons cut into the stone: dark gold with `filter:var(--cut)` (a black edge above, a thin light one below). One that is
+  switched on keeps the bright gold, or it drowns in its own glow.
 
 ## T7 three-slice from the atlas rim, with no pseudo-element
 

@@ -61,7 +61,7 @@ sprite may be defined in one file only.
 
 ### Drawing 1.12 art: native size, whole pixels
 
-The `v*` groups (`vframes`, `vcontrols`, `vhud`, `vquest`, `vfx`, `vicons`) are 1x pixel art. `vzone` holds pieces baked from several of them (minimaps at 2x, the agent's frames, the quest log's rail) by `tools/make-hud-art.sh`. The `made` group holds what is not game art: `made/questlog-stone`, the Quest Log's list background, painted by an image model from the game's list pane and prepared by `tools/make-questlog-stone.mjs` (it is drawn with `%lft`, as tall as the pane, with `image-rendering:auto`).
+The `v*` groups (`vframes`, `vcontrols`, `vhud`, `vquest`, `vfx`, `vicons`) are 1x pixel art. `vzone` holds pieces baked from several of them (minimaps at 2x, the agent's frames, the quest log's rail) and the two mouse pointers, by `tools/make-hud-art.sh`. The `made` group holds what is not game art: `made/questlog-stone`, the Quest Log's list background, painted by an image model from the game's list pane and prepared by `tools/make-questlog-stone.mjs` (it is drawn with `%lft`, as tall as the pane, with `image-rendering:auto`).
 
 - **Draw it at k = 1** (one texture pixel to one CSS pixel), which is the macros' default for
   these groups. Never a fraction, never `h=`/`w=` that is not the native size.
@@ -308,12 +308,12 @@ painting's centre in painting widths: x from -.5 to .5, y from -.281 to .281.
 | `%leaves(c c)` | falling leaves in two colours |
 | `%rain(c)` | slanted streaks; needs the zone's own `zrn` (see `silverpine-forest.css`) |
 
-To add a zone: a line in the table of `tools/make-hud-art.sh` for `map-<zone>.png` (with the map's
-overlays in `tools/zone-overlays.txt`), `src/zones/<zone>.css`, and the `zone` on the version.
+To add a zone: a line in `tools/make-hud-art.sh` for `map-<zone>.png` (in the table of zone maps, with the
+map's overlays in `tools/zone-overlays.txt`, or in the table of minimap terrain, with its first tile and how many), `src/zones/<zone>.css`, and the `zone` on the version.
 
 - Animate only transforms and opacity. `common.css` stops all four layers under reduced motion.
 - A zone file may use 1,760 characters (`zones/own` in `src/budget.json`), and the largest version has
-  about 140 left of T3's 100,000. The build leaves out the keyframes a zone doesn't use.
+  about 560 left of T3's 100,000. The build leaves out the keyframes a zone doesn't use.
 - Without a graphics card any movement redraws the whole window: 16 to 20 frames a second with all four
   layers moving, 20 to 34 with only one, 60 with all of them standing still (Nightly, 1600x1000,
   software rendering). Stopping one of the four wins nothing.

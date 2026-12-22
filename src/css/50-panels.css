@@ -95,6 +95,12 @@ aside[data-thread-terminal-drawer]{
 }
 
 /* ---- right panel inside ---- */
+/* its toolbars' and title bar's icons are cut into the stone, as the quest log's (20-sidebar; asked for); one that is on is lit, on its glow */
+:is([data-surface-subheader],[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel])) button:enabled{
+  & svg.lucide{color:#b8901f!important;stroke-width:2px;filter:var(--cut)}
+  &[aria-pressed=true] svg.lucide{color:var(--g)!important}
+  &:hover svg.lucide{color:#fff!important}
+}
 [data-right-panel-tab-list] [class~=items-center]:not([data-active-tab]){align-items:flex-end}
 /* tabs: the generic 1.12 top tab, native 32 high, standing on the band */
 [data-active-tab]{

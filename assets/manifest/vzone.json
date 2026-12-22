@@ -26,6 +26,19 @@
   "notes": "several 1.12 textures baked into one"
  },
  {
+  "name": "gear",
+  "file": "assets/sprites/vzone/gear.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "from": "Interface/Cursor/Interact",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
   "name": "gnome",
   "file": "assets/sprites/vzone/gnome.png",
   "w": 232,
@@ -70,7 +83,7 @@
   "w": 384,
   "h": 384,
   "source": {
-   "from": "assets/wallpaper/vanilla/cthun-3840.jpg",
+   "from": "Textures/Minimap/Kalimdor",
    "made": "tools/make-hud-art.sh"
   },
   "kind": "sprite",
@@ -96,7 +109,7 @@
   "w": 384,
   "h": 384,
   "source": {
-   "from": "Interface/WorldMap/Duskwood",
+   "from": "Textures/Minimap/Azeroth",
    "made": "tools/make-hud-art.sh"
   },
   "kind": "sprite",
@@ -200,7 +213,7 @@
   "w": 384,
   "h": 384,
   "source": {
-   "from": "Interface/WorldMap/Redridge",
+   "from": "Textures/Minimap/Azeroth",
    "made": "tools/make-hud-art.sh"
   },
   "kind": "sprite",
@@ -239,7 +252,7 @@
   "w": 384,
   "h": 384,
   "source": {
-   "from": "Interface/WorldMap/Stormwind",
+   "from": "Textures/Minimap/Azeroth",
    "made": "tools/make-hud-art.sh"
   },
   "kind": "sprite",
@@ -252,7 +265,7 @@
   "w": 384,
   "h": 384,
   "source": {
-   "from": "Interface/WorldMap/Stranglethorn",
+   "from": "Textures/Minimap/Azeroth",
    "made": "tools/make-hud-art.sh"
   },
   "kind": "sprite",
@@ -330,7 +343,7 @@
   "w": 384,
   "h": 384,
   "source": {
-   "from": "Interface/WorldMap/Westfall",
+   "from": "Textures/Minimap/Azeroth",
    "made": "tools/make-hud-art.sh"
   },
   "kind": "sprite",
@@ -357,6 +370,19 @@
   "h": 40,
   "source": {
    "from": "vhud/minimap-tracking-border",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "point",
+  "file": "assets/sprites/vzone/point.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "from": "Interface/Cursor/Point",
    "made": "tools/make-hud-art.sh"
   },
   "kind": "sprite",

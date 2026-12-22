@@ -82,7 +82,7 @@
 }
 /* the tool strip's and footer's icons are cut into their stone and red: burnished gold, a dark edge above and a faint
    light one below, as carved metal, not a lit line (asked for); hover lights them white as before */
-& :is([data-slot=sidebar-group]:not([role]),[data-slot=sidebar-footer]) button svg.lucide{color:#b8901f!important;stroke-width:2px;filter:drop-shadow(0 -1px 0 #000e) drop-shadow(0 1px 0 #ffd79a3a)}
+& :is([data-slot=sidebar-group]:not([role]),[data-slot=sidebar-footer]) button svg.lucide{color:#b8901f!important;stroke-width:2px;filter:var(--cut)}
 & :is([data-slot=sidebar-group]:not([role]),[data-slot=sidebar-footer]) button:hover svg.lucide{color:#fff!important}
 /* the footer's icons fit inside the red button's face, not over its rims, 1 px left of and 1 px under the face's centre, where they read as centred on its lit art (asked for) */
 & [data-slot=sidebar-footer] button svg.lucide{width:12px;height:12px;stroke-width:2.6px;translate:-1px 1px}

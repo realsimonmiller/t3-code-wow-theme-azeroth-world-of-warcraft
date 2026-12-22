@@ -3,14 +3,14 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8497  of   8506  (9 left)
-  20-sidebar.css                                             10228  of  10229  (1 left)
+  00-base.css                                                 8834  of   8880  (46 left)
+  20-sidebar.css                                             10180  of  10180  (0 left)
   30-chat.css                                                 6331  of   6335  (4 left)
   35-worklog.css                                              1040  of   1040  (0 left)
   36-newthread.css                                             500  of    500  (0 left)
-  40-composer.css                                            11333  of  11339  (6 left)
-  45-cast-spells.css                                          5681  of   5681  (0 left)
-  50-panels.css                                               5880  of   5881  (1 left)
+  40-composer.css                                            11293  of  11300  (7 left)
+  45-cast-spells.css                                          3255  of   3260  (5 left)
+  50-panels.css                                               6164  of   6190  (26 left)
   55-player.css                                               2495  of   2496  (1 left)
   56-raid.css                                                 2416  of   2416  (0 left)
   60-overlays.css                                             7847  of   7849  (2 left)
@@ -35,33 +35,35 @@ Data URIs
   --u9 base/div#c (173x16, webp lossless)                      726
   --ua base/div#r (12x16, webp lossless)                       318
   --ub vcontrols/scroll-knob (16x16, webp lossless)            382
-  --uc vcontrols/scroll-up-disabled (16x16, webp lossless)     338
-  --ud vcontrols/scroll-down-disabled (16x16, webp lossles     314
-  --ue sb/rl (11x206, png)                                     609
-  --uf chat/rim (32x32, webp lossless)                         314
-  --ug chat/fill (128x128, webp q35)                          1302
-  --uh chat/log (48x93, webp lossless)                         370
-  --ui vcontrols/chat-input (272x32, png)                     1213
-  --uj cmp/xp-cell (51x10, webp lossless)                      362
-  --uk cmp/rec-m (40x43, png)                                  745
-  --ul vhud/performance-bar (16x64, webp lossless)             362
-  --um vhud/castbar-fill-success (64x8, webp lossless)         210
-  --un vhud/castbar-spark (32x32, webp lossless)               474
-  --uo vhud/castbar-fill (64x8, webp lossless)                 338
-  --up panels/tmid (64x25, png)                                805
-  --uq panels/band (128x42, webp q80)                          778
-  --ur ov/box (48x48, webp lossless)                           378
-  --us fx/rim (46x46, webp lossless)                           346
-  --ut vquest/quest-available (16x16, webp lossless)           322
-  --uu vquest/quest-active (16x16, webp lossless)              322
+  --uc vzone/point (32x32, webp lossless)                      730
+  --ud vzone/gear (32x32, webp lossless)                       742
+  --ue vcontrols/scroll-up-disabled (16x16, webp lossless)     338
+  --uf vcontrols/scroll-down-disabled (16x16, webp lossles     314
+  --ug sb/rl (11x206, png)                                     609
+  --uh chat/rim (32x32, webp lossless)                         314
+  --ui chat/fill (128x128, webp q35)                          1302
+  --uj chat/log (48x93, webp lossless)                         370
+  --uk vcontrols/chat-input (272x32, png)                     1213
+  --ul cmp/xp-cell (51x10, webp lossless)                      362
+  --um cmp/rec-m (40x43, png)                                  745
+  --un vhud/performance-bar (16x64, webp lossless)             362
+  --uo vhud/castbar-fill-success (64x8, webp lossless)         210
+  --up vhud/castbar-spark (32x32, webp lossless)               474
+  --uq vhud/castbar-fill (64x8, webp lossless)                 338
+  --ur panels/tmid (64x25, png)                                805
+  --us panels/band (128x42, webp q80)                          778
+  --ut ov/box (48x48, webp lossless)                           378
+  --uu fx/rim (46x46, webp lossless)                           346
+  --uv vquest/quest-available (16x16, webp lossless)           322
+  --uw vquest/quest-active (16x16, webp lossless)              322
   inline assets/fonts/azeroth-ui.woff2                        8852
-  data URIs in total                                         24861  of  24861  (0 left)
+  data URIs in total                                         26333  of  26333  (0 left)
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        99541  of 100000  (459 left)
-  budgets add up to 100000 (files 75108, data 24861, spare 31)
-  overruns taken from the spare: 0 of 31
+  css                                                        99120  of 100000  (880 left)
+  budgets add up to 100000 (files 73282, data 26333, spare 385)
+  overruns taken from the spare: 0 of 385
 
 Atlas
 ------------------------------------------------------------------------------------------

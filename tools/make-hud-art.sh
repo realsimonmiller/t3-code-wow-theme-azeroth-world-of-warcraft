@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
 # Bakes the parts of the HUD that are several game textures in one: assets/sprites/vzone/*.png and
-# assets/manifest/vzone.json. Needs ImageMagick 7 and the 1.12 Interface folder in assets/raw/vanilla
-# (not in this repository; the baked sprites are). Run from anywhere: tools/make-hud-art.sh
+# assets/manifest/vzone.json. Needs ImageMagick 7, the 1.12 Interface folder in assets/raw/vanilla and a second
+# package with the minimap terrain and the mouse pointers in assets/raw/complete (neither is in this repository; the baked
+# sprites are). Run from anywhere: tools/make-hud-art.sh
 #
-#   map-<version>.png  a minimap at 2x: the zone cut round out of the game's own zone map, the ring, the arrow
+#   map-<version>.png  a minimap at 2x: the zone cut round out of the game's own zone map or minimap terrain, the ring, the arrow
 #   elf.png gnome.png  an agent's portrait and bars, to lie under one of the target frames (vhud/target-frame*)
 #   studded.png        the target frame with the studded ring, moved to where the others have it in their file
 #   mmbtn.png mini.png the round minimap button on its dark disc, and the name plate's minimise button
+#   point.png gear.png the mouse pointers: the gauntlet, and the gear for what can be clicked
 #   fog.png            white fog with clear gaps, for the living zones
 #   rail.png           the quest log's right side rail as one strip: its top socket, then the rail four times
 set -euo pipefail
 cd "$(dirname "$0")/.."
-B=assets/raw/vanilla/png/Interface W=$B/WorldMap H=assets/sprites/vhud Z=assets/sprites/vzone
+B=assets/raw/vanilla/png/Interface W=$B/WorldMap L=assets/raw/complete/wow-ui/extra/minimap-tiles C=assets/raw/complete/wow-ui/png/Interface/Cursor H=assets/sprites/vhud Z=assets/sprites/vzone
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; mkdir -p "$Z"
 
 # a zone map is twelve 256 px tiles, 1002x668 of them used, and each explored area an overlay on it (tools/zone-overlays.txt)
@@ -42,28 +44,35 @@ done <<'EOF'
 andorhal WesternPlaguelands 220 402 470 100,100,100
 ashenvale Ashenvale 210 373 335 96,110,100
 durotar Durotar 210 545 290 92,95,100
-duskwood Duskwood 200 780 275 88,95,104
 hillsbrad-foothills Hilsbrad 220 400 310 95,105,100
 ironforge Ironforge 230 490 330 100,100,100
 loch-modan LochModan 210 476 110 98,105,100
 orgrimmar Ogrimmar 250 470 370 96,90,100
 orgrimmar-sunset Ogrimmar 230 500 390 100,100,100
-redridge-mountains Redridge 210 300 310 96,100,100
 scarlet-monastery Tirisfal 200 847 224 92,95,96
 silverpine-forest Silverpine 210 449 262 92,95,104
-stormwind Stormwind 270 440 250 100,100,100
-stranglethorn-vale Stranglethorn 200 594 108 100,110,100
 the-barrens Barrens 210 525 211 92,92,100
 thousand-needles Thousandneedles 210 462 359 98,100,97
 tirisfal-glades Tirisfal 210 590 368 90,95,104
 undercity Undercity 380 660 315 100,110,100
 undercity-throne-room Undercity 220 667 112 100,95,100
-westfall Westfall 220 571 215 94,95,100
 EOF
-# three places without a 1.12 map: a cut of the painting behind the interface
+# six places from the game's own minimap, terrain seen from above (256 px tiles named by column_row): map, its first column and
+# row and how many of each, then as above
+while read -r name map c r nc nr size x y mod; do
+  a=(); for j in $(seq 0 $((nr - 1))); do for i in $(seq 0 $((nc - 1))); do a+=("$L/$map/map$((c + i))_$((r + j)).png"); done; done
+  magick montage "${a[@]}" -tile "${nc}x" -geometry 256x256+0+0 "$T/l.png"; round "$name" "$T/l.png" "$size" "$x" "$y" "$mod"
+done <<'EOF'
+cthun Kalimdor 27 46 3 2 260 335 381 108,120,100
+duskwood Azeroth 33 51 3 2 260 321 181 120,100,106
+redridge-mountains Azeroth 35 48 2 3 270 314 366 100,100,100
+stormwind Azeroth 29 47 3 3 280 440 335 100,100,100
+stranglethorn-vale Azeroth 30 56 3 2 270 384 192 100,105,100
+westfall Azeroth 29 51 3 2 260 282 171 100,100,100
+EOF
+# two places without a 1.12 map: a cut of the painting behind the interface
 magick assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg -resize '3200x1800^' -gravity center -extent 3200x1800 "$T/p1.png"
 round hallowfall "$T/p1.png" 640 840 700 78,125,100 "-sigmoidal-contrast 4,45%"
-round cthun assets/wallpaper/vanilla/cthun-3840.jpg 1040 2290 1130 100,110,100
 round imperial-chamber assets/wallpaper/imperial-chamber-1920.jpg 480 966 770 105,120,100
 
 magick -size 64x64 xc:none -fill '#15110b' -draw 'circle 19,18.5 19,6' "$H/minimap-tracking-border.png" -compose over -composite -crop 40x40+0+0 +repage "png32:$Z/mmbtn.png"
@@ -87,6 +96,9 @@ for p in elf gnome; do
 done
 magick -size 232x100 xc:none "$H/target-frame-raremob.png" -geometry -37+8 -composite "png32:$Z/studded.png"
 
+# mouse pointers: the gauntlet and the gear, in 48 colours (no visible change, half the characters)
+magick "$C/Point.png" -channel RGBA +dither -colors 48 "png32:$Z/point.png"; magick "$C/Interact.png" -channel RGBA +dither -colors 48 "png32:$Z/gear.png"
+
 # the rail: 24 px with the scroll bar's socket, then four times the frame's own 206 px. The frame's last two columns, a soft
 # shadow and an empty one, stay out: the strip must be solid (see %rail in docs/build.md)
 magick assets/sprites/vframes/questlog.png -crop 29x24+320+72 +repage "$T/top.png"
@@ -96,9 +108,10 @@ magick "$T/top.png" "$T/mid.png" "$T/mid.png" "$T/mid.png" "$T/mid.png" -append 
 node - <<'JS'
 const fs = require("fs"), { execFileSync } = require("child_process"), dir = "assets/sprites/vzone";
 const zones = { andorhal: "WesternPlaguelands", "hillsbrad-foothills": "Hilsbrad", "loch-modan": "LochModan", orgrimmar: "Ogrimmar", "orgrimmar-sunset": "Ogrimmar", "redridge-mountains": "Redridge", "scarlet-monastery": "Tirisfal", "silverpine-forest": "Silverpine", "stranglethorn-vale": "Stranglethorn", "the-barrens": "Barrens", "thousand-needles": "Thousandneedles", "tirisfal-glades": "Tirisfal", "undercity-throne-room": "Undercity" };
-const own = { hallowfall: "assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg", cthun: "assets/wallpaper/vanilla/cthun-3840.jpg", "imperial-chamber": "assets/wallpaper/imperial-chamber-1920.jpg" };
-const from = { mmbtn: "vhud/minimap-tracking-border", mini: "Interface/Minimap/UI-Minimap-MinimizeButtonUp-Up", rail: "vframes/questlog, vframes/questlog-frame", fog: "assets/zone/fog.svg", studded: "vhud/target-frame-raremob" };
-const mapFrom = (z) => own[z] ?? `Interface/WorldMap/${zones[z] ?? z[0].toUpperCase() + z.slice(1)}`;
+const own = { hallowfall: "assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg", "imperial-chamber": "assets/wallpaper/imperial-chamber-1920.jpg" };
+const from = { mmbtn: "vhud/minimap-tracking-border", mini: "Interface/Minimap/UI-Minimap-MinimizeButtonUp-Up", rail: "vframes/questlog, vframes/questlog-frame", fog: "assets/zone/fog.svg", studded: "vhud/target-frame-raremob", point: "Interface/Cursor/Point", gear: "Interface/Cursor/Interact" };
+const land = { cthun: "Kalimdor", duskwood: "Azeroth", "redridge-mountains": "Azeroth", stormwind: "Azeroth", "stranglethorn-vale": "Azeroth", westfall: "Azeroth" };
+const mapFrom = (z) => land[z] ? `Textures/Minimap/${land[z]}` : own[z] ?? `Interface/WorldMap/${zones[z] ?? z[0].toUpperCase() + z.slice(1)}`;
 fs.writeFileSync("assets/manifest/vzone.json", JSON.stringify(fs.readdirSync(dir).filter((f) => f.endsWith(".png")).sort().map((f) => {
   const name = f.slice(0, -4), [w, h] = execFileSync("magick", ["identify", "-format", "%w %h", `${dir}/${f}`]).toString().split(" ").map(Number);
   return { name, file: `${dir}/${f}`, w, h, source: { from: name.startsWith("map-") ? mapFrom(name.slice(4)) : from[name] ?? "Interface/Glues/CharacterCreate/UI-CharacterCreate-Races", made: "tools/make-hud-art.sh" }, kind: "sprite", scale: name.startsWith("map-") ? 2 : 1, notes: "several 1.12 textures baked into one" };

@@ -1,9 +1,9 @@
 // Writes src/css/45-cast-spells.css from src/cast-spells.json: one timeline through every spell in the list, each
-// with its own 1.12 cast or channel time. A cast fills the bar left to right in yellow (--cw) and ends full green
-// (--gw), as 1.12 shows a finished cast; a channel starts full and drains right to left in green (--hw falling), as
-// CastingBarFrame.lua colours a channel (0, 1, 0). The spark is a layer of the bar at --cw + --hw (and pushed out of
-// sight by --gw). After each spell the bar holds for `hold`
-// seconds, as the game's flash and fade do, then the next one starts.
+// with its own 1.12 cast or channel time. One length, --cw, says it all (40-composer turns it into the bar): a cast
+// runs from 0 to 190px, the full bar, and on past it for as long as the bar holds, which shows as full green, as 1.12
+// shows a finished cast; a channel runs from -190px to 0, a green bar that drains right to left, as
+// CastingBarFrame.lua colours a channel (0, 1, 0), and stays empty while the bar holds. After each spell the bar holds
+// for `hold` seconds, as the game's flash and fade do, then the next one starts.
 //   node tools/make-cast-spells.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -16,26 +16,16 @@ const spells = src.spells.filter((s) => s.type === "cast" || s.type === "channel
 if (!spells.length) throw new Error("src/cast-spells.json: no cast or channel spells");
 
 const total = spells.reduce((t, s) => t + s.seconds + hold, 0);
-const pct = (t) => {
-  const p = (t / total) * 100;
-  return `${+p.toFixed(3)}%`;
-};
+const pct = (t, back = 0) => `${+(+((t / total) * 100).toFixed(2) - back).toFixed(3)}%`; // back: just before the next spell
 const q = (s) => JSON.stringify(s.name);
 
 let t = 0;
 const cast = [];
 const spell = [];
 for (const s of spells) {
-  const eps = total / 1e5;
-  const start = pct(t), end = pct(t + s.seconds), green = pct(t + s.seconds + eps), last = pct(t + s.seconds + hold - eps);
-  if (s.type === "cast") {
-    // fills left to right; when it is done the bar turns full green (--gw) and the spark leaves (1.12 SPELLCAST_STOP)
-    cast.push(`${start}{--cw:0;--gw:0}${end}{--cw:${W}px;--gw:0}${green},${last}{--cw:0;--gw:${W}px}`);
-  } else {
-    // starts full and drains right to left in green; when it runs out the bar is simply empty
-    // (--hw is set only here: held at 0 up to just before the channel, so it never ramps up across the casts between)
-    cast.push(`${pct(Math.max(0, t - eps))}{--hw:0}${start}{--cw:0;--gw:0;--hw:${W}px}${end},${last}{--cw:0;--gw:0;--hw:0}`);
-  }
+  const start = pct(t), end = pct(t + s.seconds), last = pct(t + s.seconds + hold, 0.001);
+  if (s.type === "cast") cast.push(`${start}{--cw:0}${last}{--cw:${Math.round((W * (s.seconds + hold)) / s.seconds)}px}`);
+  else cast.push(`${start}{--cw:-${W}px}${end},${last}{--cw:0}`);
   spell.push(`${start}{--sn:${q(s)}}`);
   t += s.seconds + hold;
 }
