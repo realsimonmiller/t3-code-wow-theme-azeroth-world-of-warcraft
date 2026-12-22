@@ -22,10 +22,11 @@ const q = (s) => JSON.stringify(s.name);
 let t = 0;
 const cast = [];
 const spell = [];
-for (const s of spells) {
+for (const [i, s] of spells.entries()) {
+  const next = spells[i + 1]?.type, idle = spells[i - 1]?.type === "channel"; // a cast after a channel starts where that one rests, at 0
   const start = pct(t), end = pct(t + s.seconds), last = pct(t + s.seconds + hold, 0.001);
-  if (s.type === "cast") cast.push(`${start}{--cw:0}${last}{--cw:${Math.round((W * (s.seconds + hold)) / s.seconds)}px}`);
-  else cast.push(`${start}{--cw:-${W}px}${end},${last}{--cw:0}`);
+  if (s.type === "cast") cast.push(`${idle ? "" : `${start}{--cw:0}`}${last}{--cw:${Math.round((W * (s.seconds + hold)) / s.seconds)}px}`);
+  else cast.push(`${start}{--cw:-${W}px}${end},${next === "cast" ? pct(t + s.seconds + hold) : last}{--cw:0}`);
   spell.push(`${start}{--sn:${q(s)}}`);
   t += s.seconds + hold;
 }

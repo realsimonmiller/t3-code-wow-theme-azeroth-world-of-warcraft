@@ -60,6 +60,7 @@ a demo page, the rules that make it read as the game, and a catalogue of all 748
 | Right panel | A book window with the game's tabs, its small icons cut into the stone; one that is switched on is lit gold |
 | Terminal | The chat frame with chat tabs |
 | Menus, tooltips, dialogs | The game's drop-down lists, tooltips and dialog boxes |
+| Text you select | The pop-up is a choice between quest rewards, each with its icon and name plate: the quill to cite (or quote code), in the gold of a chat link, and whisper pink for the side chat (or a comment) |
 | Mouse pointer | The game's gauntlet, and its gear over everything you can click. The text beam, the resize arrows and the grab hand stay your system's |
 | Settings | The options window: check boxes, drop-downs, sliders and panel buttons |
 

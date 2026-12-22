@@ -303,3 +303,13 @@ Hooks earlier notes or the theme used that neither 0.1.13 nor the nightly render
 - The sidebar's `Filter threads by project` button.
 - `[cmdk-item]` and `.xterm` (already gone in 0.1.11; `00-base.css` still names `.xterm` in its
   monospace rule, which costs nothing).
+
+## The pop-up on selected text (Nightly 0.1.18 and 0.1.16)
+
+- `div[role=toolbar].fixed`, a child of `body`; in the file viewer the same box also has `data-file-selection-toolbar`. Its
+  `aria-label` ("Selection actions") is translated, so don't match on it.
+- Buttons, told apart by their icon: `.lucide-quote` (Cite; Quote in a file), `.lucide-messages-square` (Ask in side chat),
+  `.lucide-message-circle` (Comment, in a file). A third, Read from here, comes when T3 can read aloud. Too long a selection
+  disables them, and Cite says "Shorten selection".
+- T3 measures the box and places it at the pointer, often on the text itself: any size works, but keep it small, and
+  nothing that points (a bubble's tail) will point at the right place.

@@ -313,7 +313,7 @@ map's overlays in `tools/zone-overlays.txt`, or in the table of minimap terrain,
 
 - Animate only transforms and opacity. `common.css` stops all four layers under reduced motion.
 - A zone file may use 1,760 characters (`zones/own` in `src/budget.json`), and the largest version has
-  about 560 left of T3's 100,000. The build leaves out the keyframes a zone doesn't use.
+  about 150 left of T3's 100,000. The build leaves out the keyframes a zone doesn't use.
 - Without a graphics card any movement redraws the whole window: 16 to 20 frames a second with all four
   layers moving, 20 to 34 with only one, 60 with all of them standing still (Nightly, 1600x1000,
   software rendering). Stopping one of the four wins nothing.

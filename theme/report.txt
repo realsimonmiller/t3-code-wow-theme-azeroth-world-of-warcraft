@@ -3,22 +3,22 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8834  of   8880  (46 left)
+  00-base.css                                                 8835  of   8841  (6 left)
   20-sidebar.css                                             10180  of  10180  (0 left)
-  30-chat.css                                                 6331  of   6335  (4 left)
-  35-worklog.css                                              1040  of   1040  (0 left)
+  30-chat.css                                                 6330  of   6336  (6 left)
+  35-worklog.css                                              1041  of   1041  (0 left)
   36-newthread.css                                             500  of    500  (0 left)
-  40-composer.css                                            11293  of  11300  (7 left)
-  45-cast-spells.css                                          3255  of   3260  (5 left)
-  50-panels.css                                               6164  of   6190  (26 left)
-  55-player.css                                               2495  of   2496  (1 left)
-  56-raid.css                                                 2416  of   2416  (0 left)
-  60-overlays.css                                             7847  of   7849  (2 left)
-  70-fx.css                                                   2564  of   2566  (2 left)
+  40-composer.css                                            11293  of  11299  (6 left)
+  45-cast-spells.css                                          3150  of   3150  (0 left)
+  50-panels.css                                               6164  of   6164  (0 left)
+  55-player.css                                               2494  of   2497  (3 left)
+  56-raid.css                                                 2415  of   2416  (1 left)
+  60-overlays.css                                             8349  of   8353  (4 left)
+  70-fx.css                                                   2585  of   2587  (2 left)
   75-milestones.css                                           4061  of   4065  (4 left)
-  80-agent.css                                                1555  of   1563  (8 left)
-  zones/common.css                                            2892  of   2892  (0 left)
-  zones/hallowfall.css                                        1360  of   1750  (390 left)
+  80-agent.css                                                1555  of   1558  (3 left)
+  zones/common.css                                            2893  of   2893  (0 left)
+  zones/hallowfall.css                                        1360  of   1749  (389 left)
 
 Data URIs
 ------------------------------------------------------------------------------------------
@@ -61,15 +61,15 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        99120  of 100000  (880 left)
-  budgets add up to 100000 (files 73282, data 26333, spare 385)
-  overruns taken from the spare: 0 of 385
+  css                                                        99538  of 100000  (462 left)
+  budgets add up to 100000 (files 73629, data 26333, spare 38)
+  overruns taken from the spare: 0 of 38
 
 Atlas
 ------------------------------------------------------------------------------------------
-  theme/wow-azeroth.webp   3804x2516 px, 1385 KB (1.35 MB), quality 96
+  theme/wow-azeroth.webp   3804x2516 px, 1389 KB (1.36 MB), quality 96
   decoded in memory: 36.5 MB (RGBA)
-  sprites: 161 (50 on the rim for T7), gutter 16 px
+  sprites: 162 (50 on the rim for T7), gutter 16 px
   wallpaper: 3200x1800 at 105,23 from assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg, mean colour #393f37
 
 Warnings

@@ -10,7 +10,7 @@
   background:#000 padding-box;backdrop-filter:none;border:11px solid #0000;border-image:var(--dlg);color:#fff;--card:#0000
 }
 /* tooltips, toasts, and right-click menus (the drop-down's MENU style, as on the unit frames): the tooltip border */
-[data-slot=tooltip-popup],[data-slot=toast-viewport]>div,[data-context-menu]{
+[data-slot=tooltip-popup],[data-slot=toast-viewport]>div,[data-context-menu],.fixed[role=toolbar]{
   background:#0c0c1a padding-box;backdrop-filter:none;border:5px solid #0000;border-image:var(--tip);color:#fff
 }
 /* dialogs, confirmations, the command palette and the settings window: the dialog box (StaticPopup, OptionsFrame) */
@@ -30,6 +30,14 @@
 [data-slot=toast-viewport]>div{
   & [data-slot=toast-title]{color:var(--g);font-weight:400}
   & [data-slot=toast-description]{color:#fff}
+}
+/* the pop-up on selected text (a reply: Cite, Ask in side chat; a file: Quote, Comment): a choice between quest rewards, each
+   with its icon and a name plate. The quill cites, in the gold of a chat link, which is what it leaves in the message box; what is
+   said aside is a whisper, in the game's whisper pink. Compact, and without a bubble's tail: T3 opens it on the text, at the pointer */
+.fixed[role=toolbar]{
+  & button{height:32px;padding:0 9px 0 2px;font:12px var(--f);color:var(--g);background:#0009!important;box-shadow:inset -1px -1px #fff3!important;&+button{color:#ff80ff}&:hover{color:#fff!important;box-shadow:inset 0 0 8px var(--g)!important}}
+  & svg{width:28px;height:28px;margin:0 3px 0 0;opacity:1;image-rendering:auto;background:%fit(vicons/battle-shout);& *{display:none}}
+  & .lucide-quote{background:%fit(vicons/quill)}
 }
 /* close buttons: UIPanelCloseButton (32 px, the X in its middle); dialogs place theirs in the corner socket below */
 :is([data-slot=dialog-popup] button[aria-label=Close],[data-slot=toast-close]){

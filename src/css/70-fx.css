@@ -60,7 +60,7 @@
   [data-slot=sidebar-wrapper]::after{animation:fxlh .52s ease-in-out 6 alternate}
   [data-v2-item-type=approval_request]::after,[data-slot=composer-banner-attachment]::after{animation:fxpg .7s ease-in-out infinite alternate}
   /* 5. Windows open as the game's frames do: a fast fade */
-  :is([data-slot=menu-popup],[data-context-menu],[data-slot=popover-popup],[data-slot=select-popup],[data-slot=tooltip-popup],[data-slot=dialog-popup],[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup])[data-open]{animation:fxin .15s ease-out}
+  :is([data-slot=menu-popup],[data-context-menu],[data-slot=popover-popup],[data-slot=select-popup],[data-slot=tooltip-popup],[data-slot=dialog-popup],[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup])[data-open],.fixed[role=toolbar]{animation:fxin .15s ease-out}
 }
 @media (prefers-reduced-motion:reduce){
   /* no motion: the text appears and goes in one step each, the star stays off */
