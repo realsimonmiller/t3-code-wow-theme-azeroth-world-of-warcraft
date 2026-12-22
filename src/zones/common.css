@@ -16,13 +16,14 @@ aside[data-thread-details-panel=inline]{
 /* T3's panel buttons on the ring: thread details is the plate's minimise button, the other two the game's round buttons.
    They hang on the map itself (--mm, its top right corner), not on where T3 has them: the desktop app's top bar is lower and
    ends further left than the browser's. With the right panel open beside the map, T3 splits them: the group with the thread
-   details button stays on the map, the other two go to the right panel's title bar and keep their look there */
+   details button stays on the map, the other two go to the right panel's title bar and keep their look there. The two
+   round ones stand equally far, 84px, from the map's centre (88px in and 77px down from --mm), so both rest on the ring */
 :root:has([data-thread-details-panel=inline]) [data-panel-layout-controls]:has([data-thread-panel-toggle]){
   & button{border-radius:50%!important}
   &>span,&::after{position:fixed;position-anchor:--mm;right:anchor(right);top:anchor(top)}
   &>:nth-child(1){translate:-3px -15px;& button{background:%mid(vzone/mini)!important;& svg{opacity:0}&:hover{filter:brightness(1.4)}}}
   &>:nth-child(n+2) button{width:40px;height:40px;background:%fit(vzone/mmbtn)!important;image-rendering:pixelated;& svg{width:14px;height:14px;margin:-3px 0 0 -2px}}
-  &>:nth-child(2){translate:-158px 19px}
+  &>:nth-child(2){translate:-141px 19px}
   &>:nth-child(3){translate:-151px 63px}
   /* the game's minimap ping on the "!" while a thread waits for you */
   &::after{content:"";translate:-16px 16px;width:64px;height:64px;pointer-events:none;background:#ffe14a;mask:%fit(vfx/minimap-ping) luminance;opacity:0;animation:var(--pg,none) 2.2s ease-out infinite}
