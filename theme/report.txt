@@ -3,12 +3,12 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8835  of   8841  (6 left)
+  00-base.css                                                 8866  of   8872  (6 left)
   20-sidebar.css                                             10180  of  10180  (0 left)
   30-chat.css                                                 6330  of   6336  (6 left)
   35-worklog.css                                              1041  of   1041  (0 left)
   36-newthread.css                                             500  of    500  (0 left)
-  40-composer.css                                            11293  of  11299  (6 left)
+  40-composer.css                                            11230  of  11236  (6 left)
   45-cast-spells.css                                          3150  of   3150  (0 left)
   50-panels.css                                               6164  of   6164  (0 left)
   55-player.css                                               2494  of   2497  (3 left)
@@ -61,9 +61,9 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        99538  of 100000  (462 left)
-  budgets add up to 100000 (files 73629, data 26333, spare 38)
-  overruns taken from the spare: 0 of 38
+  css                                                        99506  of 100000  (494 left)
+  budgets add up to 100000 (files 73597, data 26333, spare 70)
+  overruns taken from the spare: 0 of 70
 
 Atlas
 ------------------------------------------------------------------------------------------

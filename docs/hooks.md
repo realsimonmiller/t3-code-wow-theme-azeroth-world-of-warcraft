@@ -177,6 +177,9 @@ Right side: `[data-workspace-titlebar-controls]` > `[data-panel-layout-controls]
   thread details. The theme moves its second `span` onto the experience bar.
 - Question from the agent: `[data-slot="composer-banner"]` with `[data-slot="composer-banner-content"]`,
   options as `button[aria-pressed]`.
+- While a question is open T3 puts a `backdrop-filter` blur on `[data-chat-composer-main-surface]`. A blur holds
+  `position:fixed` children inside its box, so the agent's frame hid there and the conversation scrolled: the theme sets
+  `backdrop-filter:none`. `[data-pending-user-input-toggle]` in the composer means a question is waiting (no cast bar then).
 - `[data-slot="composer-context-strip"]` under the composer.
 - Slash and mention lists: `[data-composer-command-drawer]`.
 - The model menu: `[data-slot="popover-popup"][data-chat-composer-floating-layer]` with

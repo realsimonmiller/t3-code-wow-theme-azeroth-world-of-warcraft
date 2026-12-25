@@ -1,10 +1,10 @@
 {
-  "00-base": 8841,
+  "00-base": 8872,
   "20-sidebar": 10180,
   "30-chat": 6336,
   "35-worklog": 1041,
   "36-newthread": 500,
-  "40-composer": 11299,
+  "40-composer": 11236,
   "45-cast-spells": 3150,
   "50-panels": 6164,
   "55-player": 2497,
@@ -14,7 +14,7 @@
   "75-milestones": 4065,
   "80-agent": 1558,
   "data": 26333,
-  "spare": 38,
+  "spare": 70,
   "zones/common": 2893,
   "zones/own": 1749
 }

@@ -17,7 +17,6 @@
 /* (the nightly centres the new-thread composer with a column and a spacer in front of it, 0.1.13 with a row) */
 [data-chat-composer-overlay]{align-items:flex-end;justify-content:flex-end;&::before{display:none}}
 [data-chat-composer-stack] [class*=safe-area-inset-bottom]{display:none}
-[data-chat-composer-main-surface]{padding:0}
 /* T3's checkout / branch / access row goes above the edit box, on a dark band */
 [data-slot=composer-shell]{display:flex;flex-direction:column;&>div:last-child{order:-1}}
 
@@ -161,14 +160,15 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
   background:%fit(vfx/castbar-flash) border-box,%fit(vhud/castbar-border) border-box,%img(vhud/castbar-fill-success) 3px -1px/190px 11px no-repeat padding-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:screen,normal,normal,normal;
 }
 [data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]::after{
-  opacity:1;--sn:"Shadow Bolt";background-blend-mode:screen,normal,normal,normal;--gw:clamp(0px,(var(--cw) - 190px)*99,190px);--hw:max(var(--gw),-1*var(--cw));
+  opacity:1;transition:none;--sn:"Shadow Bolt";background-blend-mode:screen,normal,normal,normal;--gw:clamp(0px,(var(--cw) - 190px)*99,190px);--hw:max(var(--gw),-1*var(--cw));
   background:%img(vhud/castbar-spark) calc(max(var(--cw),var(--hw)) + var(--gw) - 13px) -11px/32px 32px no-repeat padding-box,%fit(vhud/castbar-border) border-box,%img(vhud/castbar-fill-success) 3px -1px/var(--hw) 11px no-repeat padding-box,%img(vhud/castbar-fill) 3px -1px/clamp(0px,var(--cw),190px) 11px no-repeat padding-box,linear-gradient(#0008,#0008) padding-box;
 }
 @media (prefers-reduced-motion:no-preference){
   /* the game: flash in 5 frames, then the whole bar fades in 20 */
   [data-chat-composer-body]::after{transition:opacity .33s linear .1s,content 0s .5s allow-discrete}
-  [data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]::after{transition:none}
 }
+/* a question for you: the agent waits, so nothing is cast (the bar would lie over the pop-up's foot) */
+[data-slot=composer-shell]:has([data-pending-user-input-toggle]) [data-chat-composer-body]::after{content:none}
 
 /* the question banner: a static pop-up like the approval (dialog border); fx draws its glow outside it */
 [data-slot=composer-banner]{

@@ -54,7 +54,9 @@ body{cursor:%img(vzone/point),auto}
 :is(:any-link,button,[role=button],[role=option],[role^=menuitem],[class*=cursor-pointer]):not(:disabled,[aria-disabled=true],[data-disabled],[class*=-resize],[class*=-grab]){cursor:%img(vzone/gear),pointer!important}
 /* the composer floats over the conversation: the world is repeated behind it, so scrolled text never shows through or under the bar;
    behind the composer's surface only, so a banner above it (the stash chip) floats over the conversation as in T3 */
-[data-chat-composer-main-surface]{position:relative}
+/* T3 blurs what is behind the box while a question is open; a blur here holds the agent's frame (80-agent, fixed) inside
+   the box, where it hides and makes the conversation scroll */
+[data-chat-composer-main-surface]{position:relative;padding:0;backdrop-filter:none}
 [data-chat-composer-main-surface]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;image-rendering:auto;background-color:%wallcolor();%wall()}
 code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mono)}
 ::selection{background:#6d5c0f;color:#fff}
