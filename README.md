@@ -4,6 +4,8 @@ T3 Code as the original World of Warcraft game screen, built from the game's own
 art instead of CSS imitations of it. Every frame, button, bar, icon and quest mark is the real
 texture, drawn at its original size and pixel-exact on high-density screens.
 
+https://github.com/user-attachments/assets/1bcc21ef-7b8f-4ee6-aa30-9f7251f03988
+
 ![A conversation in the Azeroth theme: Quest Complete as a turn ends, the minimap, the player frame with the agent's frame under it, and a reply with a divider](screenshots/thread.jpg)
 
 | | |
@@ -326,7 +328,9 @@ repository.
 ## Art
 
 This is a non-commercial fan project. World of Warcraft and all of its art are © Blizzard
-Entertainment. This project is not affiliated with or endorsed by Blizzard.
+Entertainment. This project is not affiliated with or endorsed by Blizzard. The trailer's music
+is "Elwynn Forest" by Jason Hayes, from Blizzard's own free samples of 2002, also © Blizzard
+Entertainment.
 
 - The interface art is the original 1.12 interface, cut with the texture coordinates from the
   game's own layout files and drawn as it is: not upscaled, not repainted. One piece is
