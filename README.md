@@ -88,14 +88,14 @@ throne rooms. Each has its own darkening so the panels stay easy to read.
 
 | | | |
 | --- | --- | --- |
-| ![Hallowfall](screenshots/versions/hallowfall.jpg) **Azeroth: Hallowfall** | ![Thousand Needles](screenshots/versions/thousand-needles.jpg) **Azeroth: Thousand Needles** | ![Westfall](screenshots/versions/westfall.jpg) **Azeroth: Westfall** |
-| ![Andorhal](screenshots/versions/andorhal.jpg) **Azeroth: Andorhal** | ![C'Thun](screenshots/versions/cthun.jpg) **Azeroth: C'Thun** | ![Imperial Chamber](screenshots/versions/imperial-chamber.jpg) **Azeroth: Imperial Chamber** |
-| ![Scarlet Monastery](screenshots/versions/scarlet-monastery.jpg) **Azeroth: Scarlet Monastery** | ![Silverpine Forest](screenshots/versions/silverpine-forest.jpg) **Azeroth: Silverpine Forest** | ![Stormwind](screenshots/versions/stormwind.jpg) **Azeroth: Stormwind** |
-| ![The Barrens](screenshots/versions/the-barrens.jpg) **Azeroth: The Barrens** | ![Undercity](screenshots/versions/undercity.jpg) **Azeroth: Undercity** | ![Undercity Throne Room](screenshots/versions/undercity-throne-room.jpg) **Azeroth: Undercity Throne Room** |
-| ![Ashenvale](screenshots/versions/ashenvale.jpg) **Azeroth: Ashenvale** | ![Duskwood](screenshots/versions/duskwood.jpg) **Azeroth: Duskwood** | ![Hillsbrad Foothills](screenshots/versions/hillsbrad-foothills.jpg) **Azeroth: Hillsbrad Foothills** |
-| ![Ironforge](screenshots/versions/ironforge.jpg) **Azeroth: Ironforge** | ![Orgrimmar](screenshots/versions/orgrimmar.jpg) **Azeroth: Orgrimmar** | ![Redridge Mountains](screenshots/versions/redridge-mountains.jpg) **Azeroth: Redridge Mountains** |
-| ![Loch Modan](screenshots/versions/loch-modan.jpg) **Azeroth: Loch Modan** | ![Tirisfal Glades](screenshots/versions/tirisfal-glades.jpg) **Azeroth: Tirisfal Glades** | ![Orgrimmar Sunset](screenshots/versions/orgrimmar-sunset.jpg) **Azeroth: Orgrimmar Sunset** |
-| ![Stranglethorn Vale](screenshots/versions/stranglethorn-vale.jpg) **Azeroth: Stranglethorn Vale** | ![Durotar](screenshots/versions/durotar.jpg) **Azeroth: Durotar** |  |
+| ![Hallowfall](screenshots/versions/hallowfall.jpg) **Azeroth: Hallowfall**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-hallowfall.zip) | ![Thousand Needles](screenshots/versions/thousand-needles.jpg) **Azeroth: Thousand Needles**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-thousand-needles.zip) | ![Westfall](screenshots/versions/westfall.jpg) **Azeroth: Westfall**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-westfall.zip) |
+| ![Andorhal](screenshots/versions/andorhal.jpg) **Azeroth: Andorhal**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-andorhal.zip) | ![C'Thun](screenshots/versions/cthun.jpg) **Azeroth: C'Thun**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-cthun.zip) | ![Imperial Chamber](screenshots/versions/imperial-chamber.jpg) **Azeroth: Imperial Chamber**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-imperial-chamber.zip) |
+| ![Scarlet Monastery](screenshots/versions/scarlet-monastery.jpg) **Azeroth: Scarlet Monastery**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-scarlet-monastery.zip) | ![Silverpine Forest](screenshots/versions/silverpine-forest.jpg) **Azeroth: Silverpine Forest**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-silverpine-forest.zip) | ![Stormwind](screenshots/versions/stormwind.jpg) **Azeroth: Stormwind**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-stormwind.zip) |
+| ![The Barrens](screenshots/versions/the-barrens.jpg) **Azeroth: The Barrens**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-the-barrens.zip) | ![Undercity](screenshots/versions/undercity.jpg) **Azeroth: Undercity**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-undercity.zip) | ![Undercity Throne Room](screenshots/versions/undercity-throne-room.jpg) **Azeroth: Undercity Throne Room**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-undercity-throne-room.zip) |
+| ![Ashenvale](screenshots/versions/ashenvale.jpg) **Azeroth: Ashenvale**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-ashenvale.zip) | ![Duskwood](screenshots/versions/duskwood.jpg) **Azeroth: Duskwood**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-duskwood.zip) | ![Hillsbrad Foothills](screenshots/versions/hillsbrad-foothills.jpg) **Azeroth: Hillsbrad Foothills**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-hillsbrad-foothills.zip) |
+| ![Ironforge](screenshots/versions/ironforge.jpg) **Azeroth: Ironforge**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-ironforge.zip) | ![Orgrimmar](screenshots/versions/orgrimmar.jpg) **Azeroth: Orgrimmar**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-orgrimmar.zip) | ![Redridge Mountains](screenshots/versions/redridge-mountains.jpg) **Azeroth: Redridge Mountains**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-redridge-mountains.zip) |
+| ![Loch Modan](screenshots/versions/loch-modan.jpg) **Azeroth: Loch Modan**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-loch-modan.zip) | ![Tirisfal Glades](screenshots/versions/tirisfal-glades.jpg) **Azeroth: Tirisfal Glades**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-tirisfal-glades.zip) | ![Orgrimmar Sunset](screenshots/versions/orgrimmar-sunset.jpg) **Azeroth: Orgrimmar Sunset**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-orgrimmar-sunset.zip) |
+| ![Stranglethorn Vale](screenshots/versions/stranglethorn-vale.jpg) **Azeroth: Stranglethorn Vale**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-stranglethorn-vale.zip) | ![Durotar](screenshots/versions/durotar.jpg) **Azeroth: Durotar**<br>[Download](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-durotar.zip) |  |
 
 Each version is its own pair of files in `theme/`: `wow-azeroth.json` (Hallowfall) and
 `wow-azeroth-<name>.json` for the others (`-westfall`, `-the-barrens`, `-orgrimmar-sunset` and so
@@ -172,15 +172,54 @@ window or with the right panel open, it hides.
 Needs T3 Code 0.1.11 or later (the theme is up to 99,900 characters of CSS; older versions stop
 at 50,000). The player frame needs a 0.1.14 nightly (see below).
 
-Copy a version's two files from `theme/` into T3's themes folder and pick it in Settings,
-Appearance (**Azeroth: Hallowfall** for the main one):
+**1. Download a version** (a zip of 1 to 2 MB, always the newest):
+
+[Hallowfall](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-hallowfall.zip) ·
+[Andorhal](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-andorhal.zip) ·
+[Ashenvale](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-ashenvale.zip) ·
+[C'Thun](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-cthun.zip) ·
+[Durotar](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-durotar.zip) ·
+[Duskwood](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-duskwood.zip) ·
+[Hillsbrad Foothills](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-hillsbrad-foothills.zip) ·
+[Imperial Chamber](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-imperial-chamber.zip) ·
+[Ironforge](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-ironforge.zip) ·
+[Loch Modan](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-loch-modan.zip) ·
+[Orgrimmar](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-orgrimmar.zip) ·
+[Orgrimmar Sunset](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-orgrimmar-sunset.zip) ·
+[Redridge Mountains](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-redridge-mountains.zip) ·
+[Scarlet Monastery](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-scarlet-monastery.zip) ·
+[Silverpine Forest](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-silverpine-forest.zip) ·
+[Stormwind](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-stormwind.zip) ·
+[Stranglethorn Vale](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-stranglethorn-vale.zip) ·
+[The Barrens](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-the-barrens.zip) ·
+[Thousand Needles](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-thousand-needles.zip) ·
+[Tirisfal Glades](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-tirisfal-glades.zip) ·
+[Undercity](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-undercity.zip) ·
+[Undercity Throne Room](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-undercity-throne-room.zip) ·
+[Westfall](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-westfall.zip)
+
+Or [all 23 in one zip](https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-all.zip) (23 MB). T3 has room for 20 of them, so copy only the ones you want.
+
+**2. Unpack it into T3's themes folder**, on the computer T3 Code runs on. The two files go straight into the
+folder, not into a folder of their own. Make the folder if it is not there.
+
+| | Themes folder | How to get there |
+| --- | --- | --- |
+| Mac | `~/.t3/userdata/themes` | Finder, **Go**, **Go to Folder**, paste the path |
+| Windows | `%USERPROFILE%\.t3\userdata\themes` | Paste the path in File Explorer's address bar |
+| Linux | `~/.t3/userdata/themes` | |
+
+**3. Pick it in T3** under Settings, Appearance (**Azeroth: Hallowfall** is the main one).
+
+To update, download it again and replace the two files.
+
+Steps 1 and 2 as one command on a Mac or Linux (for another version, change `hallowfall`):
 
 ```sh
-mkdir -p ~/.t3/userdata/themes
-cp theme/wow-azeroth.json theme/wow-azeroth.webp ~/.t3/userdata/themes/
-# another version, such as Duskwood (T3 has room for 20 of the 23):
-cp theme/wow-azeroth-duskwood.* ~/.t3/userdata/themes/
+curl -fL https://github.com/realsimonmiller/t3-code-wow-theme-azeroth-world-of-warcraft/releases/latest/download/azeroth-hallowfall.zip -o /tmp/azeroth.zip && unzip -o /tmp/azeroth.zip -d ~/.t3/userdata/themes
 ```
+
+If you have a copy of this repository, the same files are in `theme/`.
 
 ## Live bars: context, machine load, connection
 
