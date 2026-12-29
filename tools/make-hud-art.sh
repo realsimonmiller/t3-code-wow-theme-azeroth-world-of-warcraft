@@ -9,6 +9,7 @@
 #   studded.png        the target frame with the studded ring, moved to where the others have it in their file
 #   mmbtn.png mini.png the round minimap button on its dark disc, and the name plate's minimise button
 #   point.png gear.png the mouse pointers: the gauntlet, and the gear for what can be clicked
+#   debuff-*.png      a spell icon in the red debuff border, for each of T3's machine warnings
 #   fog.png            white fog with clear gaps, for the living zones
 #   rail.png           the quest log's right side rail as one strip: its top socket, then the rail four times
 set -euo pipefail
@@ -105,11 +106,17 @@ magick assets/sprites/vframes/questlog.png -crop 29x24+320+72 +repage "$T/top.pn
 magick assets/sprites/vframes/questlog-frame.png -crop 29x206+320+196 +repage "$T/mid.png"
 magick "$T/top.png" "$T/mid.png" "$T/mid.png" "$T/mid.png" "$T/mid.png" -append "png32:$Z/rail.png"
 
+# debuffs: T3's machine warnings on the player frame, a spell icon (its own rim cut off) in the game's red debuff border
+for d in cpu:Spell_Fire_Incinerate mem:Spell_Shadow_MindRot space:INV_Misc_Bag_07_Red slow:Spell_Nature_TimeStop; do
+  magick "$B/Icons/${d#*:}.png" -alpha off -crop 56x56+4+4 +repage -resize 64x64 \( "$B/Buttons/UI-Debuff-Border.png" -filter Lanczos -resize 64x64 \) -compose over -composite "png32:$Z/debuff-${d%%:*}.png"
+done
+
 node - <<'JS'
 const fs = require("fs"), { execFileSync } = require("child_process"), dir = "assets/sprites/vzone";
 const zones = { andorhal: "WesternPlaguelands", "hillsbrad-foothills": "Hilsbrad", "loch-modan": "LochModan", orgrimmar: "Ogrimmar", "orgrimmar-sunset": "Ogrimmar", "redridge-mountains": "Redridge", "scarlet-monastery": "Tirisfal", "silverpine-forest": "Silverpine", "stranglethorn-vale": "Stranglethorn", "the-barrens": "Barrens", "thousand-needles": "Thousandneedles", "tirisfal-glades": "Tirisfal", "undercity-throne-room": "Undercity" };
 const own = { hallowfall: "assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg", "imperial-chamber": "assets/wallpaper/imperial-chamber-1920.jpg" };
-const from = { mmbtn: "vhud/minimap-tracking-border", mini: "Interface/Minimap/UI-Minimap-MinimizeButtonUp-Up", rail: "vframes/questlog, vframes/questlog-frame", fog: "assets/zone/fog.svg", studded: "vhud/target-frame-raremob", point: "Interface/Cursor/Point", gear: "Interface/Cursor/Interact" };
+const debuff = { cpu: "Spell_Fire_Incinerate", mem: "Spell_Shadow_MindRot", slow: "Spell_Nature_TimeStop", space: "INV_Misc_Bag_07_Red" };
+const from = { ...Object.fromEntries(Object.entries(debuff).map(([k, v]) => [`debuff-${k}`, `Interface/Icons/${v}, Interface/Buttons/UI-Debuff-Border`])), mmbtn: "vhud/minimap-tracking-border", mini: "Interface/Minimap/UI-Minimap-MinimizeButtonUp-Up", rail: "vframes/questlog, vframes/questlog-frame", fog: "assets/zone/fog.svg", studded: "vhud/target-frame-raremob", point: "Interface/Cursor/Point", gear: "Interface/Cursor/Interact" };
 const land = { cthun: "Kalimdor", duskwood: "Azeroth", "redridge-mountains": "Azeroth", stormwind: "Azeroth", "stranglethorn-vale": "Azeroth", westfall: "Azeroth" };
 const mapFrom = (z) => land[z] ? `Textures/Minimap/${land[z]}` : own[z] ?? `Interface/WorldMap/${zones[z] ?? z[0].toUpperCase() + z.slice(1)}`;
 fs.writeFileSync("assets/manifest/vzone.json", JSON.stringify(fs.readdirSync(dir).filter((f) => f.endsWith(".png")).sort().map((f) => {

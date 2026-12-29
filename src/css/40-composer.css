@@ -46,20 +46,20 @@
    purple and the second half with the rested blue over it, from the left (a 1M window: 500k purple, 1M all blue) */
 :root:has(aside [aria-label^="Context: "]){--xf:none}
 /* (the details card would hold it: its paint containment, backdrop filter, isolation and its list's fade mask keep a
-   fixed child inside, and its aside, a layer like the composer's but earlier, would lay it under the bar) */
-aside :is(.dropdown-glass,[data-slot=scroll-area-viewport]):has([aria-label^="Context: "]){contain:none;backdrop-filter:none;isolation:auto;mask:none}
-aside:has([aria-label^="Context: "]){z-index:21}
+   fixed child inside, and its aside, a layer like the composer's but earlier, would lay it under the bar. The player frame, 55-player, needs the same) */
+aside :is(.dropdown-glass,[data-slot=scroll-area-viewport]):has([aria-label^="Context: "],[aria-label^="CPU: "]){contain:none;backdrop-filter:none;isolation:auto;mask:none}
+aside:has([aria-label^="Context: "],[aria-label^="CPU: "]){z-index:21}
 aside [aria-label^="Context: "]>span:nth-child(2){
   position:fixed;position-anchor:--xp;left:calc(anchor(left) + 6px);top:calc(anchor(top) - 10px);width:calc(2*anchor-size(width) - 24px);height:10px;
-  clip-path:inset(0 50% 0 0);container-type:inline-size;z-index:30;background:none;
+  clip-path:inset(0 50% 0 0);container-type:inline-size;z-index:30;background:none;visibility:visible;
+  &:hover+span{visibility:visible}
   &>span{background:%tile(cmp/xp-cell),%fit(vhud/xpbar-fill);&::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(100% - 50cqw);background:%tile(cmp/xp-cell),%fit(vhud/xpbar-fill-rested)}}
 }
 /* the panel no longer shows the context window, it is on the bar: its section folds away and only the meter stays seen
    (asked for); its numbers (241k / 1M) show on the bar while the mouse is on it, centred, as the game's bar text */
 aside section:has([aria-label^="Context: "]){height:0;min-height:0;margin:0;padding:0;border:0;visibility:hidden}
-aside [aria-label^="Context: "]>span:nth-child(2){visibility:visible;&:hover+span{visibility:visible}}
 aside [aria-label^="Context: "]>span:nth-child(3){position:fixed;position-anchor:--xp;left:calc(anchor(left) + 6px);top:calc(anchor(top) - 11px);width:calc(anchor-size(width) - 12px);z-index:32;pointer-events:none;
-  font:10px/16px var(--f);text-align:center;color:#fff;text-shadow:var(--sh)}
+  font:10px/16px var(--f);text-align:center;color:#fff}
 /* the meter leaves the composer's layer, so it would cover the gryphons' feet: the gryphons are drawn again over it,
    on the same spots, only while the real ones are shown */
 @container cl (width>=940px){[data-chat-composer-footer]{anchor-name:--xp,--gr}}
@@ -190,4 +190,4 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
   & kbd{background:none;border:0;color:#999;font:12px "Arial Narrow",Arial,sans-serif}
 }
 [data-slot=composer-banner-attachment]{margin-bottom:3px}
-[data-slot=composer-context-strip]{background:linear-gradient(90deg,#0000,#000b 10%,#000b 90%,#0000);margin:0 0 4px;padding:2px 16px;text-shadow:var(--sh);& *{color:var(--g)}}
+[data-slot=composer-context-strip]{background:linear-gradient(90deg,#0000,#000b 10%,#000b 90%,#0000);margin:0 0 4px;padding:2px 16px;& *{color:var(--g)}}

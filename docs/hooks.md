@@ -316,3 +316,13 @@ Hooks earlier notes or the theme used that neither 0.1.13 nor the nightly render
   disables them, and Cite says "Shorten selection".
 - T3 measures the box and places it at the pointer, often on the text itself: any size works, but keep it small, and
   nothing that points (a bubble's tail) will point at the right place.
+
+## Machine load rows and their warnings (0.1.18 and 0.1.19 nightlies, 28 Dec 2026)
+
+Thread details, **Machine load**: a grid with up to four `div[role=img][aria-label]` rows, each the trigger of its own
+tooltip: `CPU: `, `Memory: `, `Disk: ` (missing when T3 knows no disk) and `Disk I/O: `, which T3 draws only while it warns.
+A row holds its label, its track (not in Disk I/O) and its value. T3's level per row is `none`, `elevated` or `severe`; it shows only
+as a class on the value, `text-warning-foreground` or `text-error-foreground` (and `bg-warning` / `bg-error` on the track's
+fill). It follows waiting tasks, not the percentage: a CPU at 40 % can be severe. The theme draws the debuffs from that class
+(`55-player`). To see them without a busy machine, change the client's own code on its way to the browser, as
+the level comes from the server: in `ChatView-*.js` each is read as `p?.cpu`, `p?.memory`, `p?.disk` and `p?.io` (the letters differ per build).

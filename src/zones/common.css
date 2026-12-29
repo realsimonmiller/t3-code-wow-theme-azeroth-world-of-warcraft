@@ -8,7 +8,7 @@ aside[data-thread-details-panel=inline]{
   &::before,&::after{content:"";position:absolute;right:0;pointer-events:none}
   /* the map: ring, zone and arrow in one picture; quest marks for the threads that wait for you or are done */
   &::before{top:4px;width:192px;height:192px;background:var(--m1,none),var(--m2,none),%fit(vzone/map-ZONE)}
-  &::after{content:var(--zn);top:-14px;width:192px;height:32px;padding:2px 32px 0 22px;box-sizing:border-box;font:12px/24px var(--f);text-align:center;color:var(--g);text-shadow:var(--sh);background:linear-gradient(#000a,#000a) 22px 4px/166px 19px no-repeat,%fit(vhud/minimap-border-top)}
+  &::after{content:var(--zn);top:-14px;width:192px;height:32px;padding:2px 32px 0 22px;box-sizing:border-box;font:12px/24px var(--f);text-align:center;color:var(--g);background:linear-gradient(#000a,#000a) 22px 4px/166px 19px no-repeat,%fit(vhud/minimap-border-top)}
   &>[data-thread-details-card]{margin-top:172px}
 }
 :root:has([data-sidebar-row]:is([aria-label*=", Approval,"],[aria-label*=", Input,"],[aria-label*=", Request,"],[aria-label*=", Waiting,"])){--m1:%img(vquest/quest-available) 138px 40px/16px no-repeat;--pg:png}

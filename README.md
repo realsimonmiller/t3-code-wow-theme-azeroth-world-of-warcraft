@@ -229,7 +229,7 @@ the first two read T3's own meters in the thread details panel; the third reads 
 | Bar | Shows | Needs |
 | --- | --- | --- |
 | Experience bar | How much of the thread's context window is used | Thread details panel open, **Context window** ticked (T3 0.1.13 and later) |
-| Player frame | Free CPU as health, free memory as mana | Thread details panel open, **Machine load** ticked (0.1.14 nightlies) |
+| Player frame | Free CPU as health, free memory as mana, and a debuff for each of T3's warnings about the machine | Thread details panel open, **Machine load** ticked (0.1.14 nightlies) |
 | Latency meter | The connection to the machine running T3 | Nothing; always on |
 
 ### Turn them on
@@ -275,14 +275,27 @@ machine running T3 is:
 - **Health (green)** is the CPU left free, with the free share written on the bar ("35%").
 - **Mana (blue)** is the memory left free, also as a percentage.
 
-Both drain from the right as the machine fills up, like the game's bars. When T3 warns that the machine
-is under pressure, the bar turns yellow, then red. The name is the machine's own: the environment name
+Both drain from the right as the machine fills up, like the game's bars. The name is the machine's own: the environment name
 T3 shows under **Workspace** in the panel (a long name ends in "…"); it moves into the frame, so the
 Workspace row keeps only its icons. The portrait (a Hearthstone) and level 60 are fixed.
 
 It reads T3's **Machine load** in the thread details panel (see [Turn them on](#turn-them-on)), which
-so far only the 0.1.14 nightlies have, and the name from **Environment and worktree**. T3's disk row
-is not used.
+so far only the 0.1.14 nightlies have, and the name from **Environment and worktree**.
+
+![The player frame with four debuffs beside it: CPU busy, Low memory, Low disk space and Slow disk](screenshots/debuffs.png)
+
+When T3 warns that the machine is under pressure, the frame gets a debuff, as in the game: gold text
+when it starts, red with a glow when it is serious. Point at one for T3's own explanation.
+
+| Debuff | T3 says |
+| --- | --- |
+| CPU busy | Some tasks are waiting for a free CPU |
+| Low memory | Agents keep waiting while the system frees up memory |
+| Low disk space | The disk is running full; agents fail once it is |
+| Slow disk | Some tasks are waiting for disk reads or writes |
+
+They stand beside the frame, or under it when the window is too narrow for that.
+
 In a narrow window T3 shows thread details as a floating card instead of a side panel; there the
 frame and the experience bar stay T3's own small meters inside the card.
 

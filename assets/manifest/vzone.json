@@ -1,5 +1,57 @@
 [
  {
+  "name": "debuff-cpu",
+  "file": "assets/sprites/vzone/debuff-cpu.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "from": "Interface/Icons/Spell_Fire_Incinerate, Interface/Buttons/UI-Debuff-Border",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "debuff-mem",
+  "file": "assets/sprites/vzone/debuff-mem.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "from": "Interface/Icons/Spell_Shadow_MindRot, Interface/Buttons/UI-Debuff-Border",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "debuff-slow",
+  "file": "assets/sprites/vzone/debuff-slow.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "from": "Interface/Icons/Spell_Nature_TimeStop, Interface/Buttons/UI-Debuff-Border",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
+  "name": "debuff-space",
+  "file": "assets/sprites/vzone/debuff-space.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "from": "Interface/Icons/INV_Misc_Bag_07_Red, Interface/Buttons/UI-Debuff-Border",
+   "made": "tools/make-hud-art.sh"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "several 1.12 textures baked into one"
+ },
+ {
   "name": "elf",
   "file": "assets/sprites/vzone/elf.png",
   "w": 232,
