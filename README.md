@@ -54,7 +54,7 @@ a demo page, the rules that make it read as the game, and a catalogue of all 748
 | Composer | The chat edit box over the stone action bar, on the bottom edge of the window as in the game, with the gryphons and the experience bar; the model picker and access mode are the game's drop-downs |
 | Context window | The experience bar: purple up to half the window, the rested blue past half |
 | Machine load | The player frame at the quest log's corner: free CPU as health, free memory as mana, each with its percentage |
-| Agent | The target frame under your own: a night elf for Claude, a gnome for the rest, the model as its name and the reasoning effort as its border and level (see [The agent's frame](#the-agents-frame)) |
+| Agent | The target frame under your own: a portrait for each model, the model as its name and the reasoning effort as its border and level (see [The agent's frame](#the-agents-frame)) |
 | Thread details panel | The zone's minimap hangs over it, with quest marks for threads that wait for you (see [Living zones](#living-zones)) |
 | Subagents | Raid frames in the thread details panel's Lineage list: a tile per subagent in its model's class colour (Claude a druid, Codex a mage), the run time as health text, a gold rim and swing bar while it works ("Raid · in combat"), Dead when it failed, Offline when stopped, the raid's red cross to stop one |
 | Connection | The latency meter on the action bar: green, yellow while reconnecting, red when the connection failed |
@@ -150,9 +150,24 @@ that took T3 from 60 to about 20 frames a second.
 
 ![The agent's frame at Low, Medium, High, Extra High and Max effort, and at Max while it works](screenshots/agent-frame.png)
 
-Under the player frame stands the agent you talk to, as the game's target frame. The portrait is a
-night elf for Claude and a gnome for every other provider. The name is the model; the border and the
-level are its reasoning effort:
+Under the player frame stands the agent you talk to, as the game's target frame. The name is the
+model, and each family has its own portrait:
+
+![Nine portraits: Haiku, Sonnet, Opus, Fable, GPT, Gemini Flash, Argon and Carbon, and Grok](screenshots/agent-portraits.png)
+
+| Model | Portrait |
+| --- | --- |
+| Claude Opus, and any Claude not named here | Night elf |
+| Claude Sonnet | Night elf woman |
+| Claude Haiku | Night elf woman, as she looks in the game |
+| Claude Fable | Chicken |
+| Gemini Carbon and Pro | Undead |
+| Gemini Argon and Neon | Undead woman |
+| Gemini Flash and Hydrogen | Undead, as he looks in the game |
+| Grok | Troll |
+| GPT, and every other model | Gnome |
+
+The border and the level are its reasoning effort:
 
 | Effort | Border | Level |
 | --- | --- | --- |

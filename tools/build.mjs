@@ -452,7 +452,7 @@ function minify(css, file) {
 // Macros
 // ---------------------------------------------------------------------------------------
 const MACRO = /(?<![0-9.\w])%([a-z0-9]+)\(([^()]*)\)/g;
-const SPRITE_MACROS = new Set(["spr", "at", "mid", "fit", "fitpos", "rail", "top", "bot", "lft", "rgt", "v3", "h3", "x3", "y3", "img", "9", "9w", "tile", "w", "h", "n"]);
+const SPRITE_MACROS = new Set(["spr", "at", "cell", "mid", "fit", "fitpos", "rail", "top", "bot", "lft", "rgt", "v3", "h3", "x3", "y3", "img", "9", "9w", "tile", "w", "h", "n"]);
 const OTHER_MACROS = new Set(["wall", "wallcolor", "data"]);
 const EDGE_OF = { top: "T", bot: "B", lft: "L", rgt: "R" }; // the box edge a cap sits on
 
@@ -496,7 +496,7 @@ async function collect(name, args, where) {
   const wantUri = (id) => {
     if (!uris.has(id)) uris.set(id, { name: `--u${uris.size.toString(36)}` });
   };
-  if (name === "spr" || name === "at" || name === "mid" || name === "fit" || name === "fitpos") want(a.part, "free");
+  if (name === "spr" || name === "at" || name === "cell" || name === "mid" || name === "fit" || name === "fitpos") want(a.part, "free");
   else if (name === "x3" || name === "y3") {
     if (a.part) die(`${where}: %${name}() takes a whole sprite, not a part.`);
     const [p1, p2, ends] = name === "x3" ? ["l", "r", s.slice.left && s.slice.right] : ["t", "b", s.slice.top && s.slice.bottom];
@@ -911,7 +911,7 @@ async function main() {
     return it;
   };
   const layer = {
-    at: (p, k) => `${R} ${px(-p.x * k)} ${px(-p.y * k)}/${px(W * k)} auto`,
+    at: (p, k) => `${R} ${px(-p.x * k)} ${px(-p.y * k)}/${px(W * k)}`,
     fitpos: (p) => `${pcPos(p.x / (W - p.w), W / p.w)} ${pcPos(p.y / (H - p.h), H / p.h)}`,
     fit: (p) => `${R} ${pcPos(p.x / (W - p.w), W / p.w)} ${pcPos(p.y / (H - p.h), H / p.h)}/${pc(W / p.w)} ${pc(H / p.h)}`,
     top: (p, k) => `${R} ${pcPos(p.x / (W - p.w), W / p.w)} ${px(-(H - p.h) * k)}/${pc(W / p.w)} ${px(H * k)}`,
@@ -971,6 +971,12 @@ async function main() {
       }
       case "at":
         return layer.at(place(a, "free", where), k);
+      case "cell": {
+        // %cell(strip name first pitch): one cell of a strip at its own size, chosen by --name (first when it is unset)
+        const p = place(a, "free", where), [, name, first, pitch] = args.trim().split(/\s+/);
+        if (!/^[a-z-]+$/.test(name ?? "") || !(first >= 0) || !(pitch > 0)) die(`${where}: %cell(strip name first pitch) needs a custom property's name and two numbers; got ${args}.`);
+        return `${R} calc(${px(-p.x)} - var(--${name},${first})*${px(+pitch)}) ${px(-p.y)}/${px(W)}`;
+      }
       case "spr": {
         const p = place(a, "free", where);
         return `width:${px(p.w * k)};height:${px(p.h * k)};background:${layer.at(p, k)}`;
@@ -978,7 +984,7 @@ async function main() {
       case "mid": {
         // centred at its own size; only for boxes no larger than the sprite (plus the gutter)
         const p = place(a, "free", where);
-        return `${R} calc(50% + ${px((W / 2 - p.x - p.w / 2) * k)}) calc(50% + ${px((H / 2 - p.y - p.h / 2) * k)})/${px(W * k)} auto`;
+        return `${R} calc(50% + ${px((W / 2 - p.x - p.w / 2) * k)}) calc(50% + ${px((H / 2 - p.y - p.h / 2) * k)})/${px(W * k)}`;
       }
       case "fit":
         return layer.fit(place(a, "free", where));

@@ -5,8 +5,8 @@
 # sprites are). Run from anywhere: tools/make-hud-art.sh
 #
 #   map-<version>.png  a minimap at 2x: the zone cut round out of the game's own zone map or minimap terrain, the ring, the arrow
-#   elf.png gnome.png  an agent's portrait and bars, to lie under one of the target frames (vhud/target-frame*)
-#   studded.png        the target frame with the studded ring, moved to where the others have it in their file
+#   agent.png          the agent's frame as a strip of 232x100 cells, one every 234 px: nine portraits, each with the bars, then
+#                      the four borders (vhud/target-frame*) that lie over them; the studded one moved to where the others have it
 #   mmbtn.png mini.png the round minimap button on its dark disc, and the name plate's minimise button
 #   point.png gear.png the mouse pointers: the gauntlet, and the gear for what can be clicked
 #   debuff-*.png      a spell icon in the red debuff border, for each of T3's machine warnings
@@ -87,15 +87,25 @@ JS
 magick "$T/fog.png" -alpha extract \( -size 650x105 gradient:black-white -size 650x85 xc:white -append \) -compose multiply -composite "$T/a.png"
 magick -size 650x190 xc:white "$T/a.png" -alpha off -compose CopyOpacity -composite "png32:$Z/fog.png"
 
-# portraits: the character screen's race pictures (night elf, gnome)
-R=$B/Glues/CharacterCreate/UI-CharacterCreate-Races.png
-magick "$R" -crop 64x64+192+0 +repage "$T/elf.png"; magick "$R" -crop 64x64+128+0 +repage "$T/gnome.png"
-for p in elf gnome; do
-  magick -size 232x100 xc:none -fill black -draw 'rectangle 6,22 125,64' \
+# the agent's frame. Portraits: the character screen's painted races (by their place in the sheet), the game's own faces before a
+# character has loaded, and a spell icon without its rim. The order is what 80-agent's --a (0 to 8) and --b (9 to 12) count
+R=$B/Glues/CharacterCreate/UI-CharacterCreate-Races.png; a=()
+for p in 128+0 192+0 192+128 Female-NightElf Spell_Magic_PolymorphChicken 64+64 64+192 Male-Scourge 128+64; do
+  case $p in
+    [0-9]*) magick "$R" -crop "64x64+$p" +repage -crop 56x56+4+4 +repage -resize 64x64 "$T/p.png" ;;
+    *ale-*) cp "$B/CharacterFrame/TemporaryPortrait-$p.png" "$T/p.png" ;;
+    *) magick "$B/Icons/$p.png" -crop 56x56+4+4 +repage -resize 64x64 "$T/p.png" ;;
+  esac
+  magick -size 234x100 xc:none -fill black -draw 'rectangle 6,22 125,64' -draw 'circle 158,44 158,13' \
     \( "$H/statusbar-health.png" -resize '119x12!' \) -geometry +7+41 -composite \( "$H/statusbar-mana.png" -resize '119x12!' \) -geometry +7+52 -composite \
-    \( "$T/$p.png" -crop 56x56+4+4 +repage -resize 64x64 \( -size 64x64 xc:none -fill white -draw 'circle 32,32 32,1' \) -compose DstIn -composite \) -compose over -geometry +126+12 -composite "png32:$Z/$p.png"
+    \( "$T/p.png" -alpha set \( -size 64x64 xc:none -fill white -draw 'circle 32,32 32,1' \) -compose DstIn -composite \) -compose over -geometry +126+12 -composite "png32:$T/a${#a[@]}.png"
+  a+=("$T/a${#a[@]}.png")
 done
-magick -size 232x100 xc:none "$H/target-frame-raremob.png" -geometry -37+8 -composite "png32:$Z/studded.png"
+magick -size 232x100 xc:none "$H/target-frame-raremob.png" -geometry -37+8 -composite "png32:$T/studded.png"
+for f in "$H/target-frame.png" "$T/studded.png" "$H/target-frame-rare.png" "$H/target-frame-elite.png"; do
+  magick "$f" -background none -extent 234x100 "png32:$T/a${#a[@]}.png"; a+=("$T/a${#a[@]}.png")
+done
+magick "${a[@]}" -background none +append +repage "png32:$Z/agent.png"
 
 # mouse pointers: the gauntlet and the gear, in 48 colours (no visible change, half the characters)
 magick "$C/Point.png" -channel RGBA +dither -colors 48 "png32:$Z/point.png"; magick "$C/Interact.png" -channel RGBA +dither -colors 48 "png32:$Z/gear.png"
@@ -116,7 +126,7 @@ const fs = require("fs"), { execFileSync } = require("child_process"), dir = "as
 const zones = { andorhal: "WesternPlaguelands", "hillsbrad-foothills": "Hilsbrad", "loch-modan": "LochModan", orgrimmar: "Ogrimmar", "orgrimmar-sunset": "Ogrimmar", "redridge-mountains": "Redridge", "scarlet-monastery": "Tirisfal", "silverpine-forest": "Silverpine", "stranglethorn-vale": "Stranglethorn", "the-barrens": "Barrens", "thousand-needles": "Thousandneedles", "tirisfal-glades": "Tirisfal", "undercity-throne-room": "Undercity" };
 const own = { hallowfall: "assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg", "imperial-chamber": "assets/wallpaper/imperial-chamber-1920.jpg" };
 const debuff = { cpu: "Spell_Fire_Incinerate", mem: "Spell_Shadow_MindRot", slow: "Spell_Nature_TimeStop", space: "INV_Misc_Bag_07_Red" };
-const from = { ...Object.fromEntries(Object.entries(debuff).map(([k, v]) => [`debuff-${k}`, `Interface/Icons/${v}, Interface/Buttons/UI-Debuff-Border`])), mmbtn: "vhud/minimap-tracking-border", mini: "Interface/Minimap/UI-Minimap-MinimizeButtonUp-Up", rail: "vframes/questlog, vframes/questlog-frame", fog: "assets/zone/fog.svg", studded: "vhud/target-frame-raremob", point: "Interface/Cursor/Point", gear: "Interface/Cursor/Interact" };
+const from = { ...Object.fromEntries(Object.entries(debuff).map(([k, v]) => [`debuff-${k}`, `Interface/Icons/${v}, Interface/Buttons/UI-Debuff-Border`])), mmbtn: "vhud/minimap-tracking-border", mini: "Interface/Minimap/UI-Minimap-MinimizeButtonUp-Up", rail: "vframes/questlog, vframes/questlog-frame", fog: "assets/zone/fog.svg", agent: "Interface/Glues/CharacterCreate/UI-CharacterCreate-Races, Interface/CharacterFrame/TemporaryPortrait-*, Interface/Icons/Spell_Magic_PolymorphChicken, vhud/target-frame*", point: "Interface/Cursor/Point", gear: "Interface/Cursor/Interact" };
 const land = { cthun: "Kalimdor", duskwood: "Azeroth", "redridge-mountains": "Azeroth", stormwind: "Azeroth", "stranglethorn-vale": "Azeroth", westfall: "Azeroth" };
 const mapFrom = (z) => land[z] ? `Textures/Minimap/${land[z]}` : own[z] ?? `Interface/WorldMap/${zones[z] ?? z[0].toUpperCase() + z.slice(1)}`;
 fs.writeFileSync("assets/manifest/vzone.json", JSON.stringify(fs.readdirSync(dir).filter((f) => f.endsWith(".png")).sort().map((f) => {

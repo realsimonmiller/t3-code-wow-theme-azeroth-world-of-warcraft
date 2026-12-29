@@ -1,8 +1,8 @@
 {
  "atlas": {
   "width": 3804,
-  "height": 2520,
-  "bytes": 1438678,
+  "height": 2632,
+  "bytes": 1461508,
   "gutter": 16
  },
  "wallpaper": {
@@ -14,8 +14,8 @@
  },
  "sprites": {
   "base/drop#c": {
-   "x": 1115,
-   "y": 2435,
+   "x": 635,
+   "y": 2551,
    "w": 78,
    "h": 28,
    "edge": null,
@@ -54,8 +54,8 @@
    "density": 1
   },
   "fx/bossbanner-bgbanner-mid": {
-   "x": 1203,
-   "y": 2239,
+   "x": 707,
+   "y": 2355,
    "w": 440,
    "h": 64,
    "edge": null,
@@ -70,16 +70,16 @@
    "density": 1
   },
   "fx/bossbanner-skullcircle": {
-   "x": 1806,
-   "y": 2355,
+   "x": 1326,
+   "y": 2471,
    "w": 44,
    "h": 44,
    "edge": null,
    "density": 1
   },
   "fx/bossbanner-skullspikes": {
-   "x": 1137,
-   "y": 2239,
+   "x": 641,
+   "y": 2355,
    "w": 50,
    "h": 66,
    "edge": null,
@@ -119,7 +119,7 @@
   },
   "fx/levelup-bar-gold@T": {
    "x": 45,
-   "y": 2513,
+   "y": 2625,
    "w": 418,
    "h": 7,
    "edge": "bottom",
@@ -142,8 +142,8 @@
    "density": 1
   },
   "made/shelf-bar#c": {
-   "x": 1286,
-   "y": 2355,
+   "x": 806,
+   "y": 2471,
    "w": 504,
    "h": 44,
    "edge": null,
@@ -166,8 +166,8 @@
    "density": 2
   },
   "panels/foot#c": {
-   "x": 105,
-   "y": 2483,
+   "x": 2820,
+   "y": 2551,
    "w": 316,
    "h": 14,
    "edge": null,
@@ -270,16 +270,16 @@
    "density": 1
   },
   "sb/moon": {
-   "x": 1225,
-   "y": 2355,
+   "x": 745,
+   "y": 2471,
    "w": 45,
    "h": 45,
    "edge": null,
    "density": 1
   },
   "sb/plate#c": {
-   "x": 969,
-   "y": 2435,
+   "x": 489,
+   "y": 2551,
    "w": 130,
    "h": 28,
    "edge": null,
@@ -302,48 +302,48 @@
    "density": 1
   },
   "sb/sel": {
-   "x": 2036,
-   "y": 2435,
+   "x": 1556,
+   "y": 2551,
    "w": 128,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "sb/selg": {
-   "x": 2180,
-   "y": 2435,
+   "x": 1700,
+   "y": 2551,
    "w": 128,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "sb/x": {
-   "x": 3157,
-   "y": 2355,
+   "x": 2677,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "sb/xd": {
-   "x": 3205,
-   "y": 2355,
+   "x": 2725,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "sb/xh": {
-   "x": 3253,
-   "y": 2355,
+   "x": 2773,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vcontrols/chat-tab#c": {
-   "x": 105,
-   "y": 2435,
+   "x": 2821,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
@@ -366,56 +366,56 @@
    "density": 1
   },
   "vcontrols/checkbox-check": {
-   "x": 153,
-   "y": 2435,
+   "x": 2869,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vcontrols/checkbox-highlight-alpha": {
-   "x": 201,
-   "y": 2435,
+   "x": 2917,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vcontrols/checkbox-up": {
-   "x": 249,
-   "y": 2435,
+   "x": 2965,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vcontrols/close-down": {
-   "x": 297,
-   "y": 2435,
+   "x": 3013,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vcontrols/close-highlight-alpha": {
-   "x": 345,
-   "y": 2435,
+   "x": 3061,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vcontrols/close-up": {
-   "x": 393,
-   "y": 2435,
+   "x": 3109,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vcontrols/dialog-button-disabled#c": {
-   "x": 1353,
-   "y": 2435,
+   "x": 873,
+   "y": 2551,
    "w": 104,
    "h": 23,
    "edge": null,
@@ -438,8 +438,8 @@
    "density": 1
   },
   "vcontrols/dialog-button-down#c": {
-   "x": 1473,
-   "y": 2435,
+   "x": 993,
+   "y": 2551,
    "w": 104,
    "h": 23,
    "edge": null,
@@ -462,16 +462,16 @@
    "density": 1
   },
   "vcontrols/dialog-button-highlight-alpha": {
-   "x": 1209,
-   "y": 2435,
+   "x": 729,
+   "y": 2551,
    "w": 128,
    "h": 23,
    "edge": null,
    "density": 1
   },
   "vcontrols/dialog-button-up#c": {
-   "x": 1593,
-   "y": 2435,
+   "x": 1113,
+   "y": 2551,
    "w": 104,
    "h": 23,
    "edge": null,
@@ -494,112 +494,112 @@
    "density": 1
   },
   "vcontrols/expand-arrow": {
-   "x": 2756,
-   "y": 2435,
+   "x": 2276,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/horizontal-break": {
-   "x": 2677,
-   "y": 2355,
+   "x": 2197,
+   "y": 2471,
    "w": 256,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vcontrols/listbox-highlight-alpha": {
-   "x": 2324,
-   "y": 2435,
+   "x": 1844,
+   "y": 2551,
    "w": 128,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/minus-down": {
-   "x": 2788,
-   "y": 2435,
+   "x": 2308,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/minus-up": {
-   "x": 2820,
-   "y": 2435,
+   "x": 2340,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/mouse-highlight-alpha": {
-   "x": 441,
-   "y": 2435,
+   "x": 3157,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vcontrols/plus-down": {
-   "x": 2852,
-   "y": 2435,
+   "x": 2372,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/plus-highlight-alpha": {
-   "x": 2884,
-   "y": 2435,
+   "x": 2404,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/plus-up": {
-   "x": 2916,
-   "y": 2435,
+   "x": 2436,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/quest-title-highlight-alpha": {
-   "x": 2468,
-   "y": 2435,
+   "x": 1988,
+   "y": 2551,
    "w": 128,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/questlog-title-highlight-alpha": {
-   "x": 2612,
-   "y": 2435,
+   "x": 2132,
+   "y": 2551,
    "w": 128,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/radio-checked": {
-   "x": 2948,
-   "y": 2435,
+   "x": 2468,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/radio-normal": {
-   "x": 2980,
-   "y": 2435,
+   "x": 2500,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/red-button-disabled#c": {
-   "x": 1713,
-   "y": 2435,
+   "x": 1233,
+   "y": 2551,
    "w": 56,
    "h": 22,
    "edge": null,
@@ -622,8 +622,8 @@
    "density": 1
   },
   "vcontrols/red-button-down#c": {
-   "x": 1785,
-   "y": 2435,
+   "x": 1305,
+   "y": 2551,
    "w": 56,
    "h": 22,
    "edge": null,
@@ -646,8 +646,8 @@
    "density": 1
   },
   "vcontrols/red-button-highlight-alpha#c": {
-   "x": 1857,
-   "y": 2435,
+   "x": 1377,
+   "y": 2551,
    "w": 56,
    "h": 22,
    "edge": null,
@@ -670,8 +670,8 @@
    "density": 1
   },
   "vcontrols/red-button-up#c": {
-   "x": 1929,
-   "y": 2435,
+   "x": 1449,
+   "y": 2551,
    "w": 56,
    "h": 22,
    "edge": null,
@@ -694,64 +694,64 @@
    "density": 1
   },
   "vcontrols/scroll-down-disabled": {
-   "x": 3012,
-   "y": 2435,
+   "x": 2532,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/scroll-down-down": {
-   "x": 3044,
-   "y": 2435,
+   "x": 2564,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/scroll-down-up": {
-   "x": 3076,
-   "y": 2435,
+   "x": 2596,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/scroll-up-disabled": {
-   "x": 3108,
-   "y": 2435,
+   "x": 2628,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/scroll-up-down": {
-   "x": 3140,
-   "y": 2435,
+   "x": 2660,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/scroll-up-up": {
-   "x": 3172,
-   "y": 2435,
+   "x": 2692,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/slider-thumb": {
-   "x": 489,
-   "y": 2435,
+   "x": 3205,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vcontrols/tab-active#c": {
-   "x": 537,
-   "y": 2435,
+   "x": 3253,
+   "y": 2471,
    "w": 32,
    "h": 32,
    "edge": null,
@@ -774,8 +774,8 @@
    "density": 1
   },
   "vcontrols/tab-inactive#c": {
-   "x": 585,
-   "y": 2435,
+   "x": 105,
+   "y": 2551,
    "w": 32,
    "h": 32,
    "edge": null,
@@ -798,32 +798,32 @@
    "density": 1
   },
   "vframes/chat-bubble-tail": {
-   "x": 633,
-   "y": 2435,
+   "x": 153,
+   "y": 2551,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vframes/dialog-corner": {
-   "x": 681,
-   "y": 2435,
+   "x": 201,
+   "y": 2551,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vframes/dialog-header": {
-   "x": 1659,
-   "y": 2239,
+   "x": 1163,
+   "y": 2355,
    "w": 256,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vframes/dialog-header-3#c": {
-   "x": 2514,
-   "y": 2355,
+   "x": 2034,
+   "y": 2471,
    "w": 91,
    "h": 40,
    "edge": null,
@@ -846,8 +846,8 @@
    "density": 1
   },
   "vfx/castbar-flash": {
-   "x": 1931,
-   "y": 2239,
+   "x": 1435,
+   "y": 2355,
    "w": 256,
    "h": 64,
    "edge": null,
@@ -886,8 +886,8 @@
    "density": 1
   },
   "vhud/actionbar-perf": {
-   "x": 2394,
-   "y": 2355,
+   "x": 1914,
+   "y": 2471,
    "w": 46,
    "h": 43,
    "edge": null,
@@ -902,136 +902,112 @@
    "density": 1
   },
   "vhud/actionbar-slot": {
-   "x": 2456,
-   "y": 2355,
+   "x": 1976,
+   "y": 2471,
    "w": 42,
    "h": 43,
    "edge": null,
    "density": 1
   },
   "vhud/actionbar-slots12": {
-   "x": 1866,
-   "y": 2355,
+   "x": 1386,
+   "y": 2471,
    "w": 512,
    "h": 43,
    "edge": null,
    "density": 1
   },
   "vhud/button-highlight-square": {
-   "x": 2475,
-   "y": 2239,
+   "x": 1979,
+   "y": 2355,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vhud/castbar-border": {
-   "x": 2203,
-   "y": 2239,
+   "x": 1707,
+   "y": 2355,
    "w": 256,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vhud/gryphon-left": {
-   "x": 849,
-   "y": 2239,
+   "x": 353,
+   "y": 2355,
    "w": 128,
    "h": 76,
    "edge": null,
    "density": 1
   },
   "vhud/gryphon-right": {
-   "x": 993,
-   "y": 2239,
+   "x": 497,
+   "y": 2355,
    "w": 128,
    "h": 76,
    "edge": null,
    "density": 1
   },
   "vhud/minimap-border-top": {
-   "x": 2949,
-   "y": 2355,
+   "x": 2469,
+   "y": 2471,
    "w": 192,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vhud/player-frame": {
-   "x": 2117,
-   "y": 1839,
+   "x": 105,
+   "y": 2355,
    "w": 232,
    "h": 100,
    "edge": null,
    "density": 1
   },
   "vhud/quickslot-depress": {
-   "x": 2555,
-   "y": 2239,
+   "x": 2059,
+   "y": 2355,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vhud/skull": {
-   "x": 729,
-   "y": 2435,
+   "x": 249,
+   "y": 2551,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vhud/statusbar-health": {
-   "x": 437,
-   "y": 2483,
+   "x": 3152,
+   "y": 2551,
    "w": 64,
    "h": 8,
    "edge": null,
    "density": 1
   },
   "vhud/statusbar-mana": {
-   "x": 517,
-   "y": 2483,
+   "x": 3232,
+   "y": 2551,
    "w": 64,
    "h": 8,
    "edge": null,
    "density": 1
   },
-  "vhud/target-frame": {
-   "x": 2365,
-   "y": 1839,
-   "w": 232,
-   "h": 100,
-   "edge": null,
-   "density": 1
-  },
-  "vhud/target-frame-elite": {
-   "x": 2613,
-   "y": 1839,
-   "w": 232,
-   "h": 100,
-   "edge": null,
-   "density": 1
-  },
-  "vhud/target-frame-rare": {
-   "x": 2861,
-   "y": 1839,
-   "w": 232,
-   "h": 100,
-   "edge": null,
-   "density": 1
-  },
   "vhud/xpbar-fill": {
-   "x": 597,
-   "y": 2483,
+   "x": 105,
+   "y": 2599,
    "w": 64,
    "h": 8,
    "edge": null,
    "density": 1
   },
   "vhud/xpbar-fill-rested": {
-   "x": 677,
-   "y": 2483,
+   "x": 185,
+   "y": 2599,
    "w": 64,
    "h": 8,
    "edge": null,
@@ -1054,71 +1030,71 @@
    "density": 1
   },
   "vicons/anvil": {
-   "x": 2635,
-   "y": 2239,
+   "x": 2139,
+   "y": 2355,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vicons/arcane-intellect": {
-   "x": 2715,
-   "y": 2239,
+   "x": 2219,
+   "y": 2355,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vicons/attach-note": {
-   "x": 2795,
-   "y": 2239,
+   "x": 2299,
+   "y": 2355,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vicons/battle-shout": {
-   "x": 2875,
-   "y": 2239,
+   "x": 2379,
+   "y": 2355,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vicons/eye": {
-   "x": 2955,
-   "y": 2239,
+   "x": 2459,
+   "y": 2355,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vicons/gear": {
-   "x": 3035,
-   "y": 2239,
+   "x": 2539,
+   "y": 2355,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vicons/gears": {
-   "x": 3115,
-   "y": 2239,
+   "x": 2619,
+   "y": 2355,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vicons/gem-legendary": {
-   "x": 3195,
-   "y": 2239,
+   "x": 2699,
+   "y": 2355,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vicons/hearthstone": {
-   "x": 105,
+   "x": 2779,
    "y": 2355,
    "w": 64,
    "h": 64,
@@ -1126,7 +1102,7 @@
    "density": 1
   },
   "vicons/horn": {
-   "x": 185,
+   "x": 2859,
    "y": 2355,
    "w": 64,
    "h": 64,
@@ -1134,7 +1110,7 @@
    "density": 1
   },
   "vicons/quill": {
-   "x": 265,
+   "x": 2939,
    "y": 2355,
    "w": 64,
    "h": 64,
@@ -1142,7 +1118,7 @@
    "density": 1
   },
   "vicons/scroll": {
-   "x": 345,
+   "x": 3019,
    "y": 2355,
    "w": 64,
    "h": 64,
@@ -1150,7 +1126,7 @@
    "density": 1
   },
   "vicons/send-letter": {
-   "x": 425,
+   "x": 3099,
    "y": 2355,
    "w": 64,
    "h": 64,
@@ -1158,7 +1134,7 @@
    "density": 1
   },
   "vicons/spyglass": {
-   "x": 505,
+   "x": 3179,
    "y": 2355,
    "w": 64,
    "h": 64,
@@ -1166,138 +1142,130 @@
    "density": 1
   },
   "vicons/stop-x": {
-   "x": 585,
-   "y": 2355,
+   "x": 105,
+   "y": 2471,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vquest/dialog-alert": {
-   "x": 665,
-   "y": 2355,
+   "x": 185,
+   "y": 2471,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vquest/gossip-chat": {
-   "x": 3204,
-   "y": 2435,
+   "x": 2724,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vquest/marker-red-x": {
-   "x": 745,
-   "y": 2355,
+   "x": 265,
+   "y": 2471,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vquest/object-blue": {
-   "x": 777,
-   "y": 2435,
+   "x": 297,
+   "y": 2551,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vquest/object-green": {
-   "x": 825,
-   "y": 2435,
+   "x": 345,
+   "y": 2551,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vquest/object-red": {
-   "x": 873,
-   "y": 2435,
+   "x": 393,
+   "y": 2551,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vquest/object-yellow": {
-   "x": 921,
-   "y": 2435,
+   "x": 441,
+   "y": 2551,
    "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
   "vquest/quest-active": {
-   "x": 3236,
-   "y": 2435,
+   "x": 2756,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vquest/quest-available": {
-   "x": 3268,
-   "y": 2435,
+   "x": 2788,
+   "y": 2551,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vquest/questlog-book-icon": {
-   "x": 825,
-   "y": 2355,
+   "x": 345,
+   "y": 2471,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
+  "vzone/agent": {
+   "x": 105,
+   "y": 2239,
+   "w": 3042,
+   "h": 100,
+   "edge": null,
+   "density": 1
+  },
   "vzone/debuff-cpu": {
-   "x": 905,
-   "y": 2355,
+   "x": 425,
+   "y": 2471,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vzone/debuff-mem": {
-   "x": 985,
-   "y": 2355,
+   "x": 505,
+   "y": 2471,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vzone/debuff-slow": {
-   "x": 1065,
-   "y": 2355,
+   "x": 585,
+   "y": 2471,
    "w": 64,
    "h": 64,
    "edge": null,
    "density": 1
   },
   "vzone/debuff-space": {
-   "x": 1145,
-   "y": 2355,
+   "x": 665,
+   "y": 2471,
    "w": 64,
    "h": 64,
-   "edge": null,
-   "density": 1
-  },
-  "vzone/elf": {
-   "x": 105,
-   "y": 2239,
-   "w": 232,
-   "h": 100,
-   "edge": null,
-   "density": 1
-  },
-  "vzone/gnome": {
-   "x": 353,
-   "y": 2239,
-   "w": 232,
-   "h": 100,
    "edge": null,
    "density": 1
   },
@@ -1310,16 +1278,16 @@
    "density": 2
   },
   "vzone/mini": {
-   "x": 2001,
-   "y": 2435,
+   "x": 1521,
+   "y": 2551,
    "w": 19,
    "h": 18,
    "edge": null,
    "density": 1
   },
   "vzone/mmbtn": {
-   "x": 2621,
-   "y": 2355,
+   "x": 2141,
+   "y": 2471,
    "w": 40,
    "h": 40,
    "edge": null,
@@ -1327,18 +1295,10 @@
   },
   "vzone/rail@C": {
    "x": 0,
-   "y": 1672,
+   "y": 1784,
    "w": 29,
    "h": 848,
    "edge": "corner",
-   "density": 1
-  },
-  "vzone/studded": {
-   "x": 601,
-   "y": 2239,
-   "w": 232,
-   "h": 100,
-   "edge": null,
    "density": 1
   }
  },
