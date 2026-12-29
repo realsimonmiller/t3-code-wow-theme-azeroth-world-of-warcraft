@@ -4,8 +4,8 @@
    borders are one strip, vzone/agent, a cell every 234px; --a and --b count its cells (tools/make-hud-art.sh lists them).
    Portraits as Simon chose them: Opus and any other Claude the night elf (1), Sonnet and Haiku the night elf women (2, 3),
    Fable the chicken (4); Gemini the undead by size: Carbon and Pro (5), Argon and Neon (6), Flash and Hydrogen (7); Grok the
-   troll (8); GPT and the rest the gnome (0). The words lack their first letter, so names and slugs both match. Efforts as
-   Simon ordered them: Low 20 in the plain frame, Medium 40 with the studded ring,
+   troll (8); GPT and the rest the gnome (0). The words lack their first letter, so names and slugs both match. Efforts
+   (T3 writes them after a comma, or for Gemini in brackets, "Gemini 3.8 Flash (High)") as Simon ordered them: Low 20 in the plain frame, Medium 40 with the studded ring,
    High 60 in the silver dragon, Extra High 60 in the gold one, and a "??" boss in the gold one at Max and the Ultras. The label
    is "model, effort". The two bars are painted on, always full. It lives in the gap between the quest log and the
    conversation (--xp, the composer's footer) and hides when it does not fit there: a narrow window, an open side panel, a
@@ -18,8 +18,8 @@ button[data-chat-provider-model-picker]{
   --lv:"60";filter:none!important;&:hover>*{filter:brightness(1.25)}
   &[aria-label*=lau],&[aria-label*=pus]{--a:1}&[aria-label*=onn]{--a:2}&[aria-label*=aik]{--a:3}&[aria-label*=Fab]{--a:4}&[aria-label*=rok]{--a:8}
   &[aria-label*=emin]{--a:5;&[aria-label*=rgo],&[aria-label*=eon]{--a:6}&[aria-label*=las],&[aria-label*=ydr]{--a:7}}
-  &[aria-label*=", L"],&[aria-label*=", Mi"]{--lv:"20"}&[aria-label*=", Me"]{--lv:"40";--b:10}
-  &[aria-label*=", H"]{--b:11}
+  &[aria-label*=", L"],&[aria-label*=", Mi"],&[aria-label*="(Lo"]{--lv:"20"}&[aria-label*=", Me"],&[aria-label*="(Me"]{--lv:"40";--b:10}
+  &[aria-label*=", H"],&[aria-label*="(H"]{--b:11}
   &[aria-label*=", E"]{--b:12}&[aria-label*=", Ma"],&[aria-label*=", U"]{--b:12;--lv:"??";--lc:#ff2020}
   &::before,&::after{position:fixed;position-anchor:--pf;left:anchor(right);top:anchor(top);right:anchor(--xp left);position-visibility:no-overflow;pointer-events:none;box-sizing:border-box;opacity:1;text-align:center;text-shadow:var(--sh)}
   &::before{content:var(--lv);margin:92px 0 0 2px;width:232px;height:100px;padding:60px 41px 0 167px;font:10px/13px var(--f);color:var(--lc,var(--g));background:%cell(vzone/agent b 9 234),%cell(vzone/agent a 0 234)}

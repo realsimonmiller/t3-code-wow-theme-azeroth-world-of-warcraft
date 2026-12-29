@@ -12,9 +12,9 @@
   "60-overlays": 8350,
   "70-fx": 2610,
   "75-milestones": 4065,
-  "80-agent": 1610,
+  "80-agent": 1670,
   "data": 26333,
-  "spare": 131,
+  "spare": 71,
   "zones/common": 2875,
   "zones/own": 1749
 }

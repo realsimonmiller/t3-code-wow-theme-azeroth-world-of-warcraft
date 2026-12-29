@@ -16,7 +16,7 @@ CSS characters after minifying (data URIs counted apart)
   60-overlays.css                                             8331  of   8350  (19 left)
   70-fx.css                                                   2588  of   2610  (22 left)
   75-milestones.css                                           4061  of   4065  (4 left)
-  80-agent.css                                                1591  of   1610  (19 left)
+  80-agent.css                                                1653  of   1670  (17 left)
   zones/common.css                                            2865  of   2875  (10 left)
   zones/hallowfall.css                                        1360  of   1749  (389 left)
 
@@ -61,9 +61,9 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        99289  of 100000  (711 left)
-  budgets add up to 100000 (files 73536, data 26333, spare 131)
-  overruns taken from the spare: 0 of 131
+  css                                                        99351  of 100000  (649 left)
+  budgets add up to 100000 (files 73596, data 26333, spare 71)
+  overruns taken from the spare: 0 of 71
 
 Atlas
 ------------------------------------------------------------------------------------------
