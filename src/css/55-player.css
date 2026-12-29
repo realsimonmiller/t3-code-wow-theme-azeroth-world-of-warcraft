@@ -9,22 +9,23 @@ aside [data-thread-details-card] section:has(>div>[aria-label^="CPU: "]){padding
 aside div:has(>[aria-label^="CPU: "]){
   /* it reaches from the quest log to the conversation (--xp, as the agent's frame does), so the debuffs know their room; the
      frame's art stands 40px over the quest log's edge */
-  position:fixed;position-anchor:--pf;left:anchor(right);right:anchor(--xp left);top:calc(anchor(top) + 30px);z-index:30;min-width:192px;pointer-events:none;
+  position:fixed;position-anchor:--pf;left:anchor(right);right:anchor(--xp left);top:calc(anchor(top) + 30px);z-index:30;min-width:222px;pointer-events:none;
   /* PlayerFrameBackground (black behind the bars and the name), then the portrait (64 px at 42,12, round) and over
      everything the frame itself, as the game layers them */
   background:linear-gradient(#000,#000) 66px 22px/119px 41px no-repeat;
-  &::before{content:"";margin:12px 118px clamp(0px,(100% - 231px)*99,74px) 2px;width:64px;height:64px;border-radius:50%;background:%fit(vicons/hearthstone)}
+  &::before{content:"";margin:12px 156px clamp(-10px,(100% - 231px)*99,64px) 2px;width:64px;height:64px;border-radius:50%;background:%fit(vicons/hearthstone)}
   &::after{content:"";position:absolute;left:-40px;width:232px;height:100px;z-index:1;background:%fit(vhud/player-frame)}
   /* T3's four rows (CPU, Memory, Disk and, only while it is slow, Disk I/O) stand in a line to the right of the frame. A row T3
      has no warning for is empty and 0 wide; one it colours is a debuff: a spell icon in the game's red border with its name
-     under it, gold when elevated, red with a glow when severe. T3's own tooltip on it says the rest. The portrait's margins
-     keep the frame's place in the line; with no room beside it the debuffs wrap to a line under
+     under it, gold when elevated, red with a glow when severe. T3's own tooltip on it says the rest. The icons
+     start level with the name's box, clear of the header above, and their names clear of the gold dragon, the widest
+     border of the agent's frame (221px at their height). The portrait's margins keep the frame's place in the line; with no room beside it the debuffs wrap to a line under
      the agent's frame, or under this one where that does not fit either (it needs 232px; a margin's % is of the width) */
   display:flex;flex-wrap:wrap;gap:0;
   &>*{
     --l:"CPU busy";display:block;height:36px;padding:0;pointer-events:auto;background:%fit(vzone/debuff-cpu);
     &>span{display:none}
-    &:has(>[class*=error],>[class*=warning]){flex:none;width:36px;margin:12px 4px 0 12px;color:var(--g);
+    &:has(>[class*=error],>[class*=warning]){flex:none;width:36px;margin:22px 4px 0 12px;color:var(--g);
       &::after{content:var(--l);display:block;margin:39px -7px;padding:2px 0;background:#000c;font:11px/1 var(--f);text-align:center}}
     &:has(>[class*=error]){color:#ff4040;box-shadow:0 0 9px red!important}
   }
